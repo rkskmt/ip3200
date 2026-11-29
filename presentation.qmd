@@ -59,7 +59,7 @@ grid-columns: 3
 :::::
 
 
-## ① 課題（[Problem]{.en}） {#peek-problem}
+## ① 課題（[Problem]{.en}）
 
 ::::: {.columns}
 
@@ -110,7 +110,7 @@ grid-columns: 3
 :::::
 
 
-## ② 目的・コンセプト（[Goal / Concept]{.en}） {#peek-concept}
+## ② 目的・コンセプト（[Goal / Concept]{.en}）
 
 ::::: {.columns}
 
@@ -292,7 +292,7 @@ grid-columns: 3
 :::::
 
 
-## ⑥ まとめ・今後（[Summary / Next Steps]{.en}） {#peek-summary}
+## ⑥ まとめ・今後（[Summary / Next Steps]{.en}）
 
 ::::: {.columns}
 

@@ -211,11 +211,6 @@ UX: UX（ユーザーの体験の全体） {
 1. [ペルソナ](#peek-persona){.peek}を作成（名前・属性・利用状況・ゴール・困りごと）
 2. [ユーザーストーリー](#peek-user-story){.peek}を記述（〈誰〉はペルソナを一言で表したもの）
 
-::: {.callout-tip title="発表で使うもの"}
-- ペルソナ：[発表](presentation.qmd)の[① 課題](presentation.qmd#peek-problem){.peek}
-- ユーザーストーリー：[② 目的・コンセプト](presentation.qmd#peek-concept){.peek}
-:::
-
 
 ## **例** ユーザーストーリーで設計を評価する {#peek-evaluation-example}
 
@@ -253,7 +248,3 @@ UX: UX（ユーザーの体験の全体） {
 1. 〈何〉の語句ごとに要求事項を記入（例：すぐに確認 → すぐに確認できる）
 2. ペルソナになったつもりで最初の画面から矢印をたどり、要求事項ごとに ○× と根拠（画面と部品の名前）を記入
 3. × の行に改良点を記入
-
-::: {.callout-tip title="発表で使うもの"}
-改良点：[⑥ まとめ・今後](presentation.qmd#peek-summary){.peek}の「チームの学び」「今後追加したい機能」
-:::
