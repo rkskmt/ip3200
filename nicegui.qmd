@@ -17,25 +17,18 @@ NiceGUI
 ## 画面設計から実装へ
 
 - [ワイヤーフレーム](wireframe.qmd) では画面の配置や遷移を決める
-- Pythonで処理を実装すると、入力値の計算やファイルからのデータ取得も試せる
 - まずは見た目を簡略化した **モック**（[mock]{.en}、試作品）を作る
-
-::: {.callout-tip title="最初に確かめること"}
-必要な部品を置き、入力・ボタン操作・結果表示を確認する。色や細かな配置は、そのあとで調整する
-:::
 
 
 ## SPA（Single Page Application）
 
 - **SPA** = ==1枚のページの中で動的に画面を切り替える== 方式のWebアプリ
    - ページ全体を読み込み直さず、表示内容を更新する
-- スマホの **ハイブリッドアプリ**（[hybrid app]{.en}）にも、アプリ内のブラウザ表示機能でSPAを動かすものがある
-- Webアプリの開発には **フレームワーク**（[framework]{.en}、開発の土台になるプログラム群）を使える
 
 
 ## NiceGUI：Pythonだけで SPA
 
-- **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れるフレームワーク
+- **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れる **フレームワーク**（[framework]{.en}、開発の土台になるプログラム群）
    - フロントエンド（[frontend]{.en}、ブラウザ側）は **Vue**
    - バックエンド（[backend]{.en}、サーバー側）は **FastAPI**
 
@@ -78,21 +71,13 @@ S -> B: 画面の差分を送信
 B -> U: 画面が更新されて見える
 ```
 
-::: {.caption-note}
-ブラウザから **WebSocket** で操作を伝え、Pythonのコールバック関数で処理する
-:::
 
+## オートリロード（[Auto-Reload]{.en}）
 
-## 保存するだけで反映：オートリロード
-
-- NiceGUIの **オートリロード**（[auto-reload]{.en}）は、既定では `.py` の変更を監視する
+- NiceGUIの **オートリロード** は、既定では `.py` の変更を監視する
 - `.py` を保存すると **サーバーを自動再起動し、ブラウザも更新** する
    - 実行中の変数や画面の状態も初期化される
 - `.json` の保存だけでは再起動しない
-
-::: {.caption-note}
-監視対象は `ui.run()` の設定で変更できる（[NiceGUI公式ドキュメント](https://nicegui.io/documentation/section_configuration_deployment)）
-:::
 
 
 ## Hello World
@@ -115,7 +100,7 @@ NiceGUI ready to go on http://127.0.0.1:8080
 | 関数 | 機能 | 補足 |
 |---|------|------|
 | `ui.label(text)` | 文字列を表示 | |
-| `ui.run(host="127.0.0.1")` | NiceGUIを起動（裏でFastAPIが立ち上がり画面を組み立てる） | 部品をすべて書いた ==いちばん最後に1回だけ== 書く。`host` は自分のPCだけで動かす指定 |
+| `ui.run(host="127.0.0.1")` | NiceGUIを起動 | 部品をすべて書いた ==いちばん最後に1回だけ== 書く。`host` は自分のPCだけで動かす指定 |
 
 
 ## ボタンとコールバック関数
@@ -146,7 +131,7 @@ ui.run(host="127.0.0.1")
 | `on_click=say_hi()` | その場で関数を実行した戻り値 |
 
 ::: {.callout-warning title="`say_hi()` と書いてはいけない"}
-`on_click=say_hi` と、==カッコを付けずに== 渡す。`say_hi()` と書くと、その場で関数が実行され、戻り値が渡される
+`on_click=say_hi` と、==カッコを付けずに== 渡す
 :::
 
 
@@ -175,13 +160,13 @@ ui.run(host="127.0.0.1")
 ```python
 from nicegui import ui
 
-box = ui.column()      # Create an empty container.
+box = ui.column()
 
-with box:              # Add elements to this container.
-    ui.label("A")      # Inside the container.
-    ui.label("B")      # Inside the container.
+with box:
+    ui.label("A")
+    ui.label("B")
 
-ui.label("C")          # Outside the container, on the page.
+ui.label("C")
 ui.run(host="127.0.0.1")
 ```
 
@@ -197,11 +182,6 @@ ui.run(host="127.0.0.1")
 | `with open(...) as f:` | 開いたファイルを使い、範囲を出たら閉じる |
 | `with box:` | `box` の中に部品を置く |
 
-::: {.callout-note title="`with` は「ファイルを開く」専用ではない"}
-`with open(...)` と同じ文法だが、意味は「**この範囲のあいだ、◯◯しておく**」という汎用の道具。
-NiceGUIでは「この範囲のあいだ、部品はこの箱行き」という意味になる
-:::
-
 
 ## コンテナに部品を追加する
 
@@ -213,9 +193,9 @@ box = ui.column()
 with box:
     ui.label("最初の1個")
 
-with box:                      # Add to the same container again.
+with box:
     for i in range(1, 11):
-        ui.label(f"{i}番目")   # Add labels in a loop.
+        ui.label(f"{i}番目")
 ui.run(host="127.0.0.1")
 ```
 
@@ -227,16 +207,16 @@ ui.run(host="127.0.0.1")
 ## コンテナの入れ子
 
 - コンテナの中にコンテナを入れて、画面の構造を作る
-- `with ui.row():` は、コンテナを作り、その中に部品を置く書き方
+- `with ui.row():` は、`box = ui.row()` と `with box:` を1行にまとめた書き方
 
 ```python
 from nicegui import ui
 
-with ui.row():             # Horizontal container.
-    with ui.card():        # First card.
+with ui.row():
+    with ui.card():
         ui.label("タイトル")
         ui.label("説明文")
-    with ui.card():        # Second card.
+    with ui.card():
         ui.label("タイトル2")
 ui.run(host="127.0.0.1")
 ```
@@ -255,10 +235,6 @@ R: ui.row {
   }
 }
 ```
-
-::: {.caption-note}
-横並びの `ui.row()` の中に2つのカードを置き、各カードにラベルを入れている
-:::
 
 
 ## コンテナの種類
@@ -315,10 +291,6 @@ Cを移動するとBの下に入る。元のコードの `column` を `row` に�
 | `with box:` 内に `with ui.card():` を作り、`ui.label("E")` を置け | Eはどんな見た目で出る？ |
 :::
 
-::: {.callout-tip title="配置を確認する"}
-保存前にラベルの位置を予想し、表示と比較する。違っていたら、コンテナの種類とインデントを確認する
-:::
-
 
 ## コンテナを操作するメソッド
 
@@ -330,10 +302,6 @@ Cを移動するとBの下に入る。元のコードの `column` を `row` に�
 | 内容 | `.delete()` | コンテナ自体を削除 |
 | 内容 | `.update()` | 表示を更新 |
 | 表示 | `.set_visibility(True/False)` | 表示・非表示の切り替え |
-
-::: {.caption-note}
-`.clear()` は中身を削除し、コンテナは残す。`.delete()` はコンテナごと削除する
-:::
 
 
 ## 見た目を変える：`.classes()`
@@ -399,7 +367,7 @@ from nicegui import ui
 
 def add_item():
     name = name_input.value
-    with list_view:        # Add the label to list_view.
+    with list_view:
         ui.label(name)
 
 name_input = ui.input("name")
@@ -444,8 +412,6 @@ ui.run(host="127.0.0.1")
 ```
 
 ## **Tweak** 一覧の配置を変える {.badge-practice}
-
-- 名前を追加する土台コードを1か所ずつ変更し、保存して表示を確認する
 
 ::: {.tweak}
 | やりたいこと | ヒント |

@@ -17,7 +17,7 @@ execute:
 ## 画面とデータを別のプログラムにする
 
 - **API**（[Application Programming Interface]{.en}）：プログラム同士がデータをやり取りする窓口
-- [APIでデータ取得](api.qmd) では他のサービスのAPIを呼んだ。ここでは ==APIを自分で作り、自分の画面から呼ぶ==
+- ==APIを自分で作り、自分の画面から呼ぶ==
 
 ```{.d2 sketch="true" width="92%"}
 direction: right
@@ -38,8 +38,7 @@ A -> J: 読み込み
 
 ## REST API と HTTPメソッド
 
-- **REST**（[Representational State Transfer]{.en}）：Webサービスの設計様式
-- REST APIでは、URLで対象を表し、**HTTPメソッド**（[HTTP method]{.en}）で操作を表す
+**REST API**（[**REST**: Representational State Transfer]{.en}）：URLで対象を表し、**HTTPメソッド**（[HTTP method]{.en}）で操作を表すAPI
 
 | HTTPメソッド | 用途 | 例 |
 |----|----|----|
@@ -47,10 +46,6 @@ A -> J: 読み込み
 | **POST** | データを送信する | 診断結果を保存 |
 | **PUT** | データを置き換える | プロフィール全体を更新 |
 | **DELETE** | データを削除する | アカウントを削除 |
-
-::: {.caption-note}
-質問リストや結果の取得には **GET** を使う
-:::
 
 
 ## 最小のAPIを作る
@@ -102,8 +97,8 @@ uvicorn.run(api, port=8000)
 | `ui.button("Hi", on_click=say_hi)` | ボタンが押されたとき |
 | `api.add_api_route("/api/hello", hello)` | このURLにGETが届いたとき |
 
-::: {.callout-note title="関数はカッコを付けずに渡す"}
-`hello()` と書くと、その場で関数が実行される。関数名は自由で、URLと結びつくのは第1引数
+::: {.caption-note}
+関数名は自由で、URLと結びつくのは第1引数
 :::
 
 
@@ -302,13 +297,7 @@ ui.run(host="127.0.0.1")
 
 ## ボタンを押すたびに取得し直す
 
-- `container.clear()`：前回の表示を消す
-- `requests.get()`：APIからデータを取得し直す
-- `with container:`：新しい内容を表示する
-
-::: {.callout-note title="JSONを変更すると"}
 APIは呼ばれるたびにファイルを読むので、`questions.json` を保存すると、次にボタンを押したときに新しい内容が表示される
-:::
 
 
 ## （参考）`@` で登録するコード

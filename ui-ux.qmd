@@ -145,7 +145,9 @@ UX: UX（ユーザーの体験の全体） {
 }
 ```
 
-- UX という語は、1993年に Apple に入った認知科学者 **ドナルド・ノーマン**（Donald Norman）らが、部署名に使ったことで知られる（[Norman 2023](https://jnd.org/where-did-the-term-user-experience-ux-come-from/)）
+::: {.caption-note .center}
+語の由来：1993年、Apple で **ドナルド・ノーマン**（Donald Norman）らが部署名に使った（[Norman 2023](https://jnd.org/where-did-the-term-user-experience-ux-come-from/)）
+:::
 
 
 ## UI・ユーザビリティ・UX の定義
@@ -163,7 +165,7 @@ UX: UX（ユーザーの体験の全体） {
 
 ## 人間中心設計（[**HCD**: Human-Centred Design]{.en}）
 
-- システムの使われ方に着目し、人間工学とユーザビリティの知識・技法を適用して、システムを使いやすくする設計・開発の進め方
+- システムの使われ方に着目して、使いやすいシステムを設計・開発する進め方
 
 | 活動 | 明らかにすること | 成果物の例 |
 |-----|----|---|
@@ -199,9 +201,7 @@ UX: UX（ユーザーの体験の全体） {
 
 ## ユーザーストーリー（[User Story]{.en}） {#peek-user-story}
 
-- ユーザーの立場から、要求事項を短い文で書いたもの
-   - 開発手法 **XP**（[Extreme Programming]{.en}）で使われはじめた
-- 下の書式は、2001年に英国の Connextra 社で考案（[Agile Alliance](https://agilealliance.org/glossary/role-feature/)）
+ユーザーの立場から、要求事項を短い文で書いたもの
 
 | 要素 | 書式 | 日本語での書き方 | 例 |
 |--|----|----|-------|
@@ -215,6 +215,10 @@ UX: UX（ユーザーの体験の全体） {
 
 ::: {.callout-note title="機能だけを書いた要求との違い"}
 「課題を締め切り順に並べる」には、誰が・なぜ使うのかが書かれていない
+:::
+
+::: {.caption-note}
+由来：開発手法 **XP**（[Extreme Programming]{.en}）。書式は2001年に Connextra 社で考案（[Agile Alliance](https://agilealliance.org/glossary/role-feature/)）
 :::
 
 
