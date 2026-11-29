@@ -16,13 +16,13 @@ NiceGUI
 
 ## 画面設計から実装へ
 
-- [ワイヤーフレーム](wireframe.qmd) では画面の配置や遷移を決める
-- まずは見た目を簡略化した **モック**（[mock]{.en}、試作品）を作る
+- **モック**（[mock]{.en}）：見た目を簡略化した試作品
+- 動く画面で、[ワイヤーフレーム](wireframe.qmd) の配置と遷移を確かめるためのもの
 
 
 ## SPA（Single Page Application）
 
-- **SPA** = ==1枚のページの中で動的に画面を切り替える== 方式のWebアプリ
+- **SPA** = ==1枚のページの中で画面を切り替える== 方式のWebアプリ
    - ページ全体を読み込み直さず、表示内容を更新する
 
 
@@ -30,8 +30,6 @@ NiceGUI
 
 - **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れるフレームワーク
    - **フレームワーク**（[framework]{.en}）：開発の土台になるプログラム群
-   - フロントエンド（[frontend]{.en}、ブラウザ側）は **Vue**
-   - バックエンド（[backend]{.en}、サーバー側）は **FastAPI**
 
 #### インストール
 
@@ -56,39 +54,26 @@ B <-> S: HTTP\nWebSocket
 ```
 
 
-## ボタンを押すと何が起きているか
-
-```{.d2 sketch="true" width="72%"}
-shape: sequence_diagram
-U: ユーザ
-B: ブラウザ
-S: NiceGUIサーバ
-P: Pythonの関数
-U -> B: ボタンをクリック
-B -> S: クリックイベント送信\n(WebSocket)
-S -> P: on_click の関数を呼ぶ
-P -> S: UI更新命令\n（ラベル変更・追加など）
-S -> B: 画面の差分を送信
-B -> U: 画面が更新されて見える
-```
-
-
-## オートリロード（[Auto-Reload]{.en}）
-
-- NiceGUIの **オートリロード** は、既定では `.py` の変更を監視する
-- `.py` を保存すると **サーバーを自動再起動し、ブラウザも更新** する
-   - 実行中の変数や画面の状態も初期化される
-- `.json` の保存だけでは再起動しない
-
-
 ## Hello World
 
+:::: {.columns}
+
+::: {.column width="58%"}
 ```python
 from nicegui import ui
 
 ui.label("Hello, NiceGUI!")
 ui.run(host="127.0.0.1")
 ```
+:::
+
+::: {.column width="42%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/hello.png)
+:::
+:::
+
+::::
 
 ::: {.caption-note .center}
 実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック
@@ -98,10 +83,16 @@ ui.run(host="127.0.0.1")
 NiceGUI ready to go on http://127.0.0.1:8080
 ```
 
-| 関数 | 機能 | 補足 |
-|---|------|------|
-| `ui.label(text)` | 文字列を表示 | |
-| `ui.run(host="127.0.0.1")` | NiceGUIを起動 | 部品をすべて書いた ==いちばん最後に1回だけ== 書く。`host` は自分のPCだけで動かす指定 |
+- `ui.label(text)`：文字列を表示
+- `ui.run(host="127.0.0.1")`：NiceGUIを起動
+   - 部品をすべて書いた ==いちばん最後に1回だけ== 書く
+   - `host` は自分のPCだけで動かす指定
+
+
+## オートリロード（[Auto-Reload]{.en}）
+
+- `.py` を保存すると **サーバーが自動で再起動し、ブラウザも更新** される
+   - 入力した内容や追加した部品は消える
 
 
 ## ボタンとコールバック関数
@@ -109,6 +100,9 @@ NiceGUI ready to go on http://127.0.0.1:8080
 - **コールバック関数**（[callback function]{.en}）：ボタン操作で呼ばれる関数
 - `ui.button()` の `on_click` に関数を渡して登録する
 
+:::: {.columns}
+
+::: {.column width="58%"}
 ```python
 from nicegui import ui
 
@@ -118,6 +112,15 @@ def say_hi():
 ui.button("Click me", on_click=say_hi)
 ui.run(host="127.0.0.1")
 ```
+:::
+
+::: {.column width="42%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/button_notify.png)
+:::
+:::
+
+::::
 
 ::: {.caption-note .center}
 ボタンを押すと `say_hi` が呼ばれ、`ui.notify()` が画面下に通知を出す
@@ -136,8 +139,28 @@ ui.run(host="127.0.0.1")
 :::
 
 
+## ボタンを押すと何が起きているか
+
+```{.d2 sketch="true" width="72%"}
+shape: sequence_diagram
+U: ユーザ
+B: ブラウザ
+S: NiceGUIサーバ
+P: Pythonの関数
+U -> B: ボタンをクリック
+B -> S: クリックイベント送信\n(WebSocket)
+S -> P: on_click の関数を呼ぶ
+P -> S: UI更新命令\n（ラベル変更・追加など）
+S -> B: 画面の差分を送信
+B -> U: 画面が更新されて見える
+```
+
+
 ## 部品の並び方
 
+:::: {.columns}
+
+::: {.column width="58%"}
 ```python
 from nicegui import ui
 
@@ -146,6 +169,15 @@ ui.label("B")
 ui.button("ボタン")
 ui.run(host="127.0.0.1")
 ```
+:::
+
+::: {.column width="42%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/vertical.png)
+:::
+:::
+
+::::
 
 ::: {.caption-note .center}
 何も指定しなければ、部品は書いた順に上から縦に並ぶ
@@ -156,7 +188,7 @@ ui.run(host="127.0.0.1")
 :::
 
 
-## `with` でコンテナに部品を入れる
+## `with` でコンテナに部品を入れる {#peek-with-box}
 
 ```python
 from nicegui import ui
@@ -174,14 +206,6 @@ ui.run(host="127.0.0.1")
 ::: {.caption-note .center}
 `with box:` のインデント内で作った A・B は `box` の中。C はインデントの外なのでページ直下に置かれる
 :::
-
-
-## `with` の役割
-
-| 対象 | インデントの範囲で行うこと |
-|---|---|
-| `with open(...) as f:` | 開いたファイルを使い、範囲を出たら閉じる |
-| `with box:` | `box` の中に部品を置く |
 
 
 ## コンテナに部品を追加する
@@ -209,6 +233,7 @@ ui.run(host="127.0.0.1")
 
 - コンテナの中にコンテナを入れて、画面の構造を作る
 - `with ui.row():` は、`box = ui.row()` と `with box:` を1行にまとめた書き方
+   - 名前も付けるときは `with ui.row() as box:`
 
 ```python
 from nicegui import ui
@@ -224,7 +249,10 @@ ui.run(host="127.0.0.1")
 
 ## コンテナの入れ子と配置
 
-```{.d2 sketch="true" width="52%"}
+:::: {.columns}
+
+::: {.column width="50%"}
+```{.d2 sketch="true" width="100%"}
 R: ui.row {
   direction: right
   C1: ui.card {
@@ -236,49 +264,39 @@ R: ui.row {
   }
 }
 ```
+:::
+
+::: {.column width="50%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/nested_cards.png)
+:::
+:::
+
+::::
 
 
 ## コンテナの種類
 
-| レイアウト系 | インタラクティブ系 |
-|----|----|
-| `ui.column()`：縦に並べる | `ui.expansion()`：開閉できる折りたたみ |
-| `ui.row()`：横に並べる | `ui.dialog()`：ポップアップ |
-| `ui.grid()`：格子状に配置 | `ui.menu()`：メニュー |
-| `ui.card()`：カード型の枠 | |
-
-
-## `with` の確認用コード
-
-- 次のコードを保存し、A・B・Cの表示を確認する
-
-```python
-from nicegui import ui
-
-box = ui.column()
-
-with box:
-    ui.label("A")
-    ui.label("B")
-
-ui.label("C")
-ui.run(host="127.0.0.1")
-```
+- `ui.column()`：縦に並べる
+- `ui.row()`：横に並べる
+- `ui.card()`：カード型の枠で囲む
 
 
 ## **Tweak** `with` と配置 {.badge-practice}
 
+対象：[`with` でコンテナに部品を入れる](#peek-with-box){.peek} のコード
+
 ::: {.tweak}
 | やってみる | 予想すること |
 |--|--|
-| `ui.label("C")` を `with box:` の中へ移動せよ | Cはどこに出る？ |
 | `ui.column()` を `ui.row()` に変更せよ | 並ぶ向きは？ Cの位置は？ |
+| 続けて `ui.label("C")` を `with box:` の中へ移動せよ | Cはどこに出る？ |
 :::
 
 <details class="code-fold">
 <summary>結果を確認</summary>
 
-Cを移動するとBの下に入る。元のコードの `column` を `row` に変えるとA・Bが横に並び、Cはコンテナの外に残る
+`row` に変えるとA・Bが横に並び、Cはその下に残る。Cを `with box:` の中へ移すと、A・B・Cが横に並ぶ
 
 </details>
 
@@ -297,18 +315,17 @@ Cを移動するとBの下に入る。元のコードの `column` を `row` に�
 
 | 分類 | メソッド | 効果 |
 |--|-------|--------|
-| 見た目 | `.classes("クラス名")` | スタイル用クラスを付ける（次ページ） |
-| 見た目 | `.style("CSSコード")` | CSSを直接書く |
+| 見た目 | `.classes("クラス名")` | スタイル用クラスを付ける |
 | 内容 | `.clear()` | 中身を全部消す |
 | 内容 | `.delete()` | コンテナ自体を削除 |
-| 内容 | `.update()` | 表示を更新 |
 | 表示 | `.set_visibility(True/False)` | 表示・非表示の切り替え |
 
 
 ## 見た目を変える：`.classes()`
 
 - **Tailwind CSS** は、クラス名で色・余白・配置などを指定するCSSフレームワーク
-- `.classes()` にクラス名を渡す。複数指定するときは半角スペースで区切る
+- `.classes()` にクラス名を渡す
+   - 複数指定するときは半角スペースで区切る
 
 
 ## クラスを指定する例
@@ -316,25 +333,36 @@ Cを移動するとBの下に入る。元のコードの `column` を `row` に�
 ```python
 from nicegui import ui
 
-with ui.column():
-    ui.label("赤い文字").classes("text-red-500")
-    ui.label("青い文字").classes("text-blue-500")
-    ui.label("背景色付き").classes("bg-yellow-200 p-2")
-
+ui.label("赤い文字").classes("text-red-500")
+ui.label("青い文字").classes("text-blue-500")
+ui.label("背景色付き").classes("bg-yellow-200 p-2")
 ui.label("目立つラベル").classes("text-2xl font-bold text-blue-500")
-ui.button("ボタン").classes("bg-green-500 text-white rounded-lg p-4")
+ui.button("ボタン", color="green-500").classes("text-white rounded-lg p-4")
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note .center}
-`text-2xl font-bold text-blue-500` は、大きい文字・太字・青色をまとめて指定
+:::: {.columns}
+
+::: {.column width="40%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/classes.png)
 :::
+:::
+
+::: {.column width="60%"}
+::: {.caption-note}
+- `text-2xl font-bold text-blue-500`：大きい文字・太字・青色をまとめて指定
+- ボタンの背景色は `bg-…` では変わらないので、`color=` に書く
+:::
+:::
+
+::::
 
 
 ## スタイル早見表
 
 | 分類 | クラス |
-|---|-----------|
+|---------|-----------------------------------------|
 | 間隔・余白 | `gap-2/4/8`（要素間） ／ `p-2/4/8`（内側余白） ／ `m-2/4/8`（外側余白） |
 | 文字色 | `text-red-500` ／ `text-blue-500` ／ `text-green-500` ／ `text-gray-500` ／ `text-white` |
 | 背景色 | `bg-red-500` ／ `bg-blue-500` ／ `bg-gray-200` ／ `bg-white` |
@@ -343,14 +371,14 @@ ui.run(host="127.0.0.1")
 | 角丸・枠線 | `rounded` ／ `rounded-lg` ／ `border` ／ `border-2` |
 
 ::: {.caption-note .center}
-`gap-2/4/8` は `gap-2`・`gap-4`・`gap-8` の略記。余白の数字は大きさ、色の数字は色調を表す
+`gap-2/4/8` は `gap-2`・`gap-4`・`gap-8` の略記。余白の数字は大きさ、色の数字は濃さを表す
 :::
 
 
 ## 幅・高さ・配置のクラス
 
 | 分類 | クラスと意味 |
-|---|---|
+|--|--------|
 | 幅 | `w-full`：親要素の幅いっぱい |
 | 高さ | `h-screen`：表示領域と同じ高さ ／ `min-h-screen`：最低でも表示領域と同じ高さ |
 | 中央配置 | `items-center`：並ぶ方向と直角に中央揃え ／ `justify-center`：並ぶ方向に中央揃え |
@@ -361,38 +389,11 @@ ui.run(host="127.0.0.1")
 :::
 
 
-## 入力フォーム
+## 入力フォーム {#peek-input-form}
 
-```python
-from nicegui import ui
+:::: {.columns}
 
-def add_item():
-    name = name_input.value
-    with list_view:
-        ui.label(name)
-
-name_input = ui.input("name")
-ui.button("add", on_click=add_item)
-
-list_view = ui.column()
-ui.run(host="127.0.0.1")
-```
-
-::: {.caption-note .center}
-`ui.input()` の入力値を `.value` で取り出し、ボタン操作で一覧に追加する
-:::
-
-
-## **演習** 土台コードを動かす {.badge-practice}
-
-::: {.prompt}
-次の土台コードを `main.py` として保存・実行し、名前を追加できることを確かめよ。
-:::
-
-::: {.callout-note title="入力チェック"}
-`if not name: return` は、入力が空文字なら追加せず関数を終了する処理
-:::
-
+::: {.column width="60%"}
 ```python
 from nicegui import ui
 
@@ -400,7 +401,6 @@ def add_item():
     name = name_input.value
     if not name:
         return
-
     with list_view:
         ui.label(name)
 
@@ -408,15 +408,31 @@ name_input = ui.input("名前")
 ui.button("追加", on_click=add_item)
 
 list_view = ui.column().classes("gap-2")
-
 ui.run(host="127.0.0.1")
 ```
+:::
+
+::: {.column width="40%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/input_form.png)
+:::
+:::
+
+::::
+
+::: {.caption-note}
+- `name_input.value`：入力欄の値
+- `if not name: return`：入力が空なら、追加せずに関数を終了
+:::
+
 
 ## **Tweak** 一覧の配置を変える {.badge-practice}
 
+対象：[入力フォーム](#peek-input-form){.peek} のコード
+
 ::: {.tweak}
 | やりたいこと | ヒント |
-|--|--|
+|----|------|
 | 項目を横に並べよ | `list_view` を `ui.row()` に |
 | 各項目をカードにせよ | `add_item` の中で `card = ui.card()` を作り、`with card:` に `ui.label` |
 :::
@@ -426,7 +442,7 @@ ui.run(host="127.0.0.1")
 
 ::: {.tweak}
 | やりたいこと | ヒント |
-|--|--|
+|----|------|
 | カードの間隔を広げよ | `list_view` に `.classes("gap-4")` |
 | カードの背景を薄いグレーにせよ | カードに `.classes("bg-gray-100")` |
 | カードの角を丸くせよ | カードに `.classes("bg-gray-100 rounded-lg")`（スペース区切りで追加） |
@@ -459,7 +475,7 @@ def add_item():
         with card:
             with ui.row():
                 ui.label(name)
-                ui.button("×", on_click=card.delete).classes("text-red-500")
+                ui.button("×", on_click=card.delete, color="red-500").classes("text-white")
 
 
 def clear_all():
@@ -477,13 +493,116 @@ ui.run(host="127.0.0.1")
 ```
 
 
+## 画面を切り替える {#peek-screens}
+
+画面ごとにコンテナを作り、表示するコンテナを `set_visibility()` で選ぶ
+
+:::: {.columns}
+
+::: {.column width="62%"}
+```python
+from nicegui import ui
+
+def show_list():
+    home_screen.set_visibility(False)
+    list_screen.set_visibility(True)
+
+with ui.column() as home_screen:
+    ui.label("ホーム")
+    ui.button("一覧へ", on_click=show_list)
+
+with ui.column() as list_screen:
+    ui.label("一覧")
+
+list_screen.set_visibility(False)
+ui.run(host="127.0.0.1")
+```
+:::
+
+::: {.column width="38%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/screen_home.png)
+:::
+
+::: {.fig width="100%"}
+![](imgs/nicegui/screen_list.png)
+:::
+:::
+
+::::
+
+
+## **Tweak** 画面を増やす {.badge-practice}
+
+対象：[画面を切り替える](#peek-screens){.peek} のコード
+
+::: {.tweak}
+| やってみる | 予想すること |
+|-----------|---------|
+| 最後から2行目を消せ | 起動直後の表示は？ |
+| 一覧に「ホームへ」ボタンを付けよ | `show_home` の中身は？ |
+| 3つ目の画面 `add_screen` を足せ | `show_home` と `show_list` に足す行は？ |
+:::
+
+<details class="code-fold">
+<summary>結果を確認</summary>
+
+`list_screen.set_visibility(False)` を消すと、ホームと一覧が両方表示される。`show_home` は、`show_list` の `True` と `False` を入れ替えたもの。画面を足すと、`show_home` と `show_list` に `add_screen.set_visibility(False)` が要る
+
+</details>
+
+```{python}
+#| echo: true
+#| eval: false
+#| code-fold: true
+#| code-summary: "解答例を表示"
+from nicegui import ui
+
+
+def show_home():
+    home_screen.set_visibility(True)
+    list_screen.set_visibility(False)
+    add_screen.set_visibility(False)
+
+
+def show_list():
+    home_screen.set_visibility(False)
+    list_screen.set_visibility(True)
+    add_screen.set_visibility(False)
+
+
+def show_add():
+    home_screen.set_visibility(False)
+    list_screen.set_visibility(False)
+    add_screen.set_visibility(True)
+
+
+with ui.column() as home_screen:
+    ui.label("ホーム")
+    ui.button("一覧へ", on_click=show_list)
+
+with ui.column() as list_screen:
+    ui.label("一覧")
+    ui.button("追加へ", on_click=show_add)
+    ui.button("ホームへ", on_click=show_home)
+
+with ui.column() as add_screen:
+    ui.label("追加")
+    ui.button("一覧へ", on_click=show_list)
+
+show_home()
+ui.run(host="127.0.0.1")
+```
+
+
 ## まとめ
 
 - **SPA**：1枚のページの中で画面を切り替えるWebアプリ
-- **NiceGUI**：PythonでWeb画面を作る。内部ではVueとFastAPIが動く
+- **NiceGUI**：PythonだけでWeb画面を作るフレームワーク
 - 画面を作る基本操作
    - 部品を置く（`ui.label` / `ui.button` / `ui.input`）
    - 箱に入れる（コンテナ + `with`）
    - 反応させる（`on_click` にコールバック登録）
    - 見た目を整える（`.classes("...")`）
+   - 画面を切り替える（`set_visibility()`）
 - データをファイルから取得する方法：[自作API+SPA](api-spa.qmd)
