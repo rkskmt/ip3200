@@ -51,8 +51,8 @@ grid-columns: 3
 - チーム名
 - 全員の名前
 
-::: {.caption-note}
-タイトルスライドは6枚に数えない
+::: {.caption-note .center}
+6枚には数えない
 :::
 ::::
 

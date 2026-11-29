@@ -31,7 +31,7 @@ A -> M: JSON
 A -> J: 読み込み
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 `main.py` と `api.py` は別々に起動するプログラム
 :::
 
@@ -84,7 +84,7 @@ uvicorn.run(api, port=8000)
 | `return {"message": "..."}` | ==辞書を返すと自動でJSONに変換== される |
 | `uvicorn.run(api, port=8000)` | 8000番ポートでサーバーを起動する |
 
-::: {.caption-note}
+::: {.caption-note .center}
 `127.0.0.1` は自分のPCを指すアドレス。Windows では `localhost` と書くと応答が遅くなることがある
 :::
 
@@ -98,7 +98,7 @@ uvicorn.run(api, port=8000)
 | `ui.button("Hi", on_click=say_hi)` | ボタンが押されたとき |
 | `api.add_api_route("/api/hello", hello)` | このURLにGETが届いたとき |
 
-::: {.caption-note}
+::: {.caption-note .center}
 関数名は自由で、URLと結びつくのは第1引数
 :::
 
@@ -154,7 +154,7 @@ uvicorn.run(api, port=8000)
 | `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で日本語対応） |
 | `json.load(f)` | JSONファイル → Pythonの辞書 |
 
-::: {.caption-note}
+::: {.caption-note .center}
 `http://127.0.0.1:8000/api/questions` を開くと、JSONファイルの内容が返る
 :::
 
@@ -180,7 +180,7 @@ api.add_api_route("/api/question", get_question)
 | `/api/question?id=2` | `get_question(id=2)` |
 | `/api/question?id=999` | `{"error": "Not found"}` を返す |
 
-::: {.caption-note}
+::: {.caption-note .center}
 URLの `id=1` が、同じ名前の引数 `id` に入る。`: int` は **型ヒント**（[type hint]{.en}）で、URLの文字列を整数に変換する
 :::
 
@@ -312,7 +312,7 @@ def hello():
     return {"message": "Hello, API!"}
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 `api.add_api_route("/api/hello", hello)` と同じ登録をする
 :::
 

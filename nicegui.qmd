@@ -90,7 +90,7 @@ ui.label("Hello, NiceGUI!")
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック
 :::
 
@@ -106,7 +106,7 @@ NiceGUI ready to go on http://127.0.0.1:8080
 
 ## ボタンとコールバック関数
 
-- **コールバック関数**（[callback function]{.en}）：ボタン操作に応じて呼ばれる関数
+- **コールバック関数**（[callback function]{.en}）：ボタン操作で呼ばれる関数
 - `ui.button()` の `on_click` に関数を渡して登録する
 
 ```python
@@ -119,7 +119,7 @@ ui.button("Click me", on_click=say_hi)
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 ボタンを押すと `say_hi` が呼ばれ、`ui.notify()` が画面下に通知を出す
 :::
 
@@ -147,7 +147,7 @@ ui.button("ボタン")
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 何も指定しなければ、部品は書いた順に上から縦に並ぶ
 :::
 
@@ -171,7 +171,7 @@ ui.label("C")
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 `with box:` のインデント内で作った A・B は `box` の中。C はインデントの外なのでページ直下に置かれる
 :::
 
@@ -200,7 +200,7 @@ with box:
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 同じコンテナに対して `with` を再び使うと、既存の部品を残して追加できる
 :::
 
@@ -326,7 +326,7 @@ ui.button("ボタン").classes("bg-green-500 text-white rounded-lg p-4")
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 `text-2xl font-bold text-blue-500` は、大きい文字・太字・青色をまとめて指定
 :::
 
@@ -342,7 +342,7 @@ ui.run(host="127.0.0.1")
 | 太字・配置 | `font-bold` ／ `text-center` ／ `text-right` |
 | 角丸・枠線 | `rounded` ／ `rounded-lg` ／ `border` ／ `border-2` |
 
-::: {.caption-note}
+::: {.caption-note .center}
 `gap-2/4/8` は `gap-2`・`gap-4`・`gap-8` の略記。余白の数字は大きさ、色の数字は色調を表す
 :::
 
@@ -356,7 +356,7 @@ ui.run(host="127.0.0.1")
 | 中央配置 | `items-center`：並ぶ方向と直角に中央揃え ／ `justify-center`：並ぶ方向に中央揃え |
 | 方向つき余白 | `mt-4`：上 ／ `mb-4`：下 ／ `ml-4`：左 ／ `mr-4`：右の外側余白 |
 
-::: {.caption-note}
+::: {.caption-note .center}
 `ui.column()` なら、`items-center` は左右の中央、`justify-center` は上下の中央に揃える
 :::
 
@@ -378,7 +378,7 @@ list_view = ui.column()
 ui.run(host="127.0.0.1")
 ```
 
-::: {.caption-note}
+::: {.caption-note .center}
 `ui.input()` の入力値を `.value` で取り出し、ボタン操作で一覧に追加する
 :::
 
