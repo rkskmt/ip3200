@@ -307,7 +307,7 @@ R: ui.row {
 | やってみる | 予想すること |
 |--|--|
 | `with box:` をもう1つ追加し、`ui.label("D")` を置け | Dは箱に入る？ |
-| `with box:` 内に `with ui.card():` を作り、`ui.label("E")` を置け | Eはどんな見た目で出る？ |
+| `with box:` の中にカード（`ui.card()`）を作り、`ui.label("E")` を置け | Eはどんな見た目で出る？ |
 :::
 
 
@@ -364,7 +364,7 @@ ui.run(host="127.0.0.1")
 | 分類 | クラス |
 |---------|-----------------------------------------|
 | 間隔・余白 | `gap-2/4/8`（要素間） ／ `p-2/4/8`（内側余白） ／ `m-2/4/8`（外側余白） |
-| 文字色 | `text-red-500` ／ `text-blue-500` ／ `text-green-500` ／ `text-gray-500` ／ `text-white` |
+| 文字色 | `text-red-500` ／ `text-blue-500` ／ `text-green-500`<br>`text-gray-500` ／ `text-white` |
 | 背景色 | `bg-red-500` ／ `bg-blue-500` ／ `bg-gray-200` ／ `bg-white` |
 | 文字サイズ | `text-xs` → `text-sm` → `text-base` → `text-lg` → `text-xl` → `text-2xl` → `text-3xl` → `text-4xl` |
 | 太字・配置 | `font-bold` ／ `text-center` ／ `text-right` |
@@ -445,7 +445,7 @@ ui.run(host="127.0.0.1")
 |----|------|
 | カードの間隔を広げよ | `list_view` に `.classes("gap-4")` |
 | カードの背景を薄いグレーにせよ | カードに `.classes("bg-gray-100")` |
-| カードの角を丸くせよ | カードに `.classes("bg-gray-100 rounded-lg")`（スペース区切りで追加） |
+| カードの角を丸くせよ | カードの `.classes()` に、スペース区切りで `rounded-lg` を追加 |
 :::
 
 ## **Tweak** 削除機能を付ける {.badge-practice}
@@ -454,7 +454,7 @@ ui.run(host="127.0.0.1")
 | やりたいこと | ヒント |
 |--|--|
 | 「全部削除」ボタンを追加せよ | コールバックの中で `list_view.clear()` |
-| カードごとに削除する×ボタンを付けよ | `with card:` の中に `ui.button("×", on_click=card.delete)`（メソッドもコールバックにできる） |
+| カードごとに削除する×ボタンを付けよ | `with card:` の中に × ボタンを置き、`on_click=card.delete`（メソッドもコールバックにできる） |
 :::
 
 ```{python}

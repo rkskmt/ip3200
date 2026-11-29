@@ -76,7 +76,7 @@ uvicorn.run(api, port=8000)
 ```
 
 | コード | 機能 |
-|----|----|
+|----------------------------------------------------------|------------------------------------------|
 | `api = FastAPI()` | APIのアプリを作る |
 | `api.add_api_route("/api/hello", hello)` | GETの `/api/hello` に関数 `hello` を登録する |
 | `return {"message": "..."}` | ==辞書を返すと自動でJSONに変換== される |
@@ -124,7 +124,38 @@ uvicorn.run(api, port=8000)
 ```
 
 
-## JSONファイルを読んで返す
+## JSONファイルを読む
+
+次のコードを `read_json.py` として、`questions.json` と同じフォルダに保存して実行する
+
+```python
+from pathlib import Path
+import json
+
+DATA_FILE = Path(__file__).parent / "questions.json"
+
+with open(DATA_FILE, "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+print(data["title"])
+```
+
+```
+あなたにぴったりの職業診断
+```
+
+| コード | 機能 |
+|-----------------------------------------------------------|-----------------------------------------|
+| `Path(__file__).parent` | このPythonファイルがあるフォルダ |
+| `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で文字コードを指定） |
+| `json.load(f)` | JSONファイル → Pythonの辞書 |
+
+::: {.caption-note}
+`with` の範囲を出ると、ファイルは自動で閉じられる
+:::
+
+
+## JSONファイルの内容をAPIで返す
 
 ```python
 from fastapi import FastAPI
@@ -145,13 +176,7 @@ api.add_api_route("/api/questions", get_questions)
 uvicorn.run(api, port=8000)
 ```
 
-| コード | 機能 |
-|----|----|
-| `Path(__file__).parent` | このPythonファイルがあるフォルダ |
-| `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で文字コードを指定） |
-| `json.load(f)` | JSONファイル → Pythonの辞書 |
-
-::: {.caption-note .center}
+::: {.caption-note}
 `http://127.0.0.1:8000/api/questions` を開くと、JSONファイルの内容が返る
 :::
 
@@ -242,17 +267,20 @@ ui.run(host="127.0.0.1")
 ```
 
 
-## `api.py` と `main.py` を起動する
-
-1. ターミナルで `python api.py` を実行する
-2. ==別のターミナル== で `python main.py` を実行する
-3. 開いた画面で「質問を読み込む」を押す
+## `requests` でAPIを呼ぶ
 
 | コード | 機能 |
 |---|---|
 | `requests.get(url, timeout=5)` | APIを呼ぶ。5秒応答がなければエラーにする |
 | `response.raise_for_status()` | HTTPエラーを例外として通知する |
 | `response.json()` | JSONをPythonの値に変換する |
+
+
+## `api.py` と `main.py` を起動する
+
+1. ターミナルで `python api.py` を実行する
+2. ==別のターミナル== で `python main.py` を実行する
+3. 開いた画面で「質問を読み込む」を押す
 
 ::: {.callout-warning title="動かないとき"}
 - 画面に何も表示されないときは、`api.py` の起動を確認する（エラーは `main.py` のターミナルに出る）
@@ -293,9 +321,21 @@ ui.run(host="127.0.0.1")
 ```
 
 
-## ボタンを押すたびに取得し直す
+## **Tweak** JSONを書き換える {.badge-practice}
 
-APIは呼ばれるたびにファイルを読むので、`questions.json` を保存すると、次にボタンを押したときに新しい内容が表示される
+::: {.tweak}
+| やってみる | 予想すること |
+|-----------|---------|
+| `questions.json` の1問目の質問文を書き換えて保存し、「質問を読み込む」を押せ | `api.py` の再起動は要る？ |
+| `questions.json` に `"id": 4` の質問を足して保存し、番号4を読み込め | `main.py` の変更は要る？ |
+:::
+
+<details class="code-fold">
+<summary>結果を確認</summary>
+
+APIは呼ばれるたびにファイルを読むので、`api.py` を再起動しなくても新しい質問文が表示される。4問目も、`main.py` を変えずに表示される
+
+</details>
 
 
 ## （参考）`@` で登録するコード
