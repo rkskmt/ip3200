@@ -28,7 +28,8 @@ NiceGUI
 
 ## NiceGUI：Pythonだけで SPA
 
-- **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れる **フレームワーク**（[framework]{.en}、開発の土台になるプログラム群）
+- **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れるフレームワーク
+   - **フレームワーク**（[framework]{.en}）：開発の土台になるプログラム群
    - フロントエンド（[frontend]{.en}、ブラウザ側）は **Vue**
    - バックエンド（[backend]{.en}、サーバー側）は **FastAPI**
 

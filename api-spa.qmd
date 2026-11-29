@@ -38,7 +38,8 @@ A -> J: 読み込み
 
 ## REST API と HTTPメソッド
 
-**REST API**（[**REST**: Representational State Transfer]{.en}）：URLで対象を表し、**HTTPメソッド**（[HTTP method]{.en}）で操作を表すAPI
+- **REST API**（[**REST**: Representational State Transfer]{.en}）
+   - URLで対象を表し、**HTTPメソッド**（[HTTP method]{.en}）で操作を表す
 
 | HTTPメソッド | 用途 | 例 |
 |----|----|----|

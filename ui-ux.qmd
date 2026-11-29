@@ -146,7 +146,7 @@ UX: UX（ユーザーの体験の全体） {
 ```
 
 ::: {.caption-note .center}
-語の由来：1993年、Apple で **ドナルド・ノーマン**（Donald Norman）らが部署名に使った（[Norman 2023](https://jnd.org/where-did-the-term-user-experience-ux-come-from/)）
+1993年、Apple で **ドナルド・ノーマン**（Donald Norman）らが[部署名に使った](https://jnd.org/where-did-the-term-user-experience-ux-come-from/)語
 :::
 
 
@@ -201,9 +201,9 @@ UX: UX（ユーザーの体験の全体） {
 
 ## ユーザーストーリー（[User Story]{.en}） {#peek-user-story}
 
-ユーザーの立場から、要求事項を短い文で書いたもの
+**ユーザーストーリー**：ユーザーの立場から、要求事項を短い文で書いたもの
 
-| 要素 | 書式 | 日本語での書き方 | 例 |
+| 要素 | 書式（[出典](https://agilealliance.org/glossary/role-feature/)） | 日本語での書き方 | 例 |
 |--|----|----|-------|
 | **役割** | [As a (role),]{.en} | 〈誰〉として | 部活で帰りが遅い学生として |
 | **機能** | [I want (feature),]{.en} | 〈何〉をしたい | 締め切りの近い課題をすぐに確認したい |
@@ -215,10 +215,6 @@ UX: UX（ユーザーの体験の全体） {
 
 ::: {.callout-note title="機能だけを書いた要求との違い"}
 「課題を締め切り順に並べる」には、誰が・なぜ使うのかが書かれていない
-:::
-
-::: {.caption-note}
-由来：開発手法 **XP**（[Extreme Programming]{.en}）。書式は2001年に Connextra 社で考案（[Agile Alliance](https://agilealliance.org/glossary/role-feature/)）
 :::
 
 
