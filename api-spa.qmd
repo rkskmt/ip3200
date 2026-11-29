@@ -43,10 +43,8 @@ A -> J: 読み込み
 
 | HTTPメソッド | 用途 | 例 |
 |----|----|----|
-| **GET** | データを取得する | 質問リストを取得 |
-| **POST** | データを送信する | 診断結果を保存 |
-| **PUT** | データを置き換える | プロフィール全体を更新 |
-| **DELETE** | データを削除する | アカウントを削除 |
+| **GET** | データを取得する | Wikipedia のページビューを取得 |
+| **POST** | データを送信する | 東京都オープンデータAPIへ条件を送信 |
 
 
 ## 最小のAPIを作る
@@ -105,8 +103,7 @@ uvicorn.run(api, port=8000)
 
 ## データファイルを用意する
 
-- 質問文と選択肢をJSONファイルに保存する
-- [questions.json](data/questions.json) をダウンロードして `api.py` と同じフォルダに置く
+- 質問文と選択肢を書いた [questions.json](data/questions.json) をダウンロードして、`api.py` と同じフォルダに置く
 
 ```json
 {
@@ -151,7 +148,7 @@ uvicorn.run(api, port=8000)
 | コード | 機能 |
 |----|----|
 | `Path(__file__).parent` | このPythonファイルがあるフォルダ |
-| `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で日本語対応） |
+| `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で文字コードを指定） |
 | `json.load(f)` | JSONファイル → Pythonの辞書 |
 
 ::: {.caption-note .center}
@@ -181,7 +178,7 @@ api.add_api_route("/api/question", get_question)
 | `/api/question?id=999` | `{"error": "Not found"}` を返す |
 
 ::: {.caption-note .center}
-URLの `id=1` が、同じ名前の引数 `id` に入る。`: int` は **型ヒント**（[type hint]{.en}）で、URLの文字列を整数に変換する
+URLの `id=1` が、同じ名前の引数 `id` に入る。FastAPI は **型ヒント**（[type hint]{.en}）の `: int` を見て、URLの文字列を整数に変換する
 :::
 
 
