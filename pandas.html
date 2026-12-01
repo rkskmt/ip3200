@@ -405,7 +405,7 @@ rkskmt
 <li><code>pd.DataFrame()</code> に <code>ndarray</code> を渡す</li>
 <li>最初は列名も行名も指定しない</li>
 </ul>
-<div id="9e8ec457" class="cell" data-execution_count="1">
+<div id="61021e1c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb4-3"><a aria-label="3"></a></span>
@@ -435,7 +435,7 @@ rkskmt
 <li>列の名前を <strong>columns</strong> という</li>
 <li>指定しない場合は、どちらも自動で番号が振られる</li>
 </ul>
-<div id="78b40d0d" class="cell" data-execution_count="2">
+<div id="5e2f2d44" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb6-3"><a aria-label="3"></a></span>
@@ -477,7 +477,7 @@ RangeIndex(start=0, stop=3, step=1)</code></pre>
 <li>列の意味が分かるように <code>columns=</code> を指定する</li>
 <li>これだけで表がかなり読みやすくなる</li>
 </ul>
-<div id="2c97c1e3" class="cell" data-execution_count="3">
+<div id="a41ec618" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb8-3"><a aria-label="3"></a></span>
@@ -503,7 +503,7 @@ RangeIndex(start=0, stop=3, step=1)</code></pre>
 <li>行の意味が分かるように <code>index=</code> も指定する</li>
 <li>この例では、行名を生徒名にする</li>
 </ul>
-<div id="6a93c510" class="cell" data-execution_count="4">
+<div id="fda29287" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb10-3"><a aria-label="3"></a></span>
@@ -530,7 +530,7 @@ RangeIndex(start=0, stop=3, step=1)</code></pre>
 <li><code>df.mean()</code> と書くと、列ごとの平均が計算できる</li>
 <li>出力にも列名が残るので、結果を読み間違えにくい</li>
 </ul>
-<div id="9f2d2d42" class="cell" data-execution_count="5">
+<div id="42d5adb4" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb12-3"><a aria-label="3"></a></span>
@@ -579,7 +579,7 @@ dtype: float64</code></pre>
 <li>取り出した1列は <code>DataFrame</code>型ではなく <strong>Series</strong>型</li>
 <li>（表は <code>pd.DataFrame()</code> にリストを直接渡しても作れる — 以降はこの書き方）</li>
 </ul>
-<div id="3ec24f71" class="cell" data-execution_count="6">
+<div id="b5803ce9" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb14-2"><a aria-label="2"></a></span>
 <span id="cb14-3"><a aria-label="3"></a>df <span class="op">=</span> pd.DataFrame([[<span class="dv">80</span>, <span class="dv">70</span>, <span class="dv">90</span>], [<span class="dv">65</span>, <span class="dv">75</span>, <span class="dv">85</span>]],</span>
@@ -609,7 +609,7 @@ Name: 数学I, dtype: int64
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a>DataFrame = 表</span>
 <span id="cb16-2"><a aria-label="2"></a>Series    = 1列</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="666bc50e" class="cell" data-execution_count="7">
+<div id="08ae116c" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb17-2"><a aria-label="2"></a></span>
 <span id="cb17-3"><a aria-label="3"></a>df <span class="op">=</span> pd.DataFrame([[<span class="dv">80</span>, <span class="dv">70</span>, <span class="dv">90</span>], [<span class="dv">65</span>, <span class="dv">75</span>, <span class="dv">85</span>]],</span>
@@ -653,7 +653,7 @@ Name: 数学I, dtype: int64
 </tr>
 </tbody>
 </table>
-<div id="feffdfd1" class="cell" data-execution_count="8">
+<div id="77855f60" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb19-2"><a aria-label="2"></a></span>
 <span id="cb19-3"><a aria-label="3"></a>df <span class="op">=</span> pd.DataFrame([[<span class="dv">80</span>, <span class="dv">70</span>, <span class="dv">90</span>], [<span class="dv">65</span>, <span class="dv">75</span>, <span class="dv">85</span>]],</span>
@@ -678,7 +678,7 @@ Name: 数学I, dtype: int64
 <li>英会話の列を取り出す</li>
 <li>それぞれの平均を計算する</li>
 </ul>
-<div id="1b7ed030" class="cell" data-execution_count="9">
+<div id="1eea21d4" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb21-2"><a aria-label="2"></a></span>
 <span id="cb21-3"><a aria-label="3"></a>df <span class="op">=</span> pd.DataFrame([[<span class="dv">80</span>, <span class="dv">70</span>, <span class="dv">90</span>], [<span class="dv">65</span>, <span class="dv">75</span>, <span class="dv">85</span>]],</span>
@@ -721,13 +721,13 @@ Name: 数学I, dtype: int64
 <div class="prompt">
 <p>田中・佐藤の <code>df</code> で、次の4つが <code>DataFrame</code> / <code>Series</code> / <code>ndarray</code> / 数値のどれになるかを<strong>実行する前に予想</strong>し、<code>type(...)</code> で確かめよ（<code>Series</code> になったものは <code>.index</code> も表示）。</p>
 </div>
-<ol type="1">
+<ol>
 <li><code>df</code></li>
 <li><code>df["数学I"]</code>（1列）</li>
 <li><code>df["数学I"].values</code>（値だけ）</li>
 <li><code>df["数学I"].mean()</code>（集計）</li>
 </ol>
-<div id="7fd22250" class="cell" data-execution_count="10">
+<div id="4237efde" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>答え合わせ（df を作って type を確認）</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -792,7 +792,7 @@ Name: 数学I, dtype: int64
 <section id="csvを読み込む" class="slide level2 scrollable">
 <h2>CSVを読み込む</h2>
 <div class="slide-body">
-<ol type="1">
+<ol>
 <li><a href="data/students.csv" download="students.csv">data/students.csv</a> をダウンロード</li>
 <li>作業フォルダに <code>data</code> フォルダを作る</li>
 <li>その中に <code>students.csv</code> を置く</li>
@@ -801,7 +801,7 @@ Name: 数学I, dtype: int64
 <ul>
 <li>※ <code>students.csv</code> は授業用の<strong>架空データ</strong>（実在の個人ではない）</li>
 </ul>
-<div id="e26713ab" class="cell" data-execution_count="11">
+<div id="7d7a062c" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb25-2"><a aria-label="2"></a></span>
 <span id="cb25-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -846,7 +846,7 @@ Name: 数学I, dtype: int64
 <li><code>head()</code> は先頭数行を表示する</li>
 <li><code>shape</code> は <code>(行数, 列数)</code></li>
 </ul>
-<div id="2d0c3381" class="cell" data-execution_count="12">
+<div id="5cc87473" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb27-2"><a aria-label="2"></a></span>
 <span id="cb27-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -876,7 +876,7 @@ RangeIndex(start=0, stop=20, step=1)</code></pre>
 <li><code>index_col="名前"</code> とすると、名前列をindexにできる</li>
 <li>「行名として使いたい列」があるときに使う</li>
 </ul>
-<div id="3308f5f5" class="cell" data-execution_count="13">
+<div id="072b08fe" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb29-2"><a aria-label="2"></a></span>
 <span id="cb29-3"><a aria-label="3"></a>df_name <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>, index_col<span class="op">=</span><span class="st">"名前"</span>)</span>
@@ -923,7 +923,7 @@ RangeIndex(start=0, stop=20, step=1)</code></pre>
 <ul>
 <li><code>df["列名"]</code> で1列取り出すと <strong>Series</strong> — 集計の入口としてよく使う</li>
 </ul>
-<div id="d79aa1a5" class="cell" data-execution_count="14">
+<div id="6674a469" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb31-2"><a aria-label="2"></a></span>
 <span id="cb31-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -948,7 +948,7 @@ Name: 数学I, dtype: int64</code></pre>
 <li><code>df[["列名1", "列名2"]]</code> のように列名の <strong>リスト</strong> を渡す（角括弧が2重）</li>
 <li>返ってくるのは <code>Series</code> ではなく <code>DataFrame</code></li>
 </ul>
-<div id="25b0f152" class="cell" data-execution_count="15">
+<div id="98b4c953" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb33-2"><a aria-label="2"></a></span>
 <span id="cb33-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -972,7 +972,7 @@ Name: 数学I, dtype: int64</code></pre>
 <ul>
 <li>列に条件式を書くと、<strong>各行について</strong> <code>True</code> / <code>False</code> が返る</li>
 </ul>
-<div id="2275f6e8" class="cell" data-execution_count="16">
+<div id="8aa0b2a0" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb35-2"><a aria-label="2"></a></span>
 <span id="cb35-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -998,7 +998,7 @@ Name: 数学I, dtype: bool</code></pre>
 <ul>
 <li>条件式を <code>df[...]</code> に入れると、<code>True</code> の行だけが残る</li>
 </ul>
-<div id="c284eb42" class="cell" data-execution_count="17">
+<div id="5cc88d27" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb37-2"><a aria-label="2"></a></span>
 <span id="cb37-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1024,7 +1024,7 @@ Name: 数学I, dtype: bool</code></pre>
 <ul>
 <li>数値だけでなく、文字列でも条件を作れる（<code>==</code> は「等しい」）</li>
 </ul>
-<div id="9162ab15" class="cell" data-execution_count="18">
+<div id="67d2639a" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb39-2"><a aria-label="2"></a></span>
 <span id="cb39-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1054,7 +1054,7 @@ Name: 数学I, dtype: bool</code></pre>
 <li>複数条件は <code>&amp;</code> でつなぐ</li>
 <li>それぞれの条件を丸括弧で囲む</li>
 </ul>
-<div id="dcf727ef" class="cell" data-execution_count="19">
+<div id="275f256f" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb41-2"><a aria-label="2"></a></span>
 <span id="cb41-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1115,7 +1115,7 @@ Name: 数学I, dtype: bool</code></pre>
 <li><code>df["新しい列名"] = ...</code> で列を追加できる</li>
 <li>既存の列を使って、新しい列を計算することが多い</li>
 </ul>
-<div id="b28eca58" class="cell" data-execution_count="20">
+<div id="e3cb2fac" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb43-2"><a aria-label="2"></a></span>
 <span id="cb43-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1170,7 +1170,7 @@ Name: 数学I, dtype: bool</code></pre>
 <li>4科目から作った <code>平均点</code> 列を <code>Series</code> として取り出す</li>
 <li>Seriesには平均・最大・最小など <strong>集計（<span class="en">aggregation</span>）</strong> のメソッドがある</li>
 </ul>
-<div id="6793ff05" class="cell" data-execution_count="21">
+<div id="da9c2fd5" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb45-2"><a aria-label="2"></a></span>
 <span id="cb45-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1211,7 +1211,7 @@ Name: 数学I, dtype: bool</code></pre>
 <li><code>groupby("クラス")</code> で、クラスごとに行をグループへ分ける</li>
 <li>グループの中身を見るには <code>.size()</code> などを続ける必要がある</li>
 </ul>
-<div id="e4815421" class="cell" data-execution_count="22">
+<div id="adfa2e02" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb48-2"><a aria-label="2"></a></span>
 <span id="cb48-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1237,7 +1237,7 @@ dtype: int64</code></pre>
 <li><code>groupby("クラス")</code> に、集計する列と方法を続ける</li>
 <li><code>["平均点"]</code> で列を選び、<code>.mean()</code> でクラスごとの平均を出す</li>
 </ul>
-<div id="1a1d2f09" class="cell" data-execution_count="23">
+<div id="a375d703" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb50-2"><a aria-label="2"></a></span>
 <span id="cb50-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1267,7 +1267,7 @@ Name: 平均点, dtype: float64</code></pre>
 <li><code>index</code> がクラス名</li>
 <li><code>values</code> が平均点</li>
 </ul>
-<div id="1acff6ea" class="cell" data-execution_count="24">
+<div id="5c8a81f7" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb52-2"><a aria-label="2"></a></span>
 <span id="cb52-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -1326,7 +1326,7 @@ Index(['A', 'B', 'C'], dtype='object', name='クラス')
 <li><code>Series</code> を <code>index</code> と <code>values</code> に分けて matplotlib に渡す</li>
 <li>縦軸は <code>ylim(0, 100)</code> で0点〜満点に固定（棒グラフは0から見せる）</li>
 </ul>
-<div id="deb821f8" class="cell" data-execution_count="25">
+<div id="1f5884b1" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb55-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb55-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
@@ -1374,7 +1374,7 @@ Index(['A', 'B', 'C'], dtype='object', name='クラス')
 <li>色（<code>color=</code>）とグリッド（<code>grid()</code>）を足すと、比較しやすくなる</li>
 <li><code>grid(axis="y", ...)</code> は横線だけを薄く引く</li>
 </ul>
-<div id="c6be9b72" class="cell" data-execution_count="26">
+<div id="8fe9b394" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb57-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb57-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
@@ -1407,12 +1407,12 @@ Index(['A', 'B', 'C'], dtype='object', name='クラス')
 <div class="prompt">
 <p><code>students.csv</code> の20人から<strong>4科目平均が80点以上の高得点者</strong>だけを抜き出し、棒グラフで比較せよ。</p>
 </div>
-<ol type="1">
+<ol>
 <li><code>data/students.csv</code> を読み込み、4科目の平均点の列を追加</li>
 <li>平均点が80点以上の生徒だけを条件抽出</li>
 <li>生徒名を横軸、平均点を縦軸に棒グラフを描く（y軸は <code>0</code>〜<code>100</code> に固定）</li>
 </ol>
-<div id="ebc1378d" class="cell" data-execution_count="27">
+<div id="e526a63e" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1461,13 +1461,13 @@ Index(['A', 'B', 'C'], dtype='object', name='クラス')
 <div class="prompt">
 <p>気象庁が公開している東京150年分の年平均気温をCSVで読み込み、<strong>明治の東京と21世紀の東京は平均で何度ちがうのか</strong>を自分のコードで確かめよ。</p>
 </div>
-<ol start="0" type="1">
+<ol start="0">
 <li><a href="data/tokyo_temp_annual.csv">tokyo_temp_annual.csv</a> をダウンロードして <code>data</code> フォルダに置く</li>
 <li><code>pd.read_csv()</code> で読み込み、<code>columns</code> で<strong>列名を確認</strong></li>
 <li>条件抽出で <strong>明治（1911年以前）</strong> と <strong>21世紀（2000年以降）</strong> の行に分ける</li>
 <li>それぞれの気温の平均を比較（<strong>差分値も表示</strong>）</li>
 </ol>
-<div id="07d9013f" class="cell" data-execution_count="28">
+<div id="bb79eb1c" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
