@@ -1,6 +1,6 @@
 ---
 title: "Miroでワイヤーフレーム"
-subtitle: "コードを書く前に、画面を設計する"
+subtitle: "MVPのためにまず外見だけ決めよう"
 ---
 
 ## {background-color="white" .center .break-slide}

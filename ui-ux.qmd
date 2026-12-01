@@ -1,6 +1,6 @@
 ---
 title: "UI・UX"
-subtitle: "使う人を中心に設計する"
+subtitle: "人間とサービスの界面の設計はユーザ体験の大きな部分を占める"
 ---
 
 ## {background-color="white" .center .break-slide}
