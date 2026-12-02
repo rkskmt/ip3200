@@ -1393,13 +1393,6 @@
     "text": "ボタンを押すと何が起きているか"
   },
   {
-    "objectID": "nicegui.html#保存するだけで反映オートリロード",
-    "href": "nicegui.html#保存するだけで反映オートリロード",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "保存するだけで反映：オートリロード",
-    "text": "保存するだけで反映：オートリロード\n\n\nNiceGUIの オートリロード（auto-reload）は、既定では .py の変更を監視する\n.py を保存すると サーバーを自動再起動し、ブラウザも更新 する\n\n実行中の変数や画面の状態も初期化される\n\n.json の保存だけでは再起動しない\n\n\n監視対象は ui.run() の設定で変更できる（NiceGUI公式ドキュメント）"
-  },
-  {
     "objectID": "nicegui.html#hello-world",
     "href": "nicegui.html#hello-world",
     "title": "NiceGUIで作るSPAモック",
@@ -1428,20 +1421,6 @@
     "text": "部品の並び方\n\n\n\nfrom nicegui import ui\n\nui.label(\"A\")\nui.label(\"B\")\nui.button(\"ボタン\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n何も指定しなければ、部品は書いた順に上から縦に並ぶ\n\n\n\n\n\n\n\n\nコンテナ（container）\n\n\n複数の部品をまとめる入れ物。横に並べたり、カードの枠で囲んだりするときに使う"
   },
   {
-    "objectID": "nicegui.html#with-でコンテナに部品を入れる",
-    "href": "nicegui.html#with-でコンテナに部品を入れる",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "with でコンテナに部品を入れる",
-    "text": "with でコンテナに部品を入れる\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"A\")\n    ui.label(\"B\")\n\nui.label(\"C\")\nui.run(host=\"127.0.0.1\")\n\nwith box: のインデント内で作った A・B は box の中。C はインデントの外なのでページ直下に置かれる"
-  },
-  {
-    "objectID": "nicegui.html#with-の役割",
-    "href": "nicegui.html#with-の役割",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "with の役割",
-    "text": "with の役割\n\n\n\n\n対象\nインデントの範囲で行うこと\n\n\n\n\nwith open(...) as f:\n開いたファイルを使い、範囲を出たら閉じる\n\n\nwith box:\nbox の中に部品を置く"
-  },
-  {
     "objectID": "nicegui.html#コンテナに部品を追加する",
     "href": "nicegui.html#コンテナに部品を追加する",
     "title": "NiceGUIで作るSPAモック",
@@ -1468,13 +1447,6 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "コンテナの種類",
     "text": "コンテナの種類\n\n\nui.column()：縦に並べる\nui.row()：横に並べる\nui.card()：カード型の枠で囲む"
-  },
-  {
-    "objectID": "nicegui.html#with-の確認用コード",
-    "href": "nicegui.html#with-の確認用コード",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "with の確認用コード",
-    "text": "with の確認用コード\n\n\n次のコードを保存し、A・B・Cの表示を確認する\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"A\")\n    ui.label(\"B\")\n\nui.label(\"C\")\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "nicegui.html#tweak-with-と配置",
@@ -1524,20 +1496,6 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "幅・高さ・配置のクラス",
     "text": "幅・高さ・配置のクラス\n\n\n\n\n\n\n\n\n分類\nクラスと意味\n\n\n\n\n幅\nw-full：親要素の幅いっぱい\n\n\n高さ\nh-screen：表示領域と同じ高さ ／ min-h-screen：最低でも表示領域と同じ高さ\n\n\n中央配置\nitems-center：並ぶ方向と直角に中央揃え ／ justify-center：並ぶ方向に中央揃え\n\n\n方向つき余白\nmt-4：上 ／ mb-4：下 ／ ml-4：左 ／ mr-4：右の外側余白\n\n\n\n\nui.column() なら、items-center は左右の中央、justify-center は上下の中央に揃える"
-  },
-  {
-    "objectID": "nicegui.html#入力フォーム",
-    "href": "nicegui.html#入力フォーム",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "入力フォーム",
-    "text": "入力フォーム\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"name\")\nui.button(\"add\", on_click=add_item)\n\nlist_view = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nui.input() の入力値を .value で取り出し、ボタン操作で一覧に追加する"
-  },
-  {
-    "objectID": "nicegui.html#演習-土台コードを動かす",
-    "href": "nicegui.html#演習-土台コードを動かす",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "演習 土台コードを動かす",
-    "text": "演習 土台コードを動かす\n\n\n次の土台コードを main.py として保存・実行し、名前を追加できることを確かめよ。\n\n\n\n\n\n\n\n\n入力チェック\n\n\nif not name: return は、入力が空文字なら追加せず関数を終了する処理\n\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\n\nlist_view = ui.column().classes(\"gap-2\")\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "nicegui.html#tweak-一覧の配置を変える",
@@ -2149,25 +2107,11 @@
     "text": "自作APIとSPA"
   },
   {
-    "objectID": "api-spa.html#自分のアプリにapiを付ける",
-    "href": "api-spa.html#自分のアプリにapiを付ける",
-    "title": "自作API+SPA",
-    "section": "自分のアプリにAPIを付ける",
-    "text": "自分のアプリにAPIを付ける\n\n\nAPIを公開すると、他のプログラムからURLを指定してデータを取得できる\nNiceGUI が使う FastAPI に、JSONを返すエンドポイントを追加する"
-  },
-  {
     "objectID": "api-spa.html#rest-api-と-httpメソッド",
     "href": "api-spa.html#rest-api-と-httpメソッド",
     "title": "自作API+SPA",
     "section": "REST API と HTTPメソッド",
     "text": "REST API と HTTPメソッド\n\n\nREST API（REST: Representational State Transfer）\n\nURLで対象を表し、HTTPメソッド（HTTP method）で操作を表す\n\n\n\n\n\nHTTPメソッド\n用途\n例\n\n\n\n\nGET\nデータを取得する\nWikipedia のページビューを取得\n\n\nPOST\nデータを送信する\n東京都オープンデータAPIへ条件を送信"
-  },
-  {
-    "objectID": "api-spa.html#最もシンプルなapi",
-    "href": "api-spa.html#最もシンプルなapi",
-    "title": "自作API+SPA",
-    "section": "最もシンプルなAPI",
-    "text": "最もシンプルなAPI\n\nfrom nicegui import ui, app\n\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napp.add_api_route(\"/api/hello\", hello)\n\nui.label(\"APIテスト\")\nui.run()"
   },
   {
     "objectID": "api-spa.html#apiの応答を確認する",
@@ -2189,97 +2133,6 @@
     "title": "自作API+SPA",
     "section": "データファイルを用意する",
     "text": "データファイルを用意する\n\n\n質問文と選択肢を書いた questions.json をダウンロードして、api.py と同じフォルダに置く\n\n{\n  \"title\": \"あなたにぴったりの職業診断\",\n  \"questions\": [\n    {\"id\": 1, \"text\": \"休日は何をしたい？\",\n     \"choices\": [\"外で遊ぶ\", \"家でゆっくり\", \"友達と集まる\"]},\n    {\"id\": 2, \"text\": \"得意なことは？\",\n     \"choices\": [\"計算\", \"絵を描く\", \"話すこと\"]},\n    ...\n  ],\n  \"results\": {\n    \"A\": \"あなたは営業職タイプ！人と話すのが得意です。\",\n    \"B\": \"あなたはデザイナータイプ！創造力が豊かです。\",\n    ...\n  }\n}"
-  },
-  {
-    "objectID": "api-spa.html#エンドポイントでファイルを読む",
-    "href": "api-spa.html#エンドポイントでファイルを読む",
-    "title": "自作API+SPA",
-    "section": "エンドポイントでファイルを読む",
-    "text": "エンドポイントでファイルを読む\n\nfrom nicegui import ui, app\nimport json\n\ndef get_questions():\n    with open(\"questions.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    return data\n\napp.add_api_route(\"/api/questions\", get_questions)\n\nui.label(\"診断アプリ\")\nui.run()\n\nhttp://localhost:8080/api/questions を開くと、JSONファイルの内容が返る"
-  },
-  {
-    "objectID": "api-spa.html#ファイルの読み込み処理",
-    "href": "api-spa.html#ファイルの読み込み処理",
-    "title": "自作API+SPA",
-    "section": "ファイルの読み込み処理",
-    "text": "ファイルの読み込み処理\n\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nimport json\nJSONを扱うPython標準ライブラリ\n\n\nopen(\"questions.json\", \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で日本語対応）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書"
-  },
-  {
-    "objectID": "api-spa.html#画面にデータを表示する",
-    "href": "api-spa.html#画面にデータを表示する",
-    "title": "自作API+SPA",
-    "section": "画面にデータを表示する",
-    "text": "画面にデータを表示する\n\nfrom nicegui import ui, app\nimport json\n\ndef get_questions():\n    with open(\"questions.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    return data\n\napp.add_api_route(\"/api/questions\", get_questions)\n\ndef load_questions():\n    data = get_questions()          # Call the API function directly.\n    ui.label(data[\"title\"]).classes(\"text-2xl font-bold\")\n    for question in data[\"questions\"]:\n        with ui.card().classes(\"w-full\"):\n            ui.label(f\"Q{question['id']}: {question['text']}\").classes(\"font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_questions).classes(\"bg-blue-500 text-white p-2 rounded\")\n\nui.run()"
-  },
-  {
-    "objectID": "api-spa.html#なぜ関数を直接呼べるのか",
-    "href": "api-spa.html#なぜ関数を直接呼べるのか",
-    "title": "自作API+SPA",
-    "section": "なぜ関数を直接呼べるのか",
-    "text": "なぜ関数を直接呼べるのか\n\n\n画面操作を処理する load_questions() と、API用の get_questions() は、どちらも Pythonサーバー側の関数\n\nget_questions() を普通の関数として直接呼べる\nこの呼び出しではHTTP通信は発生しない\n\nブラウザはPythonサーバーとは別に動く\n\nブラウザから /api/questions を開いた場合は、HTTP通信でJSONを受け取る\n\n\n\n\n\n\n\n\n\n戻り値の違い\n\n\n直接呼ぶとPythonの辞書が返る。HTTPで呼ぶと、FastAPIが辞書をJSONに変換して応答する"
-  },
-  {
-    "objectID": "api-spa.html#peek-api-client",
-    "href": "api-spa.html#peek-api-client",
-    "title": "自作API+SPA",
-    "section": "別のプログラムからAPIを呼ぶ",
-    "text": "別のプログラムからAPIを呼ぶ\n\n\nAPIを使う相手は、main.py とは 別のプログラム\nmain.py を起動したまま client.py を作り、別のターミナル で実行する\n\nimport requests\n\nurl = \"http://localhost:8080/api/questions\"\nresponse = requests.get(url)\nresponse.raise_for_status()\ndata = response.json()\nprint(data[\"title\"])\n\nraise_for_status() はHTTPエラーを例外として通知する。response.json() はJSONをPythonの値に変換する"
-  },
-  {
-    "objectID": "api-spa.html#画面の関数から自分のapiを呼ばない",
-    "href": "api-spa.html#画面の関数から自分のapiを呼ばない",
-    "title": "自作API+SPA",
-    "section": "画面の関数から自分のAPIを呼ばない",
-    "text": "画面の関数から自分のAPIを呼ばない\n\n\n\n\n\n\n\n\nサーバーが自分を待って止まる\n\n\n画面の関数の中で requests.get() を使って自分のAPIを呼ぶと、応答待ちでサーバーが止まり、自分に応答できなくなる。画面からは get_questions() を直接呼ぶ"
-  },
-  {
-    "objectID": "api-spa.html#演習-土台コードを動かす",
-    "href": "api-spa.html#演習-土台コードを動かす",
-    "title": "自作API+SPA",
-    "section": "演習 土台コードを動かす",
-    "text": "演習 土台コードを動かす\n\n\n土台コードと questions.json を同じフォルダに置いて実行し、ボタンで質問一覧が表示されることを確かめよ。\n\nfrom nicegui import ui, app\nimport json\n\ndef get_questions():\n    with open(\"questions.json\", \"r\", encoding=\"utf-8\") as f:\n        data = json.load(f)\n    return data\n\napp.add_api_route(\"/api/questions\", get_questions)\n\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\ndef load_data():\n    container.clear()               # Clear the previous display.\n    data = get_questions()          # Read the file again.\n    with container:                 # Rebuild the display.\n        ui.label(data[\"title\"]).classes(\"text-3xl font-bold mb-4\")\n        for question in data[\"questions\"]:\n            with ui.card().classes(\"w-full\"):\n                ui.label(f\"Q{question['id']}: {question['text']}\").classes(\"font-bold text-lg\")\n                for choice in question[\"choices\"]:\n                    ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_data).classes(\"bg-blue-500 text-white p-3 rounded-lg\")\n\nui.run()"
-  },
-  {
-    "objectID": "api-spa.html#urlの一部を引数で受け取る",
-    "href": "api-spa.html#urlの一部を引数で受け取る",
-    "title": "自作API+SPA",
-    "section": "URLの一部を引数で受け取る",
-    "text": "URLの一部を引数で受け取る\n\n\n/api/questions/1 のようにIDを指定する場合、URLの一部を変数として受け取る\n\nエンドポイントの定義部分\ndef get_question(question_id: int):\n    ...\n\napp.add_api_route(\"/api/questions/{question_id}\", get_question)\n\n: int は 型ヒント（type hint）。FastAPIはこれをもとにURL内の値を整数へ変換する。... の箇所に処理を書く"
-  },
-  {
-    "objectID": "api-spa.html#演習-エンドポイントを増やす",
-    "href": "api-spa.html#演習-エンドポイントを増やす",
-    "title": "自作API+SPA",
-    "section": "演習 エンドポイントを増やす",
-    "text": "演習 エンドポイントを増やす\n\n\n土台コードに次の3つの機能を追加し、ブラウザで各URLの応答を確認せよ。\n\n\n/api/results を追加し、results 部分だけを返す処理を実装\n/api/questions/1 のように、IDを指定した質問だけを返す処理を実装\n存在しないIDには {\"error\": \"Not found\"} を返す分岐を追加\n\n\n\n\n\n\n\n\n動作確認\n\n\n/api/results・/api/questions/1・/api/questions/999 をブラウザで開いて応答を確認する。この演習のエラー辞書は通常の戻り値なので、HTTPステータスは200のまま\n\n\n\n\n\n\nエンドポイント追加の解答例を表示\nfrom nicegui import ui, app\nimport json\n\ndef read_data():\n    with open(\"questions.json\", \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_questions():\n    return read_data()\n\ndef get_results():\n    return read_data()[\"results\"]\n\ndef get_question(question_id: int):\n    for question in read_data()[\"questions\"]:\n        if question[\"id\"] == question_id:\n            return question\n    return {\"error\": \"Not found\"}\n\napp.add_api_route(\"/api/questions\", get_questions)\napp.add_api_route(\"/api/results\", get_results)\napp.add_api_route(\"/api/questions/{question_id}\", get_question)\n\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\ndef load_data():\n    container.clear()\n    data = get_questions()\n    with container:\n        ui.label(data[\"title\"]).classes(\"text-3xl font-bold mb-4\")\n        for question in data[\"questions\"]:\n            with ui.card().classes(\"w-full\"):\n                ui.label(f\"Q{question['id']}: {question['text']}\").classes(\"font-bold text-lg\")\n                for choice in question[\"choices\"]:\n                    ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_data).classes(\"bg-blue-500 text-white p-3 rounded-lg\")\nui.run()"
-  },
-  {
-    "objectID": "api-spa.html#演習-別のプログラムから呼ぶ",
-    "href": "api-spa.html#演習-別のプログラムから呼ぶ",
-    "title": "自作API+SPA",
-    "section": "演習 別のプログラムから呼ぶ",
-    "text": "演習 別のプログラムから呼ぶ\n\n\nアプリを起動したまま client.py を作り、/api/questions/1 の質問文を取得して表示せよ。\n\n\nエンドポイントを追加したアプリを起動\nclient.py に requests.get() で /api/questions/1 を取得する処理を実装\n別のターミナルで client.py を実行し、質問文を表示\n\n\n\nclient.py の解答例を表示\nimport requests\n\nurl = \"http://localhost:8080/api/questions/1\"\nresponse = requests.get(url)\nresponse.raise_for_status()\nquestion = response.json()\nprint(question[\"text\"])"
-  },
-  {
-    "objectID": "api-spa.html#jsonの読み込みと表示の更新",
-    "href": "api-spa.html#jsonの読み込みと表示の更新",
-    "title": "自作API+SPA",
-    "section": "JSONの読み込みと表示の更新",
-    "text": "JSONの読み込みと表示の更新\n\n\n\n\n\n\n\n\nJSONを読むタイミング\n\n\n既定のオートリロードは .py が対象なので、JSONの保存ではサーバーは再起動しない。ボタンを押すたびにファイルを読み、container.clear() で古い表示を消してから表示し直す"
-  },
-  {
-    "objectID": "api-spa.html#演習-データが変わったら",
-    "href": "api-spa.html#演習-データが変わったら",
-    "title": "自作API+SPA",
-    "section": "演習 データが変わったら",
-    "text": "演習 データが変わったら\n\n\nアプリを起動したまま questions.json に質問を1問書き足して保存し、「質問を読み込む」ボタンだけで新しい質問が表示されることを確かめよ。\n\n\nアプリを起動し、質問を表示\nquestions.json の questions 配列に id: 4 の質問を追加して保存\n「質問を読み込む」ボタンをクリックし、4問の表示を確認\n\n\n\n解答例を表示\n\nquestions 配列の末尾に、カンマで区切って次の1件を追加する。Pythonコードの変更は不要\n{\"id\": 4, \"text\": \"取り組んでみたいことは？\", \"choices\": [\"企画\", \"制作\", \"調査\"]}"
-  },
-  {
-    "objectID": "api-spa.html#参考app.get-と書かれたコード",
-    "href": "api-spa.html#参考app.get-と書かれたコード",
-    "title": "自作API+SPA",
-    "section": "（参考）@app.get と書かれたコード",
-    "text": "（参考）@app.get と書かれたコード\n\n\nFastAPI の公式ドキュメントや多くのサンプルは、次の書き方を使っている\nデコレータ（decorator）：@ で始まる行。すぐ下の関数に機能を追加する記法\n\n@app.get(\"/api/hello\")\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napp.add_api_route(\"/api/hello\", hello) と同じ登録をする"
   },
   {
     "objectID": "api-spa.html#まとめ",
@@ -2681,13 +2534,6 @@
     "text": "ルール\n\n\nテンプレートに付け足す形 で実装する\n\n文字・レイアウト変更、ボタン追加、遷移画面追加はOK\napi.py と main.py の2ファイル構成と、APIからのデータ取得は変えない\n\n生成AIの出力の丸写しはNG\n遷移画面は3画面以上\n使用できるライブラリは、NumPy や Requests など 授業で使ったもの と、math など pip install が不要なもの\nワイヤーフレームと実装は、方向性が合っていれば同一でなくてよい（見た目に過度にこだわらない）\n質問や助け合いは可。助けてもらったら、紹介スライドに協力者の名前と協力内容を書く"
   },
   {
-    "objectID": "final-project.html#データはjsonに保存する",
-    "href": "final-project.html#データはjsonに保存する",
-    "title": "最終課題",
-    "section": "データはJSONに保存する",
-    "text": "データはJSONに保存する\n\n\n表示するコンテンツは JSONに書き、APIから取得 する\n\nJSONを編集するだけで表示内容を変更できる ようにする\n質問文や結果文を ui.label(\"...\") に直接書かない（ハードコード、hard-coding）\nボタンの「スタート」などコンテンツ以外のラベルはハードコードOK\n\nJSONへの 書き込みも可"
-  },
-  {
     "objectID": "final-project.html#評価基準",
     "href": "final-project.html#評価基準",
     "title": "最終課題",
@@ -2714,13 +2560,6 @@
     "title": "最終課題",
     "section": "画面の表示・非表示を切り替える",
     "text": "画面の表示・非表示を切り替える\n\n\n画面ごとに ui.column() が1つ\nshow_screen()：名前で指定した画面だけを表示する関数\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_main():\n    show_screen(\"main\")\n\nui.button(\"スタート\", on_click=show_main)\n\nscreen_name == \"top\" は True / False になる。指定した画面だけ表示し、他の画面は非表示にする\n\n\n\n\n\n\n\n\n移動先ごとに関数を作る\n\n\non_click には関数を カッコを付けずに 渡す。on_click=show_screen(\"main\") と書くと、ボタンを作る時点で実行される"
-  },
-  {
-    "objectID": "final-project.html#テンプレート全文",
-    "href": "final-project.html#テンプレート全文",
-    "title": "最終課題",
-    "section": "テンプレート全文",
-    "text": "テンプレート全文\n\n\nテンプレートを main.py として data.json と同じフォルダに保存・実行し、3画面が遷移すること・「データ読み込み」でJSONのタイトルが出ることを確かめてから改造を始めよ。\n\n\nPath(__file__).parent は このPythonファイルがあるフォルダ。実行時の作業フォルダによらず、隣の data.json を読み込む\n\n\n\nテンプレートを表示\n\"\"\"\nNiceGUI SPA template with three screens and an HTTP API.\n\"\"\"\n\nfrom nicegui import ui, app\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"data.json\"   # Resolve data.json beside this script.\n\n# ========================================\n# API endpoint\n# ========================================\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\napp.add_api_route(\"/api/data\", get_data)\n\n# ========================================\n# Screen switching\n# ========================================\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_top():\n    show_screen(\"top\")\n\ndef show_main():\n    show_screen(\"main\")\n\ndef show_result():\n    show_screen(\"result\")\n\n# ========================================\n# Top screen\n# ========================================\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as top_screen:\n    ui.label(\"アプリタイトル\").classes(\"text-4xl font-bold\")\n    ui.button(\"スタート\", on_click=show_main).classes(\"bg-blue-500 text-white p-4 rounded-lg\")\n\n# ========================================\n# Main screen\n# ========================================\nwith ui.column().classes(\"w-full min-h-screen items-center p-8 gap-4\") as main_screen:\n    ui.label(\"メイン画面\").classes(\"text-3xl font-bold\")\n\n    # Container for JSON content.\n    content = ui.column().classes(\"gap-2\")\n\n    def load_data():\n        content.clear()\n        data = get_data()   # The screen runs on the same server, so call the function directly.\n\n        # Display content from data here.\n        with content:\n            ui.label(f\"タイトル: {data['title']}\")\n\n    ui.button(\"データ読み込み\", on_click=load_data).classes(\"bg-green-500 text-white p-2 rounded\")\n    ui.button(\"結果へ\", on_click=show_result).classes(\"bg-purple-500 text-white p-4 rounded-lg mt-4\")\n\n# ========================================\n# Result screen\n# ========================================\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as result_screen:\n    ui.label(\"結果画面\").classes(\"text-3xl font-bold\")\n    ui.label(\"ここに結果を表示\")\n    ui.button(\"もう一度\", on_click=show_top).classes(\"bg-blue-500 text-white p-4 rounded-lg\")\n\n# ========================================\n# Initial screen\n# ========================================\nshow_screen(\"top\")\n\nui.run()"
   },
   {
     "objectID": "final-project.html#実装の進め方",
@@ -3451,13 +3290,6 @@
     "text": "テンプレート"
   },
   {
-    "objectID": "presentation.html#枚の構成",
-    "href": "presentation.html#枚の構成",
-    "title": "発表",
-    "section": "6枚の構成",
-    "text": "6枚の構成\n\n6枚のスライド で、チームで作ってきたアプリ案を発表する"
-  },
-  {
     "objectID": "presentation.html#タイトルスライド",
     "href": "presentation.html#タイトルスライド",
     "title": "発表",
@@ -3470,41 +3302,6 @@
     "title": "発表",
     "section": "課題（Problem）",
     "text": "課題（Problem）\n\n\n\n\n\n\n課題\n\n\n\n\n誰の：佐藤 葵（3年生、バスケットボール部）\n\n帰宅は20時過ぎ\n課題は帰りの電車でスマホから確認する\n\n何の問題：締め切りの連絡が、科目ごとに別の手段で届く\nペイン：課題を見落とし、提出に間に合わない\n\n「どの課題がいつまでか、まとめて見たい」（同級生）\n\n\n\n\n数学：口頭 英語：メール 物理：掲示 ↓ 見落とす\n\n\n\n担当：青木\n\n\n\n\n入れる項目\n\nペルソナ（誰の問題か）\n何の問題か\nペイン（pain）：その問題で実際に困ること\nペインの根拠となるユーザーの声（身近な人でも可。仮の例は仮と明記）"
-  },
-  {
-    "objectID": "presentation.html#目的コンセプトgoal-concept",
-    "href": "presentation.html#目的コンセプトgoal-concept",
-    "title": "発表",
-    "section": "② 目的・コンセプト（Goal / Concept）",
-    "text": "② 目的・コンセプト（Goal / Concept）\n\n\n\n\n\n\n目的・コンセプト\n\n\n開けば、今日の課題が分かる\n\n\n\n\n良くなること：連絡を探さなくても、抱えている課題を確認できる\nユーザーストーリー：部活で帰りが遅い学生として、締め切りの近い課題をすぐに確認したい。提出を忘れたくないからだ\n\n\n\n口頭・メール・掲示 ↓ しめきり帳\n\n\n\n担当：井上\n\n\n\n\n入れる項目\n\nこのアプリで何が良くなるか\nコンセプトを 一言で\nユーザーストーリー（役割・機能・理由）"
-  },
-  {
-    "objectID": "presentation.html#機能概要feature-overview",
-    "href": "presentation.html#機能概要feature-overview",
-    "title": "発表",
-    "section": "③ 機能概要（Feature Overview）",
-    "text": "③ 機能概要（Feature Overview）\n\n\n\n\n\n\n機能概要\n\n\n\n\n今日の課題をホームに表示\n\n開いてすぐ確認できる\n\n課題を一覧で表示\n\n抱えている課題を見渡せる\n\n課題を追加\n\n連絡を受けたその場で登録できる\n\n\n\n\n\n\n\n\n担当：上田\n\n\n\n\n入れる項目\n\nメイン機能を箇条書きで\nその機能がどう役立つか\n\n\n\n\n\n\n\n\n①〜③の対応\n\n\n②のユーザーストーリーと③の機能は、①のペルソナの困りごとを解決するもの"
-  },
-  {
-    "objectID": "presentation.html#画面フローuser-flow",
-    "href": "presentation.html#画面フローuser-flow",
-    "title": "発表",
-    "section": "④ 画面フロー（User Flow）",
-    "text": "④ 画面フロー（User Flow）\n\n\n\n\n\n\n画面フロー\n\n\n\n\n\n\n\nホームのボタンから タスク一覧 へ\n一覧の ＋ から 追加 へ\nSave を押すと一覧に戻る\n\n\n\n\n担当：遠藤\n\n\n\n\n入れる項目\n\nワイヤーフレームの画面をフローで並べる\n起動 → ホーム → 詳細 のようなUI上の流れ"
-  },
-  {
-    "objectID": "presentation.html#画面紹介main-screens",
-    "href": "presentation.html#画面紹介main-screens",
-    "title": "発表",
-    "section": "⑤ 画面紹介（Main Screens）",
-    "text": "⑤ 画面紹介（Main Screens）\n\n\n\n\n\n\n画面紹介：ホーム\n\n\n\n\n\n\n\n今日の課題を最上部に配置\n\n開いてすぐ目に入るようにした\n\nよく使う操作のボタンを今日の課題の下に配置\n\n次の操作を探さなくて済むようにした\n\n\n\n\n\n担当：小川\n\n\n\n\n入れる項目\n\nワイヤーフレームの画面を大きく表示\nデザイン・UIの工夫点（色・アイコン・レイアウトの理由）"
-  },
-  {
-    "objectID": "presentation.html#まとめ今後summary-next-steps",
-    "href": "presentation.html#まとめ今後summary-next-steps",
-    "title": "発表",
-    "section": "⑥ まとめ・今後（Summary / Next Steps）",
-    "text": "⑥ まとめ・今後（Summary / Next Steps）\n\n\n\n\n\n\nまとめ・今後\n\n\n\n\n価値：開けば、今日の課題と抱えている課題が分かる\nチームの学び：ユーザーストーリーで画面を確かめて、締め切りの入力欄がないことに気づいた\n\n\n\n今後追加したい機能\n締め切りの入力欄 ↓ 締め切り順に並べ替え ↓ 締め切り前日に通知\n\n\n\n担当：加藤\n\n\n\n\n入れる項目\n\nアプリの価値のまとめ\n今後追加したい機能\nチームの学び"
   },
   {
     "objectID": "presentation.html#section-1",
@@ -3526,20 +3323,6 @@
     "title": "発表",
     "section": "役割分担と時間",
     "text": "役割分担と時間\n\n\n役割分担\n\n各自が担当スライドの作成と発表を行う\n6人チーム：1人1枚\nそれ以外：1人最低1枚、残りの分担はチームで決定\n\n発表時間\n\n最大 6分\n1人あたり 最低20秒 は話す\n\nスライドめくりは発表者のPCではなく 進行側のPC で行う\n\n切り替えるタイミングで「次のスライドをお願いします」と伝える"
-  },
-  {
-    "objectID": "presentation.html#提出",
-    "href": "presentation.html#提出",
-    "title": "発表",
-    "section": "提出",
-    "text": "提出\n\n\nPDF化して提出（チーム名.pdf）\n\n\n\n\n\n\n\n\n提出前に確認\n\n\nPDFにしてから、文字の大きさ・図の有無・担当者名を確認する"
-  },
-  {
-    "objectID": "presentation.html#評価基準",
-    "href": "presentation.html#評価基準",
-    "title": "発表",
-    "section": "評価基準",
-    "text": "評価基準\n\n\n\n\n\n\n\n\n対象\nチェックされる観点\n\n\n\n\n① 課題\n誰の何の問題かが具体的か。ペインの根拠を示しているか\n\n\n② コンセプト\n①の問題を解決するアイデアか。実装可能か\n\n\n③ 機能\n特徴が伝わるか。機能がコンセプトに合っているか。作れる範囲か\n\n\n④ ユーザ体験\n操作の順に画面がつながっているか。明らかな抜け はないか（例：ログインが必須の設計なのにログイン画面がない）\n\n\n⑤ 発展性\n提案が①の問題に沿っているか。何が良くなるかを示しているか\n\n\n⑥ まとめ\n①〜⑤の要点を総括しているか\n\n\n全体\n①〜⑥の説明がつながっているか"
   },
   {
     "objectID": "shortcuts.html#ショートカットキーを知るべき理由",
@@ -3694,13 +3477,6 @@
     "title": "UI・UX",
     "section": "ユーザーストーリー（User Story）",
     "text": "ユーザーストーリー（User Story）\n\nユーザーストーリー：ユーザーの立場から、要求事項を短い文で書いたもの\n\n\n\n\n\n\n\n\n\n要素\n書式\n日本語での書き方\n例\n\n\n\n\n役割\nAs a (role),\n〈誰〉として\n部活で帰りが遅い学生として\n\n\n機能\nI want (feature),\n〈何〉をしたい\n締め切りの近い課題をすぐに確認したい\n\n\n理由\nso that (reason).\n〈理由〉からだ\n提出を忘れたくないからだ\n\n\n\n\n〈誰〉：ペルソナを一言で表したもの（佐藤 葵 → 部活で帰りが遅い学生）\n\n\n\n\n\n\n\n\n機能だけを書いた要求との違い\n\n\n「課題を締め切り順に並べる」には、誰が・なぜ使うのかが書かれていない"
-  },
-  {
-    "objectID": "ui-ux.html#例-ユーザーストーリーで設計を評価する",
-    "href": "ui-ux.html#例-ユーザーストーリーで設計を評価する",
-    "title": "UI・UX",
-    "section": "例 ユーザーストーリーで設計を評価する",
-    "text": "例 ユーザーストーリーで設計を評価する\n\n\n\n「部活で帰りが遅い学生として、締め切りの近い課題をすぐに確認したい。提出を忘れたくないからだ」\n\n\n\n要求事項\n右の3画面の評価\n\n\n\n\nすぐに確認できる\n○ ホームに課題の欄（Today’s Tasks）がある\n\n\n締め切りの近い課題が分かる\n× 追加の画面に締め切りの入力欄がない\n\n\n\n\n\n\n\n\n\n\n結果\n\n\n追加の画面に締め切りの入力欄を足す（設計解の作成に戻る）\n\n\n\n\n\n\n\n\n\n追加の入力欄：Title・Detail・Category"
   },
   {
     "objectID": "vector_matrix.html#section",
@@ -4207,13 +3983,6 @@
     "text": "最小のAPIを作る\n\n\nFastAPI：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）\n次のコードを api.py として保存して実行する\n\nfrom fastapi import FastAPI\nimport uvicorn\n\napi = FastAPI()\n\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napi.add_api_route(\"/api/hello\", hello)\n\nuvicorn.run(api, port=8000)"
   },
   {
-    "objectID": "api-spa.html#jsonファイルを読んで返す",
-    "href": "api-spa.html#jsonファイルを読んで返す",
-    "title": "自作API+SPA",
-    "section": "JSONファイルを読んで返す",
-    "text": "JSONファイルを読んで返す\n\nfrom fastapi import FastAPI\nfrom pathlib import Path\nimport json\nimport uvicorn\n\nDATA_FILE = Path(__file__).parent / \"questions.json\"\n\napi = FastAPI()\n\ndef get_questions():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\napi.add_api_route(\"/api/questions\", get_questions)\n\nuvicorn.run(api, port=8000)\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nPath(__file__).parent\nこのPythonファイルがあるフォルダ\n\n\nopen(DATA_FILE, \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で文字コードを指定）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書\n\n\n\n\nhttp://127.0.0.1:8000/api/questions を開くと、JSONファイルの内容が返る"
-  },
-  {
     "objectID": "api-spa.html#urlパラメータで指定した質問を返す",
     "href": "api-spa.html#urlパラメータで指定した質問を返す",
     "title": "自作API+SPA",
@@ -4249,13 +4018,6 @@
     "text": "番号を指定して質問を取得する\n\n\nURLパラメータは requests.get() の params= に渡す\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\nid_input = ui.number(\"質問の番号\", value=1, min=1, precision=0)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\ndef load_question():\n    container.clear()\n    params = {\"id\": int(id_input.value)}\n    response = requests.get(f\"{API_URL}/question\", params=params, timeout=5)\n    response.raise_for_status()\n    question = response.json()\n    with container:\n        if \"error\" in question:\n            ui.label(\"その番号の質問はありません\")\n        else:\n            ui.label(question[\"text\"]).classes(\"text-xl font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_question)\n\nui.run(host=\"127.0.0.1\")"
   },
   {
-    "objectID": "api-spa.html#ボタンを押すたびに取得し直す",
-    "href": "api-spa.html#ボタンを押すたびに取得し直す",
-    "title": "自作API+SPA",
-    "section": "ボタンを押すたびに取得し直す",
-    "text": "ボタンを押すたびに取得し直す\n\nAPIは呼ばれるたびにファイルを読むので、questions.json を保存すると、次にボタンを押したときに新しい内容が表示される"
-  },
-  {
     "objectID": "api-spa.html#参考-で登録するコード",
     "href": "api-spa.html#参考-で登録するコード",
     "title": "自作API+SPA",
@@ -4282,13 +4044,6 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "オートリロード（Auto-Reload）",
     "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加した部品は消える"
-  },
-  {
-    "objectID": "nicegui.html#画面を切り替える",
-    "href": "nicegui.html#画面を切り替える",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "画面を切り替える",
-    "text": "画面を切り替える\n\n画面ごとにコンテナを作り、表示するコンテナを set_visibility() で選ぶ\n\n\nfrom nicegui import ui\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n\nlist_screen.set_visibility(False)\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "nicegui.html#tweak-画面を増やす",
@@ -4382,41 +4137,6 @@
     "text": "例 ユーザーストーリーで設計を評価する\n\n\n\n「部活で帰りが遅い学生として、締め切りの近い課題をすぐに確認したい。提出を忘れたくないからだ」\n\n\n\n\n\n\n\n\n\n\n\n\n\n要求事項\n評価\n改良点\n\n\n\n\n締め切りの近い課題が分かる\n× 締め切りの入力欄がない\n追加の画面に締め切りの欄を足す\n\n\nすぐに確認できる\n○ ホームに課題の欄がある\n—\n\n\n\n\n評価：佐藤 葵になったつもりで、ホームから矢印をたどった結果"
   },
   {
-    "objectID": "presentation.html#peek-problem",
-    "href": "presentation.html#peek-problem",
-    "title": "発表",
-    "section": "① 課題（Problem）",
-    "text": "① 課題（Problem）\n\n\n\n\n\n\n課題\n\n\n\n\nペルソナ：佐藤 葵（3年生、バスケットボール部）\n\n帰宅は20時過ぎ\n課題は帰りの電車でスマホから確認する\n\n不便なこと：締め切りの連絡が、科目ごとに別の手段で届く\n作ろうと思った理由：チームの全員に、提出を忘れた経験がある\nユーザーの声：「どの課題がいつまでか、まとめて見たい」（同級生）\n\n\n\n数学：口頭 英語：メール 物理：掲示 ↓ 見落とす\n\n\n\n担当：青木\n\n\n\n\n入れる項目\n\nペルソナ（誰が・どんな状況で）\n学生生活で不便なこと\nこのアプリを作ろうと思った理由\nユーザーの声（身近な人でも可。仮の例は仮と明記）"
-  },
-  {
-    "objectID": "presentation.html#peek-concept",
-    "href": "presentation.html#peek-concept",
-    "title": "発表",
-    "section": "② 目的・コンセプト（Goal / Concept）",
-    "text": "② 目的・コンセプト（Goal / Concept）\n\n\n\n\n\n\n目的・コンセプト\n\n\n開けば、今日の課題が分かる\n\n\n\n\n良くなること：連絡を探さなくても、抱えている課題を確認できる\nユーザーストーリー：部活で帰りが遅い学生として、締め切りの近い課題をすぐに確認したい。提出を忘れたくないからだ\n\n\n\n口頭・メール・掲示 ↓ しめきり帳\n\n\n\n担当：井上\n\n\n\n\n入れる項目\n\nこのアプリで何が良くなるか\nコンセプトを 一言で\nユーザーストーリー（役割・機能・理由）"
-  },
-  {
-    "objectID": "presentation.html#peek-summary",
-    "href": "presentation.html#peek-summary",
-    "title": "発表",
-    "section": "⑥ まとめ・今後（Summary / Next Steps）",
-    "text": "⑥ まとめ・今後（Summary / Next Steps）\n\n\n\n\n\n\nまとめ・今後\n\n\n\n\n価値：開けば、今日の課題と抱えている課題が分かる\nチームの学び：ユーザーストーリーで画面を確かめて、締め切りの入力欄がないことに気づいた\n\n\n\n今後追加したい機能\n締め切りの入力欄 ↓ 締め切り順に並べ替え ↓ 締め切り前日に通知\n\n\n\n担当：加藤\n\n\n\n\n入れる項目\n\nアプリの価値のまとめ\n今後追加したい機能\nチームの学び"
-  },
-  {
-    "objectID": "presentation.html#この6枚で伝えろ",
-    "href": "presentation.html#この6枚で伝えろ",
-    "title": "発表",
-    "section": "この6枚で伝えろ",
-    "text": "この6枚で伝えろ\n\n\n\nこの構成が正解ではない。あくまで練習のための構成"
-  },
-  {
-    "objectID": "presentation.html#枚で伝えろ",
-    "href": "presentation.html#枚で伝えろ",
-    "title": "発表",
-    "section": "6枚で伝えろ",
-    "text": "6枚で伝えろ\n\n\n\nこの構成が正解ではない。あくまで練習のための構成"
-  },
-  {
     "objectID": "presentation.html#枚で伝える練習",
     "href": "presentation.html#枚で伝える練習",
     "title": "発表",
@@ -4457,13 +4177,6 @@
     "title": "発表",
     "section": "まとめ（Summary）",
     "text": "まとめ（Summary）\n\n\n\n\n\n\nまとめ\n\n\nしめきり帳で、課題の見落としをなくす\n\n\n\n\n課題：連絡がばらばらに届き、締め切りを見落とす\n解決：開けば、今日の課題が分かる\n発展：課題をクラスで共有できるアプリへ\n\n\n\n見落とす ↓ しめきり帳 ↓ 間に合う\n\n\n\n担当：加藤\n\n\n\n\n入れる項目\n\n課題・解決・発展の要点\nアプリの価値を 一言で"
-  },
-  {
-    "objectID": "presentation.html#提出物",
-    "href": "presentation.html#提出物",
-    "title": "発表",
-    "section": "提出物",
-    "text": "提出物\n\n\nPDF化して提出（チーム名_学生番号1_学生番号2_・・・.pdf）\n\n\n\n\n\n\n\n\n提出前に確認\n\n\nPDFにしてから、文字の大きさ・図の有無・担当者名を確認する"
   },
   {
     "objectID": "presentation.html#以下のように評価可能",
