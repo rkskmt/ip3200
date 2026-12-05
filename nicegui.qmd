@@ -232,7 +232,7 @@ NiceGUI
 #### インストール
 
 ```bash
-pip install nicegui==3.16.0
+pip install nicegui
 ```
 
 
