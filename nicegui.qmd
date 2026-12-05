@@ -158,7 +158,7 @@ Ries は、進め方の違う2つの製品の開発に関わった
 
 ## 作る・測る・学ぶを速く回す
 
-```{.d2 sketch="true" width="62%"}
+```{.d2 sketch="true" width="88%"}
 direction: right
 B: 作る\n（Build） {style.fill: "#e3f2fd"}
 M: 測る\n（Measure） {style.fill: "#fff3e0"}
@@ -353,6 +353,70 @@ P -> S: UI更新命令\n（ラベル変更・追加など）
 S -> B: 画面の差分を送信
 B -> U: 画面が更新されて見える
 ```
+
+
+## 地図をドラッグすると
+
+::: {.prompt}
+Googleマップを開き、地図をドラッグせよ。
+:::
+
+::: {.callout-important title="質問"}
+ドラッグするたびに、ページ全体を読み込み直している？
+:::
+
+
+## SSR と SPA {#peek-spa}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{.d2 sketch="true" width="88%"}
+direction: down
+*.style.font-size: 24
+(* -> *)[*].style.font-size: 22
+B: ブラウザ
+S: サーバー\nここでページを作る {style.fill: "#fff3e0"}
+B -> S: クリックのたびに要求
+S -> B: ページ全体（HTML）
+```
+
+::: {.caption-note}
+**SSR**（[**Server-Side Rendering**]{.en}）
+:::
+:::
+
+::: {.column width="50%"}
+```{.d2 sketch="true" width="88%"}
+direction: down
+*.style.font-size: 24
+(* -> *)[*].style.font-size: 22
+B: ブラウザ\nここで画面を作る {style.fill: "#e3f2fd"}
+S: サーバー
+B -> S: 必要なときに要求
+S -> B: データだけ\n（最初の1回はアプリ）
+```
+
+::: {.caption-note}
+**SPA**（[**Single Page Application**]{.en}）
+:::
+:::
+
+::::
+
+
+## SPA が主流になるまで
+
+| 時期 | Webの画面 |
+|--|--------|
+| 1990年代 | クリックのたびに、ページ全体を読み込み直す |
+| 2004〜2005年 | Gmail・Googleマップが、読み込み直さずに画面を書き換える |
+| 2010年代 | React・Vue など、SPA を作る道具が普及 |
+| いま | Gmail・YouTube・X・Notion など、==毎日使うアプリの多くが SPA== |
+
+::: {.takeaway}
+NiceGUI のアプリも SPA。ブラウザ側では Vue が画面を描いている
+:::
 
 
 ## UIパーツの並び方
@@ -692,19 +756,9 @@ ui.run(host="127.0.0.1")
 ```
 
 
-## SPA（[**Single Page Application**]{.en}）
-
-ワイヤーフレームの矢印（画面遷移）をWebで作る方法は2通り
-
-- 画面ごとに別のページを用意する
-   - 遷移のたびに、ページ全体を読み込み直す
-- **SPA**：1枚のページの中で、表示する部分を入れ替える
-   - ページ全体は読み込み直さない
-
-
 ## 画面を切り替える {#peek-screens}
 
-画面ごとにコンテナを作り、表示するコンテナを `set_visibility()` で選ぶ
+[SPA](#peek-spa){.peek} では、画面遷移も1枚のページの中で作る：画面ごとにコンテナを作り、表示するコンテナを `set_visibility()` で選ぶ
 
 :::: {.columns}
 
@@ -807,7 +861,7 @@ ui.run(host="127.0.0.1")
 ## まとめ
 
 - **MVP**：最小の手間で、利用者について確かな学びをいちばん多く得られる版
-- **SPA**：1枚のページの中で画面を切り替えるWebアプリ
+- **SPA**：ブラウザが画面を作るWebアプリ（反対は、サーバーがページを作る SSR）
 - **NiceGUI**：PythonだけでWeb画面を作るフレームワーク
 - 画面を作る基本操作
    - UIパーツを置く（`ui.label` / `ui.button` / `ui.input`）
