@@ -415,7 +415,7 @@ S -> B: データだけ\n（最初の1回はアプリ）
 | いま | Gmail・YouTube・X・Notion など、==毎日使うアプリの多くが SPA== |
 
 ::: {.takeaway}
-NiceGUI のアプリも SPA。ブラウザ側では Vue が画面を描いている
+NiceGUI も、ページを読み込み直さずに画面を書き換える（ブラウザ側では Vue が描いている）
 :::
 
 
@@ -509,6 +509,7 @@ with ui.row():
         ui.label("タイトル2")
 ui.run(host="127.0.0.1")
 ```
+
 
 ## コンテナの入れ子と配置
 
@@ -711,6 +712,7 @@ ui.run(host="127.0.0.1")
 | カードの角を丸くせよ | カードの `.classes()` に、スペース区切りで `rounded-lg` を追加 |
 :::
 
+
 ## **Tweak** 削除機能を付ける {.badge-practice}
 
 ::: {.tweak}
@@ -758,7 +760,7 @@ ui.run(host="127.0.0.1")
 
 ## 画面を切り替える {#peek-screens}
 
-[SPA](#peek-spa){.peek} では、画面遷移も1枚のページの中で作る：画面ごとにコンテナを作り、表示するコンテナを `set_visibility()` で選ぶ
+画面ごとにコンテナを作り、`set_visibility()` で表示するものを選ぶ（[SPA](#peek-spa){.peek} の作り方）
 
 :::: {.columns}
 
