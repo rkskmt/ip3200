@@ -1,6 +1,6 @@
 ---
 title: "NiceGUIで作るSPAモック"
-subtitle: "PythonだけでWebアプリを動かす"
+subtitle: "WebアプリのMVPを高速作成"
 # Every Python cell is eval: false: without this, Quarto still starts a kernel (several seconds).
 # Remove it before adding a cell that must run.
 execute:
@@ -10,47 +10,156 @@ execute:
 ## {background-color="white" .center .break-slide}
 
 ::: {.break-title}
+MVP
+:::
+
+
+## 『リーン・スタートアップ』
+
+- Eric Ries『リーン・スタートアップ』（[The Lean Startup]{.en}、邦訳は日経BP）
+   - 新しい製品や事業を、無駄なく立ち上げる方法の本
+- **スタートアップ**（[startup]{.en}）：先の見えない状況で、新しい製品やサービスを生み出そうとする組織（Ries の定義）
+- **リーン**（[lean]{.en}）：無駄のない
+   - トヨタ生産方式などを研究した米国の研究者が名付けた「リーン生産方式」から
+
+::: {.callout-note title="著者自身の経験"}
+- 公開前に何年もかけて作り込んだ製品（There.com）は、公開後まもなく失敗
+- 半年で出来の悪い初版を公開した製品（IMVU）は、利用者の反応を見て直し、成功
+:::
+
+
+## 封筒詰めの競争
+
+『リーン・スタートアップ』に出てくる話（元は『リーン・シンキング』）
+
+- 父親と幼い娘2人が、ニュースレターを封筒に詰めて送る
+   - 1通ごとに、折る・封筒に入れる・封をする・切手を貼る
+- 封筒を半分ずつ分け、別の進め方で競争した
+
+| | 進め方 |
+|---|---|
+| 娘たち | 全部折ってから、全部に封をして、全部に切手を貼る |
+| 父親 | 1通ずつ、最後まで仕上げる |
+
+::: {.callout-important title="質問"}
+先に終わったのはどちら？
+:::
+
+
+## 1通ずつ仕上げると、問題に早く気づく
+
+- 勝ったのは父親
+   - 工程ごとにまとめると、途中まで仕上げた封筒の山を並べたり運んだりする手間が増える
+- もし手紙が封筒に入らなかったら？
+   - 工程ごとにまとめる：全部折り終えてから気づく
+   - 1通ずつ：1通目で気づく
+
+::: {.takeaway}
+製品も同じ。利用者が欲しがらない製品なら、早く分かるほどよい
+:::
+
+
+## 靴はネットで売れるか
+
+- **Zappos**：靴のネット通販の会社
+- 創業者 Nick Swinmurn が確かめたかったこと：試し履きできない靴を、人はネットで買うか？
+   - 売れるなら、倉庫・在庫・注文の仕組みが要る
+   - 全部用意してから売れないと分かれば、すべて無駄になる
+
+::: {.callout-important title="質問"}
+倉庫も在庫も用意せずに確かめるには？
+:::
+
+
+## 店の靴の写真を載せて、売ってみた
+
+- 近所の靴屋に頼んで店の靴の写真を撮り、Webページに載せた
+- 注文が来たら、写真を撮った店で定価で靴を買って発送
+- アンケートとの違い
+   - アンケートで分かるのは、「買う」と答えるかどうか
+   - 写真のページで分かるのは、実際にお金を払って買うかどうか
+
+::: {.takeaway}
+聞いた答えではなく、実際の行動で確かめる
+:::
+
+
+## MVP（[**Minimum Viable Product**]{.en}）
+
+- **MVP**：最小の手間で、利用者について確かな学びをいちばん多く得られる版
+   - 機能を減らすこと自体が目的ではない（目的は学ぶこと）
+- Zappos の写真のページも MVP
+
+::: {.caption-note}
+言葉を作ったのは Frank Robinson。Ries が広めた（定義は Ries のブログ記事 [Minimum Viable Product: a guide](https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html) から）
+:::
+
+
+## 作る・測る・学ぶを速く回す
+
+```{.d2 sketch="true" width="62%"}
+direction: right
+B: 作る\n（Build） {style.fill: "#e3f2fd"}
+M: 測る\n（Measure） {style.fill: "#fff3e0"}
+L: 学ぶ\n（Learn） {style.fill: "#e8f5e9"}
+B -> M: 製品
+M -> L: データ
+L -> B: 次に作るもの
+```
+
+- 1周が小さいほど、外れに早く気づく
+   - 封筒詰め：1通ずつ仕上げる
+   - Zappos：倉庫の代わりに写真のページ
+
+
+## Y Combinator
+
+- **Y Combinator**（YC）：スタートアップに投資し、短期間で育てる組織
+   - 出身企業：Airbnb、Dropbox、Stripe、Reddit
+- YC の標語：Make something people want（人が欲しがるものを作れ）
+- 創業者の1人 Paul Graham の助言：Launch fast（早く公開せよ）
+   - 公開すると、何を作るべきだったかが分かる（[Startups in 13 Sentences](https://paulgraham.com/13sentences.html)）
+
+
+## 最終課題：MVPを作る
+
+最終課題では、企画したアプリの MVP を作る
+
+```{.d2 sketch="true" width="92%"}
+direction: right
+I: 企画 {style.fill: "#f5f5f5"}
+W: ワイヤーフレーム {style.fill: "#f5f5f5"}
+K: 動くモック\nNiceGUI {style.fill: "#fff3e0"; style.stroke-width: 4}
+A: データをつなぐ\n自作API {style.fill: "#f5f5f5"}
+P: MVP\n最終課題 {style.fill: "#e8f5e9"}
+I -> W -> K -> A -> P
+```
+
+
+## モック（[mock]{.en}）
+
+- **モック**：見た目を簡略化した試作品
+   - 画面の配置と遷移は動くが、中身のデータは仮
+- [ワイヤーフレーム](wireframe.qmd) の配置と遷移を、実際に操作して確かめるためのもの
+
+
+## {background-color="white" .center .break-slide}
+
+::: {.break-title}
 NiceGUI
 :::
 
 
-## 画面設計から実装へ
+## Pythonだけで画面を作る：NiceGUI
 
-- **モック**（[mock]{.en}）：見た目を簡略化した試作品
-- 動く画面で、[ワイヤーフレーム](wireframe.qmd) の配置と遷移を確かめるためのもの
-
-
-## SPA（Single Page Application）
-
-- **SPA** = ==1枚のページの中で画面を切り替える== 方式のWebアプリ
-   - ページ全体を読み込み直さず、表示内容を更新する
-
-
-## NiceGUI：Pythonだけで SPA
-
-- **NiceGUI**（[nicegui.io](https://nicegui.io/)）= ==Pythonだけ== でSPAを作れるフレームワーク
+- Webの画面は、ふつう HTML・CSS・JavaScript で書く
+- **NiceGUI**（[nicegui.io](https://nicegui.io/)）：Pythonだけで Web の画面を作れるフレームワーク
    - **フレームワーク**（[framework]{.en}）：開発の土台になるプログラム群
 
 #### インストール
 
 ```bash
 pip install nicegui==3.16.0
-```
-
-```{.d2 sketch="true" width="88%"}
-direction: right
-B: Webブラウザ {
-  style.fill: "#e3f2fd"
-  V: Vue\n（画面を描く）
-}
-S: Pythonサーバ {
-  style.fill: "#e8f5e9"
-  direction: down
-  A: 自分のコード\n（ui.label など）
-  F: FastAPI\n（NiceGUIが内蔵）
-  A <-> F
-}
-B <-> S: HTTP\nWebSocket
 ```
 
 
@@ -493,6 +602,16 @@ ui.run(host="127.0.0.1")
 ```
 
 
+## SPA（[**Single Page Application**]{.en}）
+
+ワイヤーフレームの矢印（画面遷移）をWebで作る方法は2通り
+
+- 画面ごとに別のページを用意する
+   - 遷移のたびに、ページ全体を読み込み直す
+- **SPA**：1枚のページの中で、表示する部分を入れ替える
+   - ページ全体は読み込み直さない
+
+
 ## 画面を切り替える {#peek-screens}
 
 画面ごとにコンテナを作り、表示するコンテナを `set_visibility()` で選ぶ
@@ -597,6 +716,7 @@ ui.run(host="127.0.0.1")
 
 ## まとめ
 
+- **MVP**：最小の手間で、利用者について確かな学びをいちばん多く得られる版
 - **SPA**：1枚のページの中で画面を切り替えるWebアプリ
 - **NiceGUI**：PythonだけでWeb画面を作るフレームワーク
 - 画面を作る基本操作
