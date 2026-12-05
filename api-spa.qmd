@@ -16,8 +16,10 @@ execute:
 
 ## 画面とデータを別のプログラムにする
 
+[SPA](nicegui.qmd#peek-spa){.peek} の画面のプログラムは、データだけを受け取って画面を書き換える
+
 - **API**（[Application Programming Interface]{.en}）：プログラム同士がデータをやり取りする窓口
-- ==APIを自分で作り、自分の画面から呼ぶ==
+- ==データを返すAPIを自分で作り、自分の画面から呼ぶ==
 
 ```{.d2 sketch="true" width="92%"}
 direction: right
@@ -181,7 +183,7 @@ uvicorn.run(api, port=8000)
 :::
 
 
-## URLパラメータで指定した質問を返す
+## URLパラメータで指定した質問を返す {#peek-type-hint}
 
 - **URLパラメータ**（[query parameter]{.en}）：URLの `?` の後ろに書く `名前=値`
 - [Wikipedia API](wiki-api.qmd) の `params=` で渡していたもの
@@ -246,8 +248,6 @@ import requests
 
 API_URL = "http://127.0.0.1:8000/api"
 
-container = ui.column().classes("w-full gap-4 p-4")
-
 def load_questions():
     container.clear()
     response = requests.get(f"{API_URL}/questions", timeout=5)
@@ -262,6 +262,7 @@ def load_questions():
                     ui.label(f"・{choice}").classes("ml-4")
 
 ui.button("質問を読み込む", on_click=load_questions)
+container = ui.column().classes("w-full gap-4 p-4")
 
 ui.run(host="127.0.0.1")
 ```
@@ -291,6 +292,7 @@ ui.run(host="127.0.0.1")
 ## 番号を指定して質問を取得する
 
 - URLパラメータは `requests.get()` の `params=` に渡す
+- 入力欄の値は文字列のまま渡す（[FastAPI が整数に変換する](#peek-type-hint){.peek}）
 
 ```python
 from nicegui import ui
@@ -298,12 +300,11 @@ import requests
 
 API_URL = "http://127.0.0.1:8000/api"
 
-id_input = ui.number("質問の番号", value=1, min=1, precision=0)
-container = ui.column().classes("w-full gap-4 p-4")
-
 def load_question():
+    if not id_input.value:
+        return
     container.clear()
-    params = {"id": int(id_input.value)}
+    params = {"id": id_input.value}
     response = requests.get(f"{API_URL}/question", params=params, timeout=5)
     response.raise_for_status()
     question = response.json()
@@ -315,7 +316,9 @@ def load_question():
             for choice in question["choices"]:
                 ui.label(f"・{choice}").classes("ml-4")
 
+id_input = ui.input("質問の番号", value="1")
 ui.button("質問を読み込む", on_click=load_question)
+container = ui.column().classes("w-full gap-4 p-4")
 
 ui.run(host="127.0.0.1")
 ```
