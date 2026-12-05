@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  Template for a picture of terminal windows side by side (see
+  doc/slide-notation.md, "ターミナルの絵"). Copy it, change the titles and the
+  output, and screenshot it with the command in that doc.
+
+  This layout (two 590px windows) screenshots without margin at
+  --window-size=1248,376. A different number of windows or body height
+  changes that size: check the PNG for a white strip or a cut edge.
+  Paste real output: run the program and copy what the terminal printed.
+-->
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff}
+#stage{display:flex;gap:36px;padding:14px;width:fit-content;background:#fff}
+.win{width:590px;border-radius:10px;overflow:hidden;
+  box-shadow:0 5px 14px rgba(0,0,0,.25);border:1px solid #444}
+.bar{background:#2b2f3a;color:#e8e8e8;font:600 22px "Noto Sans CJK JP";padding:8px 16px}
+/* pre-wrap: a long line wraps at the window edge, as in a real terminal */
+.body{background:#12151c;color:#e6e6e6;font:18px/1.5 "DejaVu Sans Mono";padding:14px 16px;
+  white-space:pre-wrap;word-break:break-all;height:270px}
+.cmd{color:#ffd866}  /* what the student types */
+</style></head><body><div id="stage">
+<div class="win"><div class="bar">ターミナル1</div><div class="body">PS C:\work\app> <span class="cmd">python api.py</span>
+INFO:     Started server process [12345]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)</div></div>
+<div class="win"><div class="bar">ターミナル2</div><div class="body">PS C:\work\app> <span class="cmd">python main.py</span>
+NiceGUI ready to go on http://127.0.0.1:8080</div></div>
+</div></body></html>

@@ -10,7 +10,7 @@ Quarto-based website for an information processing course. Written in Japanese.
 
 - **Quarto** website project; slides use the vendored **cleanslidekit-revealjs** extension (theme.scss + custom.css + UI JS + Lua filters, in `_extensions/rkskmt/cleanslidekit/`)
 - **MathJax** for math rendering
-- **D2** (quarto-d2) for diagrams
+- **D2** (quarto-d2) for box-and-arrow diagrams only. Do not force other pictures into D2: a terminal window or a screen is drawn as HTML and screenshotted ([doc/slide-notation.md](doc/slide-notation.md) §11)
 - Extensions: `cleanslidekit`, `d2`, `qmd-web` (all vendored; `qmd-web` lets the qmd web editor follow and live-update the published decks). Click-to-zoom images use Quarto's built-in lightbox (`lightbox: auto`; built in since Quarto 1.4, so the old `quarto-ext/lightbox` extension is not needed)
 
 ## Structure
@@ -135,7 +135,7 @@ document.addEventListener('keydown', function(e) {
 
 ## Reference Docs
 
-- **[doc/slide-notation.md](doc/slide-notation.md)** — image/citation overlay notation (`.fig-cite`, `.content-box`, etc.) and the mini slide (`.mini-slide`)
+- **[doc/slide-notation.md](doc/slide-notation.md)** — image/citation overlay notation (`.fig-cite`, `.content-box`, etc.), the mini slide (`.mini-slide`), and which tool draws which figure (D2 vs. screenshots; terminal pictures)
 - **[doc/deploy.md](doc/deploy.md)** — GitHub Pages deploy instructions
 - **[doc/troubleshooting.md](doc/troubleshooting.md)** — CSS/style changes: which custom.css to edit, Pandoc vs reveal layers, cache issues
 - **[doc/engaging-lecture-design.md](doc/engaging-lecture-design.md)** — lecture design playbook (cold open, quiz-then-reveal, one-dataset-per-section)

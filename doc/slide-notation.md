@@ -440,3 +440,53 @@ print(df.columns)
 
 実装は cleanslidekit 拡張の `mini-slide.lua` と `custom.css`。部品と属性の一覧は
 `_extensions/rkskmt/cleanslidekit/_schema.yml` にもある。
+
+---
+
+## 11. 図の作り方：D2 にこだわらない
+
+D2 は箱と矢印の図（流れ・構成・関係）のための道具。「本物の画面に見えること」が要点の絵には使わない。
+D2 では複数行のラベルが行ごとに中央揃えになり、ウィンドウにも見えない。
+描きたいものに合う手段を選ぶ。
+
+| 描きたいもの | 手段 |
+|---|---|
+| 流れ・構成・関係（箱と矢印） | D2 |
+| 実際の画面（アプリ・ブラウザ） | スクリーンショット |
+| ターミナルのウィンドウ | HTML で描いてスクリーンショット（下記） |
+
+### ターミナルの絵
+
+ターミナル1つの出力を見せるだけなら、ふつうのコードブロックでよい（例：`nicegui.qmd` の「NiceGUIのプログラムを起動する」）。
+**ウィンドウを複数同時に開く様子**を見せたいときは絵にする（例：`api-spa.qmd` の「サーバーを2つ起動する」）。
+
+- ウィンドウは**横に並べる**。重ねない（後ろの出力が隠れる）
+- 文字は左寄せ。長い行は、本物のターミナルと同じくウィンドウの端で折り返す
+- 出力は**実際に起動して写す**。行を省いたり、途中で改行したりしない
+- エディタ（VS Code）の枠で囲まない。ターミナルだけを描く
+- ウィンドウのタイトルは「ターミナル1」「ターミナル2」。本文の手順と同じ呼び方にする
+
+作り方：
+
+1. `tools/terminal-figure.html` をコピーし、タイトルと出力を書き換える
+2. Chromium でスクリーンショットを撮る（`quarto install chromium` で入るもの、または Chrome）
+
+   ```bash
+   "$CHROME" --headless --hide-scrollbars --force-device-scale-factor=1.5 \
+     --window-size=1248,376 --screenshot="$PWD/raw.png" file://$PWD/my-figure.html
+   ```
+
+   `--window-size` はテンプレートの2ウィンドウの大きさ。ウィンドウの数や高さを変えたら合わせて変え、PNG の端に白い帯や切れがないか確かめる
+3. 256色に減らして `imgs/<デッキ名>/` に置く（表示する図は 1920×1080・256色以内：`CLAUDE.md`）
+
+   ```bash
+   python -c "from PIL import Image; Image.open('raw.png').convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT).save('imgs/api-spa/two_terminals.png', optimize=True)"
+   ```
+
+4. スライドには幅の割合で置く
+
+   ```markdown
+   ::: {.fig width="92%"}
+   ![](imgs/api-spa/two_terminals.png)
+   :::
+   ```
