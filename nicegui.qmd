@@ -579,7 +579,6 @@ R: ui.row {
 
 | 分類 | メソッド | 効果 |
 |--|-------|--------|
-| 見た目 | `.classes("クラス名")` | スタイル用クラスを付ける |
 | 内容 | `.clear()` | 中身を全部消す |
 | 内容 | `.delete()` | コンテナ自体を削除 |
 | 表示 | `.set_visibility(True/False)` | 表示・非表示の切り替え |
@@ -588,7 +587,8 @@ R: ui.row {
 ## 見た目を変える：`.classes()`
 
 - **Tailwind CSS** は、クラス名で色・余白・配置などを指定するCSSフレームワーク
-- `.classes()` にクラス名を渡す
+- `.classes()` でクラス名を渡す
+   - ラベル・ボタン・コンテナのどれにも付けられる
    - 複数指定するときは半角スペースで区切る
 
 
@@ -680,14 +680,16 @@ ui.run(host="127.0.0.1")
 ::: {.fig width="100%"}
 ![](imgs/nicegui/input_form.png)
 :::
+
+::: {.caption-note .left}
+- `name_input.value`：入力欄の値
+- `if not name: return`：入力が空なら、追加せずに関数を終了
+- `add_item` の中身が動くのはボタンを押したとき
+   - そのときには、後ろの行で作った `list_view` もできている
+:::
 :::
 
 ::::
-
-::: {.caption-note}
-- `name_input.value`：入力欄の値
-- `if not name: return`：入力が空なら、追加せずに関数を終了
-:::
 
 
 ## **Tweak** 一覧の配置を変える {.badge-practice}
