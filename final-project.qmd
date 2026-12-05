@@ -303,7 +303,7 @@ ui.run(host="127.0.0.1")
 5. zipにして別のフォルダに解凍し、動作確認後に提出
 
 ::: {.callout-tip title="参照先"}
-- 画面の部品・スタイル：[NiceGUI](nicegui.qmd)
+- 画面のUIパーツ・スタイル：[NiceGUI](nicegui.qmd)
 - APIとJSON：[自作API+SPA](api-spa.qmd)
 - 画面構成：[ワイヤーフレーム](wireframe.qmd)
 :::

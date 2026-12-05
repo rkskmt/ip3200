@@ -418,7 +418,7 @@ print(response.text) # 本文。bodyのこと
 ::: {.callout-tip title="status codeは同じ、Content-Typeだけ違う"}
 - どちらも成功なのでstatus codeは `200`
 - 一方、`Content-Type`はWebページが `text/html`、アイコンが `image/x-icon`
-- ブラウザは別々のURLへGETし、受け取った部品を組み合わせて画面を作る
+- ブラウザは別々のURLへGETし、受け取ったHTMLや画像を組み合わせて画面を作る
 :::
 
 
