@@ -1362,28 +1362,14 @@
     "href": "nicegui.html#section",
     "title": "NiceGUIで作るSPAモック",
     "section": "",
-    "text": "NiceGUI"
-  },
-  {
-    "objectID": "nicegui.html#画面設計から実装へ",
-    "href": "nicegui.html#画面設計から実装へ",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "画面設計から実装へ",
-    "text": "画面設計から実装へ\n\n\nモック（mock）：見た目を簡略化した試作品\n動く画面で、ワイヤーフレーム の配置と遷移を確かめるためのもの"
+    "text": "MVP"
   },
   {
     "objectID": "nicegui.html#spasingle-page-application",
     "href": "nicegui.html#spasingle-page-application",
     "title": "NiceGUIで作るSPAモック",
     "section": "SPA（Single Page Application）",
-    "text": "SPA（Single Page Application）\n\n\nSPA = 1枚のページの中で画面を切り替える 方式のWebアプリ\n\nページ全体を読み込み直さず、表示内容を更新する"
-  },
-  {
-    "objectID": "nicegui.html#niceguipythonだけで-spa",
-    "href": "nicegui.html#niceguipythonだけで-spa",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "NiceGUI：Pythonだけで SPA",
-    "text": "NiceGUI：Pythonだけで SPA\n\n\nNiceGUI（nicegui.io）= Pythonだけ でSPAを作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npip install nicegui==3.16.0"
+    "text": "SPA（Single Page Application）\n\nワイヤーフレームの矢印（画面遷移）をWebで作る方法は2通り\n\n画面ごとに別のページを用意する\n\n遷移のたびに、ページ全体を読み込み直す\n\nSPA：1枚のページの中で、表示する部分を入れ替える\n\nページ全体は読み込み直さない"
   },
   {
     "objectID": "nicegui.html#ボタンを押すと何が起きているか",
@@ -1523,7 +1509,7 @@
     "href": "nicegui.html#まとめ",
     "title": "NiceGUIで作るSPAモック",
     "section": "まとめ",
-    "text": "まとめ\n\n\nSPA：1枚のページの中で画面を切り替えるWebアプリ\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\n部品を置く（ui.label / ui.button / ui.input）\n箱に入れる（コンテナ + with）\n反応させる（on_click にコールバック登録）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\nデータをファイルから取得する方法：自作API+SPA"
+    "text": "まとめ\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\nSPA：1枚のページの中で画面を切り替えるWebアプリ\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\n部品を置く（ui.label / ui.button / ui.input）\n箱に入れる（コンテナ + with）\n反応させる（on_click にコールバック登録）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\nデータをファイルから取得する方法：自作API+SPA"
   },
   {
     "objectID": "list.html#復習listとは",
@@ -4184,5 +4170,96 @@
     "title": "発表",
     "section": "以下のように評価可能",
     "text": "以下のように評価可能\n\n\n\n\n\n\n\n\n対象\nチェックされる観点\n\n\n\n\n課題\n誰の何の問題かが具体的か。ペインの根拠を示しているか\n\n\nコンセプト\n課題の問題を解決するアイデアか。荒唐無稽ではなく現在の技術で実装可能か\n\n\n機能\n特徴が理解できるか。機能がコンセプトに合っているか。\n\n\nユーザ体験\n操作の順に画面がつながっているか。明らかな抜け はないか（例：ログインが必須の設計なのにログイン画面がない等）\n\n\n発展性\n提案が課題の問題に沿っているか。明らかな論理的飛躍がないか。何がどう良くなるかを明示できているか\n\n\nまとめ\n課題から発展性までの要点を総括しているか\n\n\n全体\nアイデアの独自性・実用性・有用性"
+  },
+  {
+    "objectID": "nicegui.html#リーンスタートアップ",
+    "href": "nicegui.html#リーンスタートアップ",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "『リーン・スタートアップ』",
+    "text": "『リーン・スタートアップ』\n\n\n\n\nEric Ries『リーン・スタートアップ』（The Lean Startup、邦訳は日経BP）\n\n新しい製品や事業を、無駄なく立ち上げる方法の本\n\nスタートアップ（startup）：先の見えない状況で、新しい製品やサービスを生み出そうとする組織（Ries の定義）\nリーン（lean）：無駄のない\n\nトヨタ生産方式などを研究した米国の研究者が名付けた「リーン生産方式」から\n\n\n\n\n\n写真: kawanet, CC BY 2.0, via Wikimedia Commons\n\n\n\n発売時の対談（2011年）"
+  },
+  {
+    "objectID": "nicegui.html#封筒詰めの競争",
+    "href": "nicegui.html#封筒詰めの競争",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "封筒詰めの競争",
+    "text": "封筒詰めの競争\n\n『リーン・スタートアップ』に出てくる話（元は『リーン・シンキング』）\n\n父親と幼い娘2人が、ニュースレターを封筒に詰めて送る\n\n1通ごとに、折る・封筒に入れる・封をする・切手を貼る\n\n封筒を半分ずつ分け、別の進め方で競争した\n\n\n\n\n\n進め方\n\n\n\n\n娘たち\n全部折ってから、全部に封をして、全部に切手を貼る\n\n\n父親\n1通ずつ、最後まで仕上げる\n\n\n\n\n\n\n\n\n\n\n質問\n\n\n先に終わったのはどちら？"
+  },
+  {
+    "objectID": "nicegui.html#通ずつ仕上げると問題に早く気づく",
+    "href": "nicegui.html#通ずつ仕上げると問題に早く気づく",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "1通ずつ仕上げると、問題に早く気づく",
+    "text": "1通ずつ仕上げると、問題に早く気づく\n\n\n\n\n勝ったのは父親\n\n工程ごとにまとめると、途中まで仕上げた封筒の山を並べたり運んだりする手間が増える\n\nもし手紙が封筒に入らなかったら？\n\n工程ごとにまとめる：全部折り終えてから気づく\n1通ずつ：1通目で気づく\n\n\n\n\n\n写真: whereisthered08, CC BY 2.0, via Wikimedia Commons\n\n\n\n\n製品も同じ。利用者が欲しがらない製品なら、早く分かるほどよい"
+  },
+  {
+    "objectID": "nicegui.html#靴はネットで売れるか",
+    "href": "nicegui.html#靴はネットで売れるか",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "靴はネットで売れるか",
+    "text": "靴はネットで売れるか\n\n\n\n\nZappos：靴のネット通販の会社\n創業者 Nick Swinmurn が確かめたかったこと：試し履きできない靴を、人はネットで買うか？\n\n売れるなら、倉庫・在庫・注文の仕組みが要る\n全部用意してから売れないと分かれば、すべて無駄になる\n\n\n\n\n\n写真: Andrey Filippov, CC BY 2.0, via Wikimedia Commons\n\n\n\n\n\n\n\n\n\n\n質問\n\n\n倉庫も在庫も用意せずに確かめるには？"
+  },
+  {
+    "objectID": "nicegui.html#店の靴の写真を載せて売ってみた",
+    "href": "nicegui.html#店の靴の写真を載せて売ってみた",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "店の靴の写真を載せて、売ってみた",
+    "text": "店の靴の写真を載せて、売ってみた\n\n\n近所の靴屋に頼んで店の靴の写真を撮り、Webページに載せた\n注文が来たら、写真を撮った店で定価で靴を買って発送\nアンケートとの違い\n\nアンケートで分かるのは、「買う」と答えるかどうか\n写真のページで分かるのは、実際にお金を払って買うかどうか\n\n\n\n聞いた答えではなく、実際の行動で確かめる"
+  },
+  {
+    "objectID": "nicegui.html#mvpminimum-viable-product",
+    "href": "nicegui.html#mvpminimum-viable-product",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "MVP（Minimum Viable Product）",
+    "text": "MVP（Minimum Viable Product）\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\n\n機能を減らすこと自体が目的ではない（目的は学ぶこと）\n\nZappos の写真のページも MVP\n\n\n言葉を作ったのは Frank Robinson。Ries が広めた（定義は Ries のブログ記事 Minimum Viable Product: a guide から）"
+  },
+  {
+    "objectID": "nicegui.html#作る測る学ぶを速く回す",
+    "href": "nicegui.html#作る測る学ぶを速く回す",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作る・測る・学ぶを速く回す",
+    "text": "作る・測る・学ぶを速く回す\n\n\n\n1周が小さいほど、外れに早く気づく\n\n封筒詰め：1通ずつ仕上げる\nZappos：倉庫の代わりに写真のページ"
+  },
+  {
+    "objectID": "nicegui.html#y-combinator",
+    "href": "nicegui.html#y-combinator",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Y Combinator",
+    "text": "Y Combinator\n\nY Combinator（YC）：スタートアップに投資し、短期間で育てる組織\n\n出身企業：Airbnb、Dropbox、Stripe、Reddit\n\nYC の標語：Make something people want（人が欲しがるものを作れ）\n創業者の1人 Paul Graham の助言：Launch fast（早く公開せよ）\n\n公開すると、何を作るべきだったかが分かる（Startups in 13 Sentences）\n\n\n\n\n写真: Kevin Hale, CC BY-SA 2.0, via Wikimedia Commons\n\n\n\nYC に参加したスタートアップの前で話す Paul Graham（2009年）"
+  },
+  {
+    "objectID": "nicegui.html#最終課題mvpを作る",
+    "href": "nicegui.html#最終課題mvpを作る",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "最終課題：MVPを作る",
+    "text": "最終課題：MVPを作る\n\n最終課題では、企画したアプリの MVP を作る"
+  },
+  {
+    "objectID": "nicegui.html#モックmock",
+    "href": "nicegui.html#モックmock",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "モック（mock）",
+    "text": "モック（mock）\n\n\nモック：見た目を簡略化した試作品\n\n画面の配置と遷移は動くが、中身のデータは仮\n\nワイヤーフレーム の配置と遷移を、実際に操作して確かめるためのもの"
+  },
+  {
+    "objectID": "nicegui.html#section-1",
+    "href": "nicegui.html#section-1",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "NiceGUI"
+  },
+  {
+    "objectID": "nicegui.html#pythonだけで画面を作るnicegui",
+    "href": "nicegui.html#pythonだけで画面を作るnicegui",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Pythonだけで画面を作る：NiceGUI",
+    "text": "Pythonだけで画面を作る：NiceGUI\n\n\nWebの画面は、ふつう HTML・CSS・JavaScript で書く\nNiceGUI（nicegui.io）：Pythonだけで Web の画面を作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npip install nicegui==3.16.0"
+  },
+  {
+    "objectID": "nicegui.html#著者自身の経験",
+    "href": "nicegui.html#著者自身の経験",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "著者自身の経験",
+    "text": "著者自身の経験\n\nRies は、進め方の違う2つの製品の開発に関わった\n\n\n\n\n\n\n\n\n製品\n進め方\n結果\n\n\n\n\nThere.com\n公開前に何年もかけて作り込んだ\n公開後まもなく失敗\n\n\nIMVU\n半年で、出来の悪い初版を公開した\n利用者の反応を見て直し、成功\n\n\n\n\n差を生んだのは、アイデアの良し悪しではなく進め方"
   }
 ]

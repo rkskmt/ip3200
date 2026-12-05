@@ -258,7 +258,7 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="b135756be3c4562a33cd2fa9374798c1e35354d4">
+  <meta name="qmd-web-source" content="20a2fcd784836c711be1adbcfb1923e0fbc0a77d">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -343,7 +343,7 @@ rkskmt
 <li><strong>疎結合</strong>（<span class="en">loose coupling</span>）：相手を取り込まず、許可も要らない、ゆるいつなぎ方</li>
 <li>壊れにくく、誰にも断らずに広げられるため、後日<span class="en">World Wide Web</span>として爆発的に普及</li>
 </ul>
-<div id="cabb173d" class="cell" data-execution_count="1">
+<div id="a97bbb48" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -525,7 +525,7 @@ rkskmt
 <li>リクエスト：サーバに返信を要求すること</li>
 <li>レスポンス：リクエストに対するサーバの返信</li>
 </ul>
-<div id="e9072558" class="cell" data-execution_count="2">
+<div id="bada4518" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -549,7 +549,7 @@ rkskmt
 <li>テキストとは限らない。例えば、画像だったらバイナリファイル</li>
 </ul></li>
 </ul>
-<div id="297aa2e3" class="cell" data-execution_count="3">
+<div id="57201c54" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -599,7 +599,7 @@ rkskmt
 <span id="cb8-3"><a aria-label="3"></a>&lt;!doctype html&gt;</span>
 <span id="cb8-4"><a aria-label="4"></a>&lt;html class="no-js" lang="en" dir="ltr"&gt;</span>
 <span id="cb8-5"><a aria-label="5"></a>  ...</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="caption-note">
+<div class="caption-note left">
 <p><strong>1行目</strong> が status code（<code>200</code>）。<strong>2行目の辞書</strong> が response headers——応答には本文だけでなく、サーバがつけた <code>名前: 値</code> の付加情報がこうして必ず一緒に届く。<code>content-type: text/html</code> は「bodyはHTML」の意味。<strong>3行目以降</strong> が body</p>
 </div>
 </div>
@@ -921,7 +921,7 @@ rkskmt
 <span id="cb13-3"><a aria-label="3"></a></span>
 <span id="cb13-4"><a aria-label="4"></a>res_dict <span class="op">=</span> json.loads(response.text) <span class="co"># これでdictになる</span></span>
 <span id="cb13-5"><a aria-label="5"></a><span class="bu">print</span>(<span class="bu">type</span>(res_dict), res_dict)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="83e7d33b" class="cell" data-execution_count="4">
+<div id="927e4cf5" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1146,7 +1146,7 @@ rkskmt
 <span id="cb17-19"><a aria-label="19"></a><span class="bu">print</span>(<span class="ss">f"最小:   </span><span class="sc">{</span>views<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss">回"</span>)</span>
 <span id="cb17-20"><a aria-label="20"></a><span class="bu">print</span>(<span class="ss">f"平均:   </span><span class="sc">{</span>views<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">回"</span>)</span>
 <span id="cb17-21"><a aria-label="21"></a><span class="bu">print</span>(<span class="ss">f"中央値: </span><span class="sc">{</span>np<span class="sc">.</span>median(views)<span class="sc">:.0f}</span><span class="ss">回"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fb93d931" class="cell" data-execution_count="5">
+<div id="7c11afb6" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-stdout">
 <pre><code>日数:   365
 最大:   52168回
@@ -1300,7 +1300,7 @@ rkskmt
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a aria-label="1"></a>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)</span>
 <span id="cb19-2"><a aria-label="2"></a>AppleWebKit/537.36 (KHTML, like Gecko)</span>
 <span id="cb19-3"><a aria-label="3"></a>Chrome/&lt;major&gt;.0.0.0 Safari/537.36</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="caption-note">
+<div class="caption-note left">
 <p><strong>この文字列の読み方：</strong> <a href="https://www.chromium.org/updates/ua-reduction/">ChromeのUser-Agent削減</a>と歴史的な互換性のため、古いOS・CPU名や複数ブラウザ名が共存する。正確な端末情報ではなく、ソフトウェアが名乗る識別子。</p>
 </div>
 
