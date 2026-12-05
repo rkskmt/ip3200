@@ -192,7 +192,7 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="7e0aaad5b40cd708c32b64db57533c987f93a0e8">
+  <meta name="qmd-web-source" content="d10f0080b67d252ddc572ead1f2bf3f62c809f34">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -225,7 +225,7 @@ rkskmt
 </div>
 <ol start="0">
 <li>紙とペンを用意</li>
-<li>スマホの画面の枠を描き、その中に部品を配置</li>
+<li>スマホの画面の枠を描き、その中にUIパーツ（<span class="en">UI element</span>）を配置</li>
 <li>チームの中で絵を比較（同じところ・違うところ）</li>
 </ol>
 <div title="四角と文字で描く">
@@ -238,7 +238,7 @@ rkskmt
 <p><strong>四角と文字で描く</strong></p>
 </div>
 <div class="callout-content">
-<p>絵のうまさは関係ない。部品は四角で描き、何の部品かを文字で書き添える</p>
+<p>絵のうまさは関係ない。UIパーツは四角で描き、ボタンや入力欄といった種類を文字で書き添える</p>
 </div>
 </div>
 </div>
@@ -364,7 +364,7 @@ rkskmt
 </tr>
 <tr class="even">
 <td><strong>見た目まで作り込んだデザイン</strong></td>
-<td>色・余白・周りの部品との位置関係を直す</td>
+<td>色・余白・周りのUIパーツとの位置関係を直す</td>
 </tr>
 <tr class="odd">
 <td><strong>実装したアプリ</strong></td>
@@ -445,7 +445,7 @@ rkskmt
 </tr>
 <tr class="even">
 <td><strong>エンジニア</strong></td>
-<td>必要な部品、画面ごとに必要なデータ</td>
+<td>必要なUIパーツ、画面ごとに必要なデータ</td>
 </tr>
 <tr class="odd">
 <td><strong>PM</strong>（<span class="en"><strong>Product Manager</strong></span>）</td>
@@ -485,14 +485,14 @@ rkskmt
 </div></div>
 </div>
 </section>
-<section id="部品を画面に置く" class="slide level2 scrollable">
-<h2>部品を画面に置く</h2>
+<section id="uiパーツを画面に置く" class="slide level2 scrollable">
+<h2>UIパーツを画面に置く</h2>
 <div class="slide-body">
 <div class="columns">
 <div class="column" style="width:40%;">
 <ol>
-<li>ワイヤーフレーム ライブラリーの部品（ボタン・入力欄など）を、スマホの画面の上にドラッグ</li>
-<li>部品の文字を、チームのアプリの内容に書き換え</li>
+<li>ワイヤーフレーム ライブラリーのUIパーツ（ボタン・入力欄など）を、スマホの画面の上にドラッグ</li>
+<li>UIパーツの文字を、チームのアプリの内容に書き換え</li>
 </ol>
 </div><div class="column" style="width:60%;">
 <div class="fig">
@@ -526,7 +526,7 @@ rkskmt
 </tr>
 <tr class="even">
 <td><strong>Ctrl + D</strong></td>
-<td>選択した部品を複製</td>
+<td>選択したUIパーツを複製</td>
 </tr>
 </tbody>
 </table>
@@ -573,7 +573,7 @@ rkskmt
 <thead>
 <tr class="header">
 <th>系統</th>
-<th>定番の部品</th>
+<th>定番のUIパーツ</th>
 </tr>
 </thead>
 <tbody>
@@ -626,21 +626,21 @@ rkskmt
 <li>これまで使ってきたチームのボードの、空いている場所を作業場所に決定</li>
 <li>最初に作る画面を <strong>3つ</strong> 決め、画面ごとに担当を決定</li>
 <li>モバイルの画面を横並びで3つ配置</li>
-<li>担当の画面に、前ページの画面パターンから選んだ部品を配置</li>
+<li>担当の画面に、前ページの画面パターンから選んだUIパーツを配置</li>
 <li><strong>L</strong> の矢印で、ボタンと遷移先の画面を接続</li>
 <li>矢印をチーム全員でたどり、戻る手段のない画面がないか確認</li>
 </ol>
-<div title="どの画面にも出る部品">
+<div title="どの画面にも出るUIパーツ">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>どの画面にも出る部品</strong></p>
+<p><strong>どの画面にも出るUIパーツ</strong></p>
 </div>
 <div class="callout-content">
-<p>下タブのように、どの画面にも出る部品は、1人が作り、ほかの画面へ複製する</p>
+<p>下タブのように、どの画面にも出るUIパーツは、1人が作り、ほかの画面へ複製する</p>
 </div>
 </div>
 </div>
@@ -668,7 +668,7 @@ rkskmt
 <ul>
 <li>開発の現場では、<strong>Figma</strong>（フィグマ）などの画面設計専用のツールも広く使われる
 <ul>
-<li>部品の使い回し、実装に必要な寸法の確認、クリックで動く試作までを1つのツールで扱える</li>
+<li>UIパーツの使い回し、実装に必要な寸法の確認、クリックで動く試作までを1つのツールで扱える</li>
 </ul></li>
 <li>Figma を個人で使えるのは、日本では18歳以上
 <ul>

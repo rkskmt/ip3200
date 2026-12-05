@@ -11,7 +11,7 @@
     "href": "wireframe.html#演習-説明だけで画面を描く",
     "title": "Miroでワイヤーフレーム",
     "section": "演習 説明だけで画面を描く",
-    "text": "演習 説明だけで画面を描く\n\n\n「今日の予定と、締め切りが近い課題を確認できるホーム画面」を、この説明だけを手がかりに、相談せずに各自で紙に描け（30秒）。\n\n\n紙とペンを用意\nスマホの画面の枠を描き、その中に部品を配置\nチームの中で絵を比較（同じところ・違うところ）\n\n\n\n\n\n\n\n\n四角と文字で描く\n\n\n絵のうまさは関係ない。部品は四角で描き、何の部品かを文字で書き添える"
+    "text": "演習 説明だけで画面を描く\n\n\n「今日の予定と、締め切りが近い課題を確認できるホーム画面」を、この説明だけを手がかりに、相談せずに各自で紙に描け（30秒）。\n\n\n紙とペンを用意\nスマホの画面の枠を描き、その中にUIパーツ（UI element）を配置\nチームの中で絵を比較（同じところ・違うところ）\n\n\n\n\n\n\n\n\n四角と文字で描く\n\n\n絵のうまさは関係ない。UIパーツは四角で描き、ボタンや入力欄といった種類を文字で書き添える"
   },
   {
     "objectID": "wireframe.html#同じ説明でも描く画面は人によって違う",
@@ -46,7 +46,7 @@
     "href": "wireframe.html#変更は早い段階ほど手間が少ない",
     "title": "Miroでワイヤーフレーム",
     "section": "変更は、早い段階ほど手間が少ない",
-    "text": "変更は、早い段階ほど手間が少ない\n\n\n「ボタンの位置を変えたい」ときの作業\n\n\n\n\n\n\n\n段階\n必要な作業\n\n\n\n\nワイヤーフレーム\n四角を動かす\n\n\n見た目まで作り込んだデザイン\n色・余白・周りの部品との位置関係を直す\n\n\n実装したアプリ\nコードを書き換え、動作を確かめ直す\n\n\n公開したアプリ\n修正版を配布し、利用者に変更を知らせる\n\n\n\n\nあとの段階ほど、1つの変更で直す場所が増える\n\n\n\n\n\n\n\n\n要するに\n\n\n迷っている点は、ワイヤーフレームの段階で決めておく"
+    "text": "変更は、早い段階ほど手間が少ない\n\n\n「ボタンの位置を変えたい」ときの作業\n\n\n\n\n\n\n\n段階\n必要な作業\n\n\n\n\nワイヤーフレーム\n四角を動かす\n\n\n見た目まで作り込んだデザイン\n色・余白・周りのUIパーツとの位置関係を直す\n\n\n実装したアプリ\nコードを書き換え、動作を確かめ直す\n\n\n公開したアプリ\n修正版を配布し、利用者に変更を知らせる\n\n\n\n\nあとの段階ほど、1つの変更で直す場所が増える\n\n\n\n\n\n\n\n\n要するに\n\n\n迷っている点は、ワイヤーフレームの段階で決めておく"
   },
   {
     "objectID": "wireframe.html#描くと抜けに気づく",
@@ -60,7 +60,7 @@
     "href": "wireframe.html#立場が違っても同じ図で話せる",
     "title": "Miroでワイヤーフレーム",
     "section": "立場が違っても、同じ図で話せる",
-    "text": "立場が違っても、同じ図で話せる\n\n\n\n\n\n\n\n\n立場\nワイヤーフレームで確かめること\n\n\n\n\nUI/UXデザイナー（User Interface / User Experience）\n情報の優先度、操作の流れ\n\n\nエンジニア\n必要な部品、画面ごとに必要なデータ\n\n\nPM（Product Manager）\n機能の範囲、仕様の抜け\n\n\n利用者\n使い方が分かるか\n\n\n\n\n言葉だけで話すより、同じ図を指さしながら話すほうが、認識のずれに早く気づく"
+    "text": "立場が違っても、同じ図で話せる\n\n\n\n\n\n\n\n\n立場\nワイヤーフレームで確かめること\n\n\n\n\nUI/UXデザイナー（User Interface / User Experience）\n情報の優先度、操作の流れ\n\n\nエンジニア\n必要なUIパーツ、画面ごとに必要なデータ\n\n\nPM（Product Manager）\n機能の範囲、仕様の抜け\n\n\n利用者\n使い方が分かるか\n\n\n\n\n言葉だけで話すより、同じ図を指さしながら話すほうが、認識のずれに早く気づく"
   },
   {
     "objectID": "wireframe.html#section-1",
@@ -77,18 +77,11 @@
     "text": "スマホの画面を置く\n\n\n\n\nボード左のツールバーの ＋ をクリック\n検索欄に「Wireframing」と入力し、ワイヤーフレーム ライブラリー を開く\nモバイル の画面をボードにドラッグ"
   },
   {
-    "objectID": "wireframe.html#部品を画面に置く",
-    "href": "wireframe.html#部品を画面に置く",
-    "title": "Miroでワイヤーフレーム",
-    "section": "部品を画面に置く",
-    "text": "部品を画面に置く\n\n\n\n\nワイヤーフレーム ライブラリーの部品（ボタン・入力欄など）を、スマホの画面の上にドラッグ\n部品の文字を、チームのアプリの内容に書き換え"
-  },
-  {
     "objectID": "wireframe.html#画面づくりで使う操作",
     "href": "wireframe.html#画面づくりで使う操作",
     "title": "Miroでワイヤーフレーム",
     "section": "画面づくりで使う操作",
-    "text": "画面づくりで使う操作\n\n\n\n\nキー\n操作\n\n\n\n\nT\nテキスト（タイトルやラベル）\n\n\nR\n四角形（カードや仮のボタン）\n\n\nAlt + ドラッグ\nドラッグした先に複製\n\n\nCtrl + D\n選択した部品を複製\n\n\n\n\nMac では Ctrl を ⌘ Command、Alt を ⌥ Option に読み替える"
+    "text": "画面づくりで使う操作\n\n\n\n\nキー\n操作\n\n\n\n\nT\nテキスト（タイトルやラベル）\n\n\nR\n四角形（カードや仮のボタン）\n\n\nAlt + ドラッグ\nドラッグした先に複製\n\n\nCtrl + D\n選択したUIパーツを複製\n\n\n\n\nMac では Ctrl を ⌘ Command、Alt を ⌥ Option に読み替える"
   },
   {
     "objectID": "wireframe.html#例3画面のワイヤーフレーム",
@@ -109,21 +102,21 @@
     "href": "wireframe.html#よくある画面パターン",
     "title": "Miroでワイヤーフレーム",
     "section": "よくある画面パターン",
-    "text": "よくある画面パターン\n\n\n\n\n\n\n\n\n系統\n定番の部品\n\n\n\n\nホーム系\nカード・件数や合計・よく使う画面へのボタン\n\n\n一覧系（List）\nタイトルと補足（日付など）、「＞」で詳細へ\n\n\n詳細系（Detail）\nタイトル・説明、編集／削除ボタン\n\n\n入力系（Form）\n入力欄・日付選択・Save / Cancel\n\n\nナビゲーション系\n下タブ（Tab bar）・ハンバーガーメニュー・操作用の丸ボタン（FAB: Floating Action Button）\n\n\n\n\n\n\n\n\n\n\n手元のアプリで確かめる\n\n\nスマホのアプリを1つ開き、ホーム・一覧・詳細・入力のどの画面があるか確認する"
+    "text": "よくある画面パターン\n\n\n\n\n\n\n\n\n系統\n定番のUIパーツ\n\n\n\n\nホーム系\nカード・件数や合計・よく使う画面へのボタン\n\n\n一覧系（List）\nタイトルと補足（日付など）、「＞」で詳細へ\n\n\n詳細系（Detail）\nタイトル・説明、編集／削除ボタン\n\n\n入力系（Form）\n入力欄・日付選択・Save / Cancel\n\n\nナビゲーション系\n下タブ（Tab bar）・ハンバーガーメニュー・操作用の丸ボタン（FAB: Floating Action Button）\n\n\n\n\n\n\n\n\n\n\n手元のアプリで確かめる\n\n\nスマホのアプリを1つ開き、ホーム・一覧・詳細・入力のどの画面があるか確認する"
   },
   {
     "objectID": "wireframe.html#演習-チームのアプリの画面を作る",
     "href": "wireframe.html#演習-チームのアプリの画面を作る",
     "title": "Miroでワイヤーフレーム",
     "section": "演習 チームのアプリの画面を作る",
-    "text": "演習 チームのアプリの画面を作る\n\n\nICEスコアで1位になったチームのアプリ案について、3画面以上のワイヤーフレームをチームで作り、画面遷移を矢印で示せ。\n\n\nこれまで使ってきたチームのボードの、空いている場所を作業場所に決定\n最初に作る画面を 3つ 決め、画面ごとに担当を決定\nモバイルの画面を横並びで3つ配置\n担当の画面に、前ページの画面パターンから選んだ部品を配置\nL の矢印で、ボタンと遷移先の画面を接続\n矢印をチーム全員でたどり、戻る手段のない画面がないか確認\n\n\n\n\n\n\n\n\nどの画面にも出る部品\n\n\n下タブのように、どの画面にも出る部品は、1人が作り、ほかの画面へ複製する\n\n\n\n\n\n\n\n\n\n\n\n設計と実装\n\n\nこのワイヤーフレームをもとに、最終課題 でアプリを実装する"
+    "text": "演習 チームのアプリの画面を作る\n\n\nICEスコアで1位になったチームのアプリ案について、3画面以上のワイヤーフレームをチームで作り、画面遷移を矢印で示せ。\n\n\nこれまで使ってきたチームのボードの、空いている場所を作業場所に決定\n最初に作る画面を 3つ 決め、画面ごとに担当を決定\nモバイルの画面を横並びで3つ配置\n担当の画面に、前ページの画面パターンから選んだUIパーツを配置\nL の矢印で、ボタンと遷移先の画面を接続\n矢印をチーム全員でたどり、戻る手段のない画面がないか確認\n\n\n\n\n\n\n\n\nどの画面にも出るUIパーツ\n\n\n下タブのように、どの画面にも出るUIパーツは、1人が作り、ほかの画面へ複製する\n\n\n\n\n\n\n\n\n\n\n\n設計と実装\n\n\nこのワイヤーフレームをもとに、最終課題 でアプリを実装する"
   },
   {
     "objectID": "wireframe.html#参考開発現場の画面設計ツール",
     "href": "wireframe.html#参考開発現場の画面設計ツール",
     "title": "Miroでワイヤーフレーム",
     "section": "（参考）開発現場の画面設計ツール",
-    "text": "（参考）開発現場の画面設計ツール\n\n\n開発の現場では、Figma（フィグマ）などの画面設計専用のツールも広く使われる\n\n部品の使い回し、実装に必要な寸法の確認、クリックで動く試作までを1つのツールで扱える\n\nFigma を個人で使えるのは、日本では18歳以上\n\n18歳未満は、学校が Figma と契約している場合に限り使える（2026年11月時点の規約）"
+    "text": "（参考）開発現場の画面設計ツール\n\n\n開発の現場では、Figma（フィグマ）などの画面設計専用のツールも広く使われる\n\nUIパーツの使い回し、実装に必要な寸法の確認、クリックで動く試作までを1つのツールで扱える\n\nFigma を個人で使えるのは、日本では18歳以上\n\n18歳未満は、学校が Figma と契約している場合に限り使える（2026年11月時点の規約）"
   },
   {
     "objectID": "visualize.html#section",
@@ -1365,25 +1358,11 @@
     "text": "MVP"
   },
   {
-    "objectID": "nicegui.html#spasingle-page-application",
-    "href": "nicegui.html#spasingle-page-application",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "SPA（Single Page Application）",
-    "text": "SPA（Single Page Application）\n\nワイヤーフレームの矢印（画面遷移）をWebで作る方法は2通り\n\n画面ごとに別のページを用意する\n\n遷移のたびに、ページ全体を読み込み直す\n\nSPA：1枚のページの中で、表示する部分を入れ替える\n\nページ全体は読み込み直さない"
-  },
-  {
-    "objectID": "nicegui.html#ボタンを押すと何が起きているか",
-    "href": "nicegui.html#ボタンを押すと何が起きているか",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "ボタンを押すと何が起きているか",
-    "text": "ボタンを押すと何が起きているか"
-  },
-  {
     "objectID": "nicegui.html#hello-world",
     "href": "nicegui.html#hello-world",
     "title": "NiceGUIで作るSPAモック",
     "section": "Hello World",
-    "text": "Hello World\n\n\n\nfrom nicegui import ui\n\nui.label(\"Hello, NiceGUI!\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック\n\nNiceGUI ready to go on http://127.0.0.1:8080\n\nui.label(text)：文字列を表示\nui.run(host=\"127.0.0.1\")：NiceGUIを起動\n\n部品をすべて書いた いちばん最後に1回だけ 書く\nhost は自分のPCだけで動かす指定"
+    "text": "Hello World\n\n\n\nfrom nicegui import ui\n\nui.label(\"Hello, NiceGUI!\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック\n\nNiceGUI ready to go on http://127.0.0.1:8080\n\nui.label(text)：文字列を表示\nui.run(host=\"127.0.0.1\")：NiceGUIを起動\n\nUIパーツをすべて書いた いちばん最後に1回だけ 書く\nhost は自分のPCだけで動かす指定"
   },
   {
     "objectID": "nicegui.html#ボタンとコールバック関数",
@@ -1391,27 +1370,6 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "ボタンとコールバック関数",
     "text": "ボタンとコールバック関数\n\n\nコールバック関数（callback function）：ボタン操作で呼ばれる関数\nui.button() の on_click に関数を渡して登録する\n\n\n\nfrom nicegui import ui\n\ndef say_hi():\n    ui.notify(\"Hi!\")\n\nui.button(\"Click me\", on_click=say_hi)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nボタンを押すと say_hi が呼ばれ、ui.notify() が画面下に通知を出す"
-  },
-  {
-    "objectID": "nicegui.html#on_click-に渡す値",
-    "href": "nicegui.html#on_click-に渡す値",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "on_click に渡す値",
-    "text": "on_click に渡す値\n\n\n\n\n書き方\n渡されるもの\n\n\n\n\non_click=say_hi\n関数そのもの\n\n\non_click=say_hi()\nその場で関数を実行した戻り値\n\n\n\n\n\n\n\n\n\n\nsay_hi() と書いてはいけない\n\n\non_click=say_hi と、カッコを付けずに 渡す"
-  },
-  {
-    "objectID": "nicegui.html#部品の並び方",
-    "href": "nicegui.html#部品の並び方",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "部品の並び方",
-    "text": "部品の並び方\n\n\n\nfrom nicegui import ui\n\nui.label(\"A\")\nui.label(\"B\")\nui.button(\"ボタン\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n何も指定しなければ、部品は書いた順に上から縦に並ぶ\n\n\n\n\n\n\n\n\nコンテナ（container）\n\n\n複数の部品をまとめる入れ物。横に並べたり、カードの枠で囲んだりするときに使う"
-  },
-  {
-    "objectID": "nicegui.html#コンテナに部品を追加する",
-    "href": "nicegui.html#コンテナに部品を追加する",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "コンテナに部品を追加する",
-    "text": "コンテナに部品を追加する\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"最初の1個\")\n\nwith box:\n    for i in range(1, 11):\n        ui.label(f\"{i}番目\")\nui.run(host=\"127.0.0.1\")\n\n同じコンテナに対して with を再び使うと、既存の部品を残して追加できる"
   },
   {
     "objectID": "nicegui.html#コンテナの入れ子",
@@ -1439,7 +1397,7 @@
     "href": "nicegui.html#tweak-with-と配置",
     "title": "NiceGUIで作るSPAモック",
     "section": "Tweak with と配置",
-    "text": "Tweak with と配置\n\n対象：with でコンテナに部品を入れる のコード\n\n\n\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\nui.column() を ui.row() に変更せよ\n並ぶ向きは？ Cの位置は？\n\n\n続けて ui.label(\"C\") を with box: の中へ移動せよ\nCはどこに出る？\n\n\n\n\n\n\n結果を確認\n\nrow に変えるとA・Bが横に並び、Cはその下に残る。Cを with box: の中へ移すと、A・B・Cが横に並ぶ"
+    "text": "Tweak with と配置\n\n対象：with でコンテナにUIパーツを入れる のコード\n\n\n\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\nui.column() を ui.row() に変更せよ\n並ぶ向きは？ Cの位置は？\n\n\n続けて ui.label(\"C\") を with box: の中へ移動せよ\nCはどこに出る？\n\n\n\n\n\n\n結果を確認\n\nrow に変えるとA・Bが横に並び、Cはその下に残る。Cを with box: の中へ移すと、A・B・Cが横に並ぶ"
   },
   {
     "objectID": "nicegui.html#tweak-with-と追加",
@@ -1453,21 +1411,7 @@
     "href": "nicegui.html#コンテナを操作するメソッド",
     "title": "NiceGUIで作るSPAモック",
     "section": "コンテナを操作するメソッド",
-    "text": "コンテナを操作するメソッド\n\n\n\n\n分類\nメソッド\n効果\n\n\n\n\n見た目\n.classes(\"クラス名\")\nスタイル用クラスを付ける\n\n\n内容\n.clear()\n中身を全部消す\n\n\n内容\n.delete()\nコンテナ自体を削除\n\n\n表示\n.set_visibility(True/False)\n表示・非表示の切り替え"
-  },
-  {
-    "objectID": "nicegui.html#見た目を変える.classes",
-    "href": "nicegui.html#見た目を変える.classes",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "見た目を変える：.classes()",
-    "text": "見た目を変える：.classes()\n\n\nTailwind CSS は、クラス名で色・余白・配置などを指定するCSSフレームワーク\n.classes() にクラス名を渡す\n\n複数指定するときは半角スペースで区切る"
-  },
-  {
-    "objectID": "nicegui.html#クラスを指定する例",
-    "href": "nicegui.html#クラスを指定する例",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "クラスを指定する例",
-    "text": "クラスを指定する例\n\nfrom nicegui import ui\n\nui.label(\"赤い文字\").classes(\"text-red-500\")\nui.label(\"青い文字\").classes(\"text-blue-500\")\nui.label(\"背景色付き\").classes(\"bg-yellow-200 p-2\")\nui.label(\"目立つラベル\").classes(\"text-2xl font-bold text-blue-500\")\nui.button(\"ボタン\", color=\"green-500\").classes(\"text-white rounded-lg p-4\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n\n\ntext-2xl font-bold text-blue-500：大きい文字・太字・青色をまとめて指定\nボタンの背景色は bg-… では変わらないので、color= に書く"
+    "text": "コンテナを操作するメソッド\n\n\n\n\n分類\nメソッド\n効果\n\n\n\n\n内容\n.clear()\n中身を全部消す\n\n\n内容\n.delete()\nコンテナ自体を削除\n\n\n表示\n.set_visibility(True/False)\n表示・非表示の切り替え"
   },
   {
     "objectID": "nicegui.html#スタイル早見表",
@@ -1509,7 +1453,7 @@
     "href": "nicegui.html#まとめ",
     "title": "NiceGUIで作るSPAモック",
     "section": "まとめ",
-    "text": "まとめ\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\nSPA：1枚のページの中で画面を切り替えるWebアプリ\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\n部品を置く（ui.label / ui.button / ui.input）\n箱に入れる（コンテナ + with）\n反応させる（on_click にコールバック登録）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\nデータをファイルから取得する方法：自作API+SPA"
+    "text": "まとめ\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\nSPA：ブラウザが画面を作るWebアプリ（反対は、サーバーがページを作る SSR）\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\nUIパーツを置く（ui.label / ui.button / ui.input）\n箱に入れる（コンテナ + with）\n反応させる（on_click にコールバック登録）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\nデータをファイルから取得する方法：自作API+SPA"
   },
   {
     "objectID": "list.html#復習listとは",
@@ -2244,7 +2188,7 @@
     "href": "api.html#tweak-urlを変えて応答を比べる",
     "title": "はじめてのAPI",
     "section": "Tweak URLを変えて応答を比べる",
-    "text": "Tweak URLを変えて応答を比べる\n\n\nさっきのコードの url を下表の値に変更\n実行するたびに、以下を print して確認\n\n\nresponse.status_code\nresponse.headers[\"Content-Type\"]\n\n\n\n\n\n取得するもの\nurl\n\n\n\n\nWebページ\n\"https://www.python.org/\"\n\n\nタブのアイコン\n\"https://www.python.org/favicon.ico\"\n\n\n\n\n\n\n\n\n\n\n\nstatus codeは同じ、Content-Typeだけ違う\n\n\n\nどちらも成功なのでstatus codeは 200\n一方、Content-TypeはWebページが text/html、アイコンが image/x-icon\nブラウザは別々のURLへGETし、受け取った部品を組み合わせて画面を作る"
+    "text": "Tweak URLを変えて応答を比べる\n\n\nさっきのコードの url を下表の値に変更\n実行するたびに、以下を print して確認\n\n\nresponse.status_code\nresponse.headers[\"Content-Type\"]\n\n\n\n\n\n取得するもの\nurl\n\n\n\n\nWebページ\n\"https://www.python.org/\"\n\n\nタブのアイコン\n\"https://www.python.org/favicon.ico\"\n\n\n\n\n\n\n\n\n\n\n\nstatus codeは同じ、Content-Typeだけ違う\n\n\n\nどちらも成功なのでstatus codeは 200\n一方、Content-TypeはWebページが text/html、アイコンが image/x-icon\nブラウザは別々のURLへGETし、受け取ったHTMLや画像を組み合わせて画面を作る"
   },
   {
     "objectID": "api.html#httpヘッダー",
@@ -2552,7 +2496,7 @@
     "href": "final-project.html#実装の進め方",
     "title": "最終課題",
     "section": "実装の進め方",
-    "text": "実装の進め方\n\n\napi.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\nmain.py を起動し、3画面の遷移と「データ読み込み」を確認\ndata.json に企画に必要なデータを記述\nデータを表示・処理するコードを追加\nワイヤーフレームをもとに、画面・ボタン・配置を変更\nzipにして別のフォルダに解凍し、動作確認後に提出\n\n\n\n\n\n\n\n\n参照先\n\n\n\n画面の部品・スタイル：NiceGUI\nAPIとJSON：自作API+SPA\n画面構成：ワイヤーフレーム"
+    "text": "実装の進め方\n\n\napi.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\nmain.py を起動し、3画面の遷移と「データ読み込み」を確認\ndata.json に企画に必要なデータを記述\nデータを表示・処理するコードを追加\nワイヤーフレームをもとに、画面・ボタン・配置を変更\nzipにして別のフォルダに解凍し、動作確認後に提出\n\n\n\n\n\n\n\n\n参照先\n\n\n\n画面のUIパーツ・スタイル：NiceGUI\nAPIとJSON：自作API+SPA\n画面構成：ワイヤーフレーム"
   },
   {
     "objectID": "ideation.html#後期のゴールこれを自分で作る",
@@ -3441,7 +3385,7 @@
     "href": "ui-ux.html#uiユーザビリティux-の定義",
     "title": "UI・UX",
     "section": "UI・ユーザビリティ・UX の定義",
-    "text": "UI・ユーザビリティ・UX の定義\n\n\n\n\n\n\n\n\n\n用語\n定義\n課題管理アプリでの例\n\n\n\n\nUI（User Interface）\n画面にある情報と操作の部品すべて\n締め切り順の一覧、追加ボタン\n\n\nユーザビリティ（usability）\nユーザーが目標を達成できる度合い効果（effectiveness）・効率（efficiency）・満足（satisfaction）で測る\n課題を誤りなく、少ない操作で登録できるか\n\n\nUX（User Experience）\n使う前・使っている間・使った後に、ユーザーが感じること\n使う前の期待、締め切りに間に合ったときの達成感"
+    "text": "UI・ユーザビリティ・UX の定義\n\n\n\n\n\n\n\n\n\n用語\n定義\n課題管理アプリでの例\n\n\n\n\nUI（User Interface）\n画面にある情報の表示と操作の手段すべて\n締め切り順の一覧、追加ボタン\n\n\nユーザビリティ（usability）\nユーザーが目標を達成できる度合い効果（effectiveness）・効率（efficiency）・満足（satisfaction）で測る\n課題を誤りなく、少ない操作で登録できるか\n\n\nUX（User Experience）\n使う前・使っている間・使った後に、ユーザーが感じること\n使う前の期待、締め切りに間に合ったときの達成感"
   },
   {
     "objectID": "ui-ux.html#人間中心設計hcd-human-centred-design",
@@ -3959,7 +3903,7 @@
     "href": "api-spa.html#画面とデータを別のプログラムにする",
     "title": "自作API+SPA",
     "section": "画面とデータを別のプログラムにする",
-    "text": "画面とデータを別のプログラムにする\n\n\nAPI（Application Programming Interface）：プログラム同士がデータをやり取りする窓口\nAPIを自分で作り、自分の画面から呼ぶ\n\n\n\nmain.py と api.py は別々に起動するプログラム"
+    "text": "画面とデータを別のプログラムにする\n\nSPA の画面のプログラムは、データだけを受け取って画面を書き換える\n\nAPI（Application Programming Interface）：プログラム同士がデータをやり取りする窓口\nデータを返すAPIを自分で作り、自分の画面から呼ぶ\n\n\n\nmain.py と api.py は別々に起動するプログラム"
   },
   {
     "objectID": "api-spa.html#最小のapiを作る",
@@ -3967,13 +3911,6 @@
     "title": "自作API+SPA",
     "section": "最小のAPIを作る",
     "text": "最小のAPIを作る\n\n\nFastAPI：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）\n次のコードを api.py として保存して実行する\n\nfrom fastapi import FastAPI\nimport uvicorn\n\napi = FastAPI()\n\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napi.add_api_route(\"/api/hello\", hello)\n\nuvicorn.run(api, port=8000)"
-  },
-  {
-    "objectID": "api-spa.html#urlパラメータで指定した質問を返す",
-    "href": "api-spa.html#urlパラメータで指定した質問を返す",
-    "title": "自作API+SPA",
-    "section": "URLパラメータで指定した質問を返す",
-    "text": "URLパラメータで指定した質問を返す\n\n\nURLパラメータ（query parameter）：URLの ? の後ろに書く 名前=値\nWikipedia API の params= で渡していたもの\n\ndef get_question(id: int):\n    for question in get_questions()[\"questions\"]:\n        if question[\"id\"] == id:\n            return question\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/question\", get_question)\n\n\n\nアクセスするURL\n実行される処理\n\n\n\n\n/api/question?id=1\nget_question(id=1)\n\n\n/api/question?id=2\nget_question(id=2)\n\n\n/api/question?id=999\n{\"error\": \"Not found\"} を返す\n\n\n\n\nURLの id=1 が、同じ名前の引数 id に入る。FastAPI は 型ヒント（type hint）の : int を見て、URLの文字列を整数に変換する"
   },
   {
     "objectID": "api-spa.html#api.py-の完成形",
@@ -3987,21 +3924,14 @@
     "href": "api-spa.html#画面からapiを呼ぶ",
     "title": "自作API+SPA",
     "section": "画面からAPIを呼ぶ",
-    "text": "画面からAPIを呼ぶ\n\n\n次のコードを main.py として、api.py と同じフォルダに保存する\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\ndef load_questions():\n    container.clear()\n    response = requests.get(f\"{API_URL}/questions\", timeout=5)\n    response.raise_for_status()\n    data = response.json()\n    with container:\n        ui.label(data[\"title\"]).classes(\"text-3xl font-bold\")\n        for question in data[\"questions\"]:\n            with ui.card().classes(\"w-full\"):\n                ui.label(f\"Q{question['id']}: {question['text']}\").classes(\"font-bold\")\n                for choice in question[\"choices\"]:\n                    ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_questions)\n\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "api-spa.html#api.py-と-main.py-を起動する",
-    "href": "api-spa.html#api.py-と-main.py-を起動する",
-    "title": "自作API+SPA",
-    "section": "api.py と main.py を起動する",
-    "text": "api.py と main.py を起動する\n\n\nターミナルで python api.py を実行する\n別のターミナル で python main.py を実行する\n開いた画面で「質問を読み込む」を押す\n\n\n\n\n\n\n\n\n動かないとき\n\n\n\n画面に何も表示されないときは、api.py の起動を確認する（エラーは main.py のターミナルに出る）\napi.py を変更したら、Ctrl + C で止めて起動し直す（main.py と違い自動では再起動しない）"
+    "text": "画面からAPIを呼ぶ\n\n\n次のコードを main.py として、api.py と同じフォルダに保存する\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef load_questions():\n    container.clear()\n    response = requests.get(f\"{API_URL}/questions\", timeout=5)\n    response.raise_for_status()\n    data = response.json()\n    with container:\n        ui.label(data[\"title\"]).classes(\"text-3xl font-bold\")\n        for question in data[\"questions\"]:\n            with ui.card().classes(\"w-full\"):\n                ui.label(f\"Q{question['id']}: {question['text']}\").classes(\"font-bold\")\n                for choice in question[\"choices\"]:\n                    ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_questions)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "api-spa.html#番号を指定して質問を取得する",
     "href": "api-spa.html#番号を指定して質問を取得する",
     "title": "自作API+SPA",
     "section": "番号を指定して質問を取得する",
-    "text": "番号を指定して質問を取得する\n\n\nURLパラメータは requests.get() の params= に渡す\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\nid_input = ui.number(\"質問の番号\", value=1, min=1, precision=0)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\ndef load_question():\n    container.clear()\n    params = {\"id\": int(id_input.value)}\n    response = requests.get(f\"{API_URL}/question\", params=params, timeout=5)\n    response.raise_for_status()\n    question = response.json()\n    with container:\n        if \"error\" in question:\n            ui.label(\"その番号の質問はありません\")\n        else:\n            ui.label(question[\"text\"]).classes(\"text-xl font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nui.button(\"質問を読み込む\", on_click=load_question)\n\nui.run(host=\"127.0.0.1\")"
+    "text": "番号を指定して質問を取得する\n\n\nURLパラメータは requests.get() の params= に渡す\n入力欄の値は文字列のまま渡す（FastAPI が整数に変換する）\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef load_question():\n    if not id_input.value:\n        return\n    container.clear()\n    params = {\"id\": id_input.value}\n    response = requests.get(f\"{API_URL}/question\", params=params, timeout=5)\n    response.raise_for_status()\n    question = response.json()\n    with container:\n        if \"error\" in question:\n            ui.label(\"その番号の質問はありません\")\n        else:\n            ui.label(question[\"text\"]).classes(\"text-xl font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nid_input = ui.input(\"質問の番号\", value=\"1\")\nui.button(\"質問を読み込む\", on_click=load_question)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "api-spa.html#参考-で登録するコード",
@@ -4029,7 +3959,7 @@
     "href": "nicegui.html#オートリロードauto-reload",
     "title": "NiceGUIで作るSPAモック",
     "section": "オートリロード（Auto-Reload）",
-    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加した部品は消える"
+    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加したUIパーツは消える\n\n\n\n\n\n\n\n\n\nおかしいと思ったら\n\n\n次の順に試す\n\nターミナルにエラーが出ていれば、コードを直して保存（画面も自動で戻る）\nブラウザをリロード（F5）\nサーバーを再起動（ターミナルで Ctrl + C を押し、もう一度実行）"
   },
   {
     "objectID": "nicegui.html#tweak-画面を増やす",
@@ -4042,22 +3972,22 @@
     "objectID": "nicegui.html#peek-with-box",
     "href": "nicegui.html#peek-with-box",
     "title": "NiceGUIで作るSPAモック",
-    "section": "with でコンテナに部品を入れる",
-    "text": "with でコンテナに部品を入れる\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"A\")\n    ui.label(\"B\")\n\nui.label(\"C\")\nui.run(host=\"127.0.0.1\")\n\nwith box: のインデント内で作った A・B は box の中。C はインデントの外なのでページ直下に置かれる"
+    "section": "with でコンテナにUIパーツを入れる",
+    "text": "with でコンテナにUIパーツを入れる\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"A\")\n    ui.label(\"B\")\n\nui.label(\"C\")\nui.run(host=\"127.0.0.1\")\n\nwith box: のインデント内で作った A・B は box の中。C はインデントの外なのでページ直下に置かれる"
   },
   {
     "objectID": "nicegui.html#peek-input-form",
     "href": "nicegui.html#peek-input-form",
     "title": "NiceGUIで作るSPAモック",
     "section": "入力フォーム",
-    "text": "入力フォーム\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\n\nlist_view = ui.column().classes(\"gap-2\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n\nname_input.value：入力欄の値\nif not name: return：入力が空なら、追加せずに関数を終了"
+    "text": "入力フォーム\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\n\nlist_view = ui.column().classes(\"gap-2\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nname_input.value：入力欄の値\nif not name: return：入力が空なら、追加せずに関数を終了\nadd_item の中身が動くのはボタンを押したとき\n\nそのときには、後ろの行で作った list_view もできている"
   },
   {
     "objectID": "nicegui.html#peek-screens",
     "href": "nicegui.html#peek-screens",
     "title": "NiceGUIで作るSPAモック",
     "section": "画面を切り替える",
-    "text": "画面を切り替える\n\n画面ごとにコンテナを作り、表示するコンテナを set_visibility() で選ぶ\n\n\nfrom nicegui import ui\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n\nlist_screen.set_visibility(False)\nui.run(host=\"127.0.0.1\")"
+    "text": "画面を切り替える\n\n画面ごとにコンテナを作り、set_visibility() で表示するものを選ぶ（SPA の作り方）\n\n\nfrom nicegui import ui\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n\nlist_screen.set_visibility(False)\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "final-project.html#表示する内容はjsonに書く",
@@ -4106,7 +4036,7 @@
     "href": "ui-ux.html#演習-チームのワイヤーフレームを評価する",
     "title": "UI・UX",
     "section": "演習 チームのワイヤーフレームを評価する",
-    "text": "演習 チームのワイヤーフレームを評価する\n\n\nユーザーストーリーでワイヤーフレームを評価し、改良点を挙げよ。\n\n\nユーザーストーリーの横に、例と同じ表を用意\n〈何〉の語句ごとに要求事項を記入（例：すぐに確認 → すぐに確認できる）\nペルソナになったつもりで最初の画面から矢印をたどり、要求事項ごとに ○× と根拠（画面と部品の名前）を記入\n× の行に改良点を記入"
+    "text": "演習 チームのワイヤーフレームを評価する\n\n\nユーザーストーリーでワイヤーフレームを評価し、改良点を挙げよ。\n\n\nユーザーストーリーの横に、例と同じ表を用意\n〈何〉の語句ごとに要求事項を記入（例：すぐに確認 → すぐに確認できる）\nペルソナになったつもりで最初の画面から矢印をたどり、要求事項ごとに ○× と根拠（画面とUIパーツの名前）を記入\n× の行に改良点を記入"
   },
   {
     "objectID": "ui-ux.html#演習-チームのペルソナとユーザーストーリーを書く",
@@ -4253,7 +4183,7 @@
     "href": "nicegui.html#pythonだけで画面を作るnicegui",
     "title": "NiceGUIで作るSPAモック",
     "section": "Pythonだけで画面を作る：NiceGUI",
-    "text": "Pythonだけで画面を作る：NiceGUI\n\n\nWebの画面は、ふつう HTML・CSS・JavaScript で書く\nNiceGUI（nicegui.io）：Pythonだけで Web の画面を作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npip install nicegui==3.16.0"
+    "text": "Pythonだけで画面を作る：NiceGUI\n\n\nWebの画面は、ふつう HTML・CSS・JavaScript で書く\nNiceGUI（nicegui.io）：Pythonだけで Web の画面を作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npip install nicegui"
   },
   {
     "objectID": "nicegui.html#著者自身の経験",
@@ -4261,5 +4191,131 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "著者自身の経験",
     "text": "著者自身の経験\n\nRies は、進め方の違う2つの製品の開発に関わった\n\n\n\n\n\n\n\n\n製品\n進め方\n結果\n\n\n\n\nThere.com\n公開前に何年もかけて作り込んだ\n公開後まもなく失敗\n\n\nIMVU\n半年で、出来の悪い初版を公開した\n利用者の反応を見て直し、成功\n\n\n\n\n差を生んだのは、アイデアの良し悪しではなく進め方"
+  },
+  {
+    "objectID": "nicegui.html#注意on_click-に渡す値は関数名",
+    "href": "nicegui.html#注意on_click-に渡す値は関数名",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "【注意】on_click に渡す値は関数「名」",
+    "text": "【注意】on_click に渡す値は関数「名」\n\n\n\n\n書き方\n渡されるもの\n\n\n\n\non_click=say_hi\n関数そのもの\n\n\non_click=say_hi()\nその場で関数を実行した戻り値\n\n\n\n\n\n\n\n\n\n\nsay_hi() と書いてはいけない\n\n\non_click=say_hi と、カッコを付けずに 渡す"
+  },
+  {
+    "objectID": "nicegui.html#ボタンを押したとき内部ではこうなっている",
+    "href": "nicegui.html#ボタンを押したとき内部ではこうなっている",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "ボタンを押したとき内部ではこうなっている",
+    "text": "ボタンを押したとき内部ではこうなっている"
+  },
+  {
+    "objectID": "nicegui.html#uiパーツの並び方",
+    "href": "nicegui.html#uiパーツの並び方",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "UIパーツの並び方",
+    "text": "UIパーツの並び方\n\n\n\nfrom nicegui import ui\n\nui.label(\"A\")\nui.label(\"B\")\nui.button(\"ボタン\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n何も指定しなければ、UIパーツ（UI element）は書いた順に上から縦に並ぶ\n\n\n\n\n\n\n\n\nコンテナ（container）\n\n\n複数のUIパーツをまとめる入れ物。横に並べたり、カードの枠で囲んだりするときに使う"
+  },
+  {
+    "objectID": "nicegui.html#コンテナにuiパーツを追加する",
+    "href": "nicegui.html#コンテナにuiパーツを追加する",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "コンテナにUIパーツを追加する",
+    "text": "コンテナにUIパーツを追加する\n\nfrom nicegui import ui\n\nbox = ui.column()\n\nwith box:\n    ui.label(\"最初の1個\")\n\nwith box:\n    for i in range(1, 11):\n        ui.label(f\"{i}番目\")\nui.run(host=\"127.0.0.1\")\n\n同じコンテナに対して with を再び使うと、既存のUIパーツを残して追加できる"
+  },
+  {
+    "objectID": "wireframe.html#uiパーツを画面に置く",
+    "href": "wireframe.html#uiパーツを画面に置く",
+    "title": "Miroでワイヤーフレーム",
+    "section": "UIパーツを画面に置く",
+    "text": "UIパーツを画面に置く\n\n\n\n\nワイヤーフレーム ライブラリーのUIパーツ（ボタン・入力欄など）を、スマホの画面の上にドラッグ\nUIパーツの文字を、チームのアプリの内容に書き換え"
+  },
+  {
+    "objectID": "nicegui.html#オートリロードがうまくいかないとき",
+    "href": "nicegui.html#オートリロードがうまくいかないとき",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "オートリロードがうまくいかないとき",
+    "text": "オートリロードがうまくいかないとき\n\n\n\n\n\n\n\n\n\n画面の様子\n原因\n直し方\n\n\n\n\n古い画面のまま、左下に Connection lost. が出るF5 を押しても読み込みが終わらない\n保存したコードにエラーがある\nエラーを直して保存\n\n\nページが開けない\nサーバーが止まっている（エラーで止まった場合も）\nコードを直してから、もう一度実行\n\n\n保存しても、前のアプリが表示されたまま\n前に起動したサーバーが別のターミナルで動いていて、新しいサーバーが起動できていない\n前のサーバーを Ctrl + C で止めて、もう一度実行"
+  },
+  {
+    "objectID": "nicegui.html#地図をドラッグすると",
+    "href": "nicegui.html#地図をドラッグすると",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "地図をドラッグすると",
+    "text": "地図をドラッグすると\n\n\nGoogleマップを開き、地図をドラッグせよ。\n\n\n\n\n\n\n\n\n質問\n\n\nドラッグするたびに、ページ全体を読み込み直している？"
+  },
+  {
+    "objectID": "nicegui.html#peek-spa",
+    "href": "nicegui.html#peek-spa",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "SSR と SPA",
+    "text": "SSR と SPA\n\n\n\n\n\nSSR（Server-Side Rendering）\n\n\n\n\nSPA（Single Page Application）"
+  },
+  {
+    "objectID": "nicegui.html#spa-が主流になるまで",
+    "href": "nicegui.html#spa-が主流になるまで",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "SPA が主流になるまで",
+    "text": "SPA が主流になるまで\n\n\n\n\n\n\n\n\n時期\nWebの画面\n\n\n\n\n1990年代\nクリックのたびに、ページ全体を読み込み直す\n\n\n2004〜2005年\nGmail・Googleマップが、読み込み直さずに画面を書き換える\n\n\n2010年代\nReact・Vue など、SPA を作る道具が普及\n\n\nいま\nGmail・YouTube・X・Notion など、毎日使うアプリの多くが SPA\n\n\n\n\nNiceGUI も、ページを読み込み直さずに画面を書き換える（ブラウザ側では Vue が描いている）"
+  },
+  {
+    "objectID": "nicegui.html#section-2",
+    "href": "nicegui.html#section-2",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "見た目を変える"
+  },
+  {
+    "objectID": "nicegui.html#peek-style",
+    "href": "nicegui.html#peek-style",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "文字を大きく、青くする",
+    "text": "文字を大きく、青くする\n\nfrom nicegui import ui\n\nui.label(\"今日の課題\")\nui.label(\"今日の課題\").classes(\"text-2xl font-bold text-blue-500\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n.classes() に見た目の名前を渡す。名前は半角スペースで区切って並べる"
+  },
+  {
+    "objectID": "nicegui.html#名前の読み方",
+    "href": "nicegui.html#名前の読み方",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "名前の読み方",
+    "text": "名前の読み方\n\n\n\n\n\n\n名前\n意味\n\n\n\n\ntext-blue-500\n文字の色・青・濃さ\n\n\ntext-2xl\n文字の大きさ\n\n\nfont-bold\n太字\n\n\nbg-yellow-200\n背景の色・黄・濃さ\n\n\np-4\n内側の余白・広さ\n\n\n\n\n\n\n\n\n\nラベル・ボタン・コンテナのどれにも付けられる（名前の一覧：Tailwind CSS）"
+  },
+  {
+    "objectID": "nicegui.html#tweak-文字の色と大きさ",
+    "href": "nicegui.html#tweak-文字の色と大きさ",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 文字の色と大きさ",
+    "text": "Tweak 文字の色と大きさ\n\n対象：文字を大きく、青くする のコード\n\n\n\n\nやってみる\n予想すること\n\n\n\n\ntext-blue-500 を text-red-500 に変えよ\n何が変わる？\n\n\n続けて 500 を 200 に変えよ\n色はどうなる？\n\n\ntext-2xl を text-4xl に変えよ\n大きさは？\n\n\n\n\n\n\n結果を確認\n\n赤い文字になり、200 にすると薄くなる。text-4xl でさらに大きくなる"
+  },
+  {
+    "objectID": "nicegui.html#tweak-背景とボタン",
+    "href": "nicegui.html#tweak-背景とボタン",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 背景とボタン",
+    "text": "Tweak 背景とボタン\n\n対象：文字を大きく、青くする のコード\n\n\n\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\n2つ目の .classes() に bg-yellow-200 p-4 を足せ\nどこに色が付く？\n\n\nui.button(\"提出\").classes(\"bg-green-500\") を足せ\nボタンは緑になる？\n\n\n\n\n\n\n結果を確認\n\n文字の周りに余白のある黄色い背景が付く。ボタンは緑にならない。ボタンの色は ui.button(\"提出\", color=\"green-500\") のように color= で指定する"
+  },
+  {
+    "objectID": "api-spa.html#peek-type-hint",
+    "href": "api-spa.html#peek-type-hint",
+    "title": "自作API+SPA",
+    "section": "URLパラメータで指定した質問を返す",
+    "text": "URLパラメータで指定した質問を返す\n\n\nURLパラメータ（query parameter）：URLの ? の後ろに書く 名前=値\nWikipedia API の params= で渡していたもの\n\ndef get_question(id: int):\n    for question in get_questions()[\"questions\"]:\n        if question[\"id\"] == id:\n            return question\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/question\", get_question)\n\n\n\nアクセスするURL\n実行される処理\n\n\n\n\n/api/question?id=1\nget_question(id=1)\n\n\n/api/question?id=2\nget_question(id=2)\n\n\n/api/question?id=999\n{\"error\": \"Not found\"} を返す\n\n\n\n\nURLの id=1 が、同じ名前の引数 id に入る。FastAPI は 型ヒント（type hint）の : int を見て、URLの文字列を整数に変換する"
+  },
+  {
+    "objectID": "nicegui.html#peek-run",
+    "href": "nicegui.html#peek-run",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "NiceGUIのプログラムを起動する",
+    "text": "NiceGUIのプログラムを起動する\n\nNiceGUI のプログラムは、止めるまで動き続けるサーバー。ターミナルから起動 する\n\nmain.py を保存したフォルダを、VS Code の「フォルダーを開く」で開く\nメニューの「ターミナル」→「新しいターミナル」\ncd で main.py のあるフォルダへ移動し、python main.py を実行\n止めるときは、そのターミナルで Ctrl + C\n\nPS C:\\work\\app&gt; python main.py\nNiceGUI ready to go on http://127.0.0.1:8080\n\n\n\n\n\n\n\nF5（デバッグ実行）では起動しない\n\n\nこの資料の「止める・起動し直す」の手順は、ターミナルから起動したときのもの"
+  },
+  {
+    "objectID": "api-spa.html#サーバーを2つ起動する",
+    "href": "api-spa.html#サーバーを2つ起動する",
+    "title": "自作API+SPA",
+    "section": "サーバーを2つ起動する",
+    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、同じ手順で1つずつ起動する\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー"
+  },
+  {
+    "objectID": "api-spa.html#画面から質問を読み込む",
+    "href": "api-spa.html#画面から質問を読み込む",
+    "title": "自作API+SPA",
+    "section": "画面から質問を読み込む",
+    "text": "画面から質問を読み込む\n\n\nmain.py で開いた画面で「質問を読み込む」を押す\nターミナル1に、main.py からのアクセスが表示される\n\nINFO:     127.0.0.1:41178 - \"GET /api/questions HTTP/1.1\" 200 OK\n\n\n\n\n\n\n\n動かないとき\n\n\n\n画面に何も表示されないときは、api.py の起動を確認する（エラーは main.py のターミナルに出る）\napi.py を変更したら、Ctrl + C で止めて起動し直す（main.py と違い自動では再起動しない）"
   }
 ]
