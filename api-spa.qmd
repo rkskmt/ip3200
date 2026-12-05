@@ -281,22 +281,9 @@ ui.run(host="127.0.0.1")
 
 `api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、[同じ手順](nicegui.qmd#peek-run){.peek}で1つずつ起動する
 
-**ターミナル1**
-
-```
-PS C:\work\app> python api.py
-INFO:     Started server process [12345]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-```
-
-**ターミナル2**
-
-```
-PS C:\work\app> python main.py
-NiceGUI ready to go on http://127.0.0.1:8080
-```
+::: {.fig width="92%"}
+![](imgs/api-spa/two_terminals.png)
+:::
 
 ::: {.caption-note .center}
 - 2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く
