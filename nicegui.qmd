@@ -16,15 +16,44 @@ MVP
 
 ## 『リーン・スタートアップ』
 
+:::: {.columns}
+
+::: {.column width="55%"}
 - Eric Ries『リーン・スタートアップ』（[The Lean Startup]{.en}、邦訳は日経BP）
    - 新しい製品や事業を、無駄なく立ち上げる方法の本
 - **スタートアップ**（[startup]{.en}）：先の見えない状況で、新しい製品やサービスを生み出そうとする組織（Ries の定義）
 - **リーン**（[lean]{.en}）：無駄のない
    - トヨタ生産方式などを研究した米国の研究者が名付けた「リーン生産方式」から
+:::
 
-::: {.callout-note title="著者自身の経験"}
-- 公開前に何年もかけて作り込んだ製品（There.com）は、公開後まもなく失敗
-- 半年で出来の悪い初版を公開した製品（IMVU）は、利用者の反応を見て直し、成功
+::: {.column width="45%"}
+::: {.fig-cite src="imgs/nicegui/lean_startup_disrupt.jpg" height="240px"}
+
+::: {.cite}
+写真: kawanet, CC BY 2.0, via Wikimedia Commons
+:::
+
+:::
+
+::: {.caption-note .center}
+『リーン・スタートアップ』発売時の対談（TechCrunch Disrupt SF 2011）
+:::
+:::
+
+::::
+
+
+## 著者自身の経験
+
+Ries は、進め方の違う2つの製品の開発に関わった
+
+| 製品 | 進め方 | 結果 |
+|---|---|---|
+| There.com | 公開前に何年もかけて作り込んだ | 公開後まもなく失敗 |
+| IMVU | 半年で、出来の悪い初版を公開した | 利用者の反応を見て直し、成功 |
+
+::: {.takeaway}
+差を生んだのは、アイデアの良し悪しではなく進め方
 :::
 
 
@@ -48,11 +77,27 @@ MVP
 
 ## 1通ずつ仕上げると、問題に早く気づく
 
+:::: {.columns}
+
+::: {.column width="60%"}
 - 勝ったのは父親
    - 工程ごとにまとめると、途中まで仕上げた封筒の山を並べたり運んだりする手間が増える
 - もし手紙が封筒に入らなかったら？
    - 工程ごとにまとめる：全部折り終えてから気づく
    - 1通ずつ：1通目で気づく
+:::
+
+::: {.column width="40%"}
+::: {.fig-cite src="imgs/nicegui/stuffing_envelopes.jpg" height="240px"}
+
+::: {.cite}
+写真: whereisthered08, CC BY 2.0, via Wikimedia Commons
+:::
+
+:::
+:::
+
+::::
 
 ::: {.takeaway}
 製品も同じ。利用者が欲しがらない製品なら、早く分かるほどよい
@@ -61,10 +106,26 @@ MVP
 
 ## 靴はネットで売れるか
 
+:::: {.columns}
+
+::: {.column width="60%"}
 - **Zappos**：靴のネット通販の会社
 - 創業者 Nick Swinmurn が確かめたかったこと：試し履きできない靴を、人はネットで買うか？
    - 売れるなら、倉庫・在庫・注文の仕組みが要る
    - 全部用意してから売れないと分かれば、すべて無駄になる
+:::
+
+::: {.column width="40%"}
+::: {.fig-cite src="imgs/nicegui/shoe_store_window.jpg" height="240px"}
+
+::: {.cite}
+写真: Andrey Filippov, CC BY 2.0, via Wikimedia Commons
+:::
+
+:::
+:::
+
+::::
 
 ::: {.callout-important title="質問"}
 倉庫も在庫も用意せずに確かめるには？
@@ -119,6 +180,18 @@ L -> B: 次に作るもの
 - YC の標語：Make something people want（人が欲しがるものを作れ）
 - 創業者の1人 Paul Graham の助言：Launch fast（早く公開せよ）
    - 公開すると、何を作るべきだったかが分かる（[Startups in 13 Sentences](https://paulgraham.com/13sentences.html)）
+
+::: {.fig-cite src="imgs/nicegui/paul_graham_yc.jpg" height="280px"}
+
+::: {.cite}
+写真: Kevin Hale, CC BY-SA 2.0, via Wikimedia Commons
+:::
+
+:::
+
+::: {.caption-note .center}
+YC に参加したスタートアップの前で話す Paul Graham（2009年）
+:::
 
 
 ## 最終課題：MVPを作る
