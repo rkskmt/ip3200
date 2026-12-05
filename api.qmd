@@ -366,7 +366,7 @@ print(response.text) # 本文。bodyのこと
   ...
 ```
 
-::: {.caption-note}
+::: {.caption-note .left}
 **1行目** が status code（`200`）。**2行目の辞書** が response headers——応答には本文だけでなく、サーバがつけた `名前: 値` の付加情報がこうして必ず一緒に届く。`content-type: text/html` は「bodyはHTML」の意味。**3行目以降** が body
 :::
 
@@ -781,7 +781,7 @@ AppleWebKit/537.36 (KHTML, like Gecko)
 Chrome/<major>.0.0.0 Safari/537.36
 ```
 
-::: {.caption-note}
+::: {.caption-note .left}
 **この文字列の読み方：** [ChromeのUser-Agent削減](https://www.chromium.org/updates/ua-reduction/)と歴史的な互換性のため、古いOS・CPU名や複数ブラウザ名が共存する。正確な端末情報ではなく、ソフトウェアが名乗る識別子。
 :::
 

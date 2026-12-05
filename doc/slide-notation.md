@@ -183,8 +183,10 @@ fig.write_html("iframes/map.html", include_plotlyjs="directory")
 :::
 ```
 
-- チップは既定で中央に置かれる。表やコード出力の左端にそろえるときは
-  `::: {.caption-note .left}` と書く。
+- チップは既定で中央に置かれ、折り返した行も中央にそろう（中のリストは左寄せ）。
+  表やコード出力の左端にそろえるときは `::: {.caption-note .left}` と書く。
+  コードやその出力を何文かで1行ずつ読み解く注記も `.left` にする（長い文を
+  中央にそろえると読みにくい）。
 - CSS は cleanslidekit 拡張の `custom.css`（`.reveal .caption-note`）。フォントは
   **システムのセリフのみ**（Web フォントの DL はしない）。
 - テーマ本体には取り込み済み。ai の vendored 拡張は未同期（使うときにテーマから同期する）。
