@@ -281,22 +281,29 @@ ui.run(host="127.0.0.1")
 
 `api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、[同じ手順](nicegui.qmd#peek-run){.peek}で1つずつ起動する
 
-#### ターミナル1
-
-```
-PS C:\work\app> python api.py
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-```
-
-#### ターミナル2（メニューの「ターミナル」→「新しいターミナル」）
-
-```
-PS C:\work\app> python main.py
-NiceGUI ready to go on http://127.0.0.1:8080
+```{.d2 sketch="true" width="72%"}
+direction: right
+V: VS Code {
+  grid-columns: 2
+  grid-gap: 40
+  T1: "ターミナル1\n\n> python api.py\nUvicorn running on\nhttp://127.0.0.1:8000" {
+    style.fill: "#1f2430"
+    style.font-color: "#e8e8e8"
+    style.font: mono
+    style.font-size: 20
+  }
+  T2: "ターミナル2\n\n> python main.py\nNiceGUI ready to go on\nhttp://127.0.0.1:8080" {
+    style.fill: "#1f2430"
+    style.font-color: "#e8e8e8"
+    style.font: mono
+    style.font-size: 20
+  }
+}
 ```
 
 ::: {.caption-note .center}
-NiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー
+- 2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く
+- NiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー
 :::
 
 
