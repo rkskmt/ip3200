@@ -584,43 +584,96 @@ R: ui.row {
 | 表示 | `.set_visibility(True/False)` | 表示・非表示の切り替え |
 
 
-## 見た目を変える：`.classes()`
+## {background-color="white" .center .break-slide}
 
-- **Tailwind CSS** は、クラス名で色・余白・配置などを指定するCSSフレームワーク
-- `.classes()` でクラス名を渡す
-   - ラベル・ボタン・コンテナのどれにも付けられる
-   - 複数指定するときは半角スペースで区切る
+::: {.break-title}
+見た目を変える
+:::
 
 
-## クラスを指定する例
+## 文字を大きく、青くする {#peek-style}
 
 ```python
 from nicegui import ui
 
-ui.label("赤い文字").classes("text-red-500")
-ui.label("青い文字").classes("text-blue-500")
-ui.label("背景色付き").classes("bg-yellow-200 p-2")
-ui.label("目立つラベル").classes("text-2xl font-bold text-blue-500")
-ui.button("ボタン", color="green-500").classes("text-white rounded-lg p-4")
+ui.label("今日の課題")
+ui.label("今日の課題").classes("text-2xl font-bold text-blue-500")
 ui.run(host="127.0.0.1")
 ```
 
+::: {.fig width="40%"}
+![](imgs/nicegui/style_before_after.png)
+:::
+
+::: {.caption-note .center}
+`.classes()` に見た目の名前を渡す。名前は半角スペースで区切って並べる
+:::
+
+
+## 名前の読み方
+
 :::: {.columns}
 
-::: {.column width="40%"}
-::: {.fig width="100%"}
-![](imgs/nicegui/classes.png)
-:::
+::: {.column width="55%"}
+| 名前 | 意味 |
+|---|---|
+| `text-blue-500` | 文字の色・青・濃さ |
+| `text-2xl` | 文字の大きさ |
+| `font-bold` | 太字 |
+| `bg-yellow-200` | 背景の色・黄・濃さ |
+| `p-4` | 内側の余白・広さ |
 :::
 
-::: {.column width="60%"}
-::: {.caption-note}
-- `text-2xl font-bold text-blue-500`：大きい文字・太字・青色をまとめて指定
-- ボタンの背景色は `bg-…` では変わらないので、`color=` に書く
+::: {.column width="45%"}
+::: {.fig width="100%"}
+![](imgs/nicegui/style_names.png)
 :::
 :::
 
 ::::
+
+::: {.caption-note .center}
+ラベル・ボタン・コンテナのどれにも付けられる（名前の一覧：[Tailwind CSS](https://tailwindcss.com/docs)）
+:::
+
+
+## **Tweak** 文字の色と大きさ {.badge-practice}
+
+対象：[文字を大きく、青くする](#peek-style){.peek} のコード
+
+::: {.tweak}
+| やってみる | 予想すること |
+|--|--|
+| `text-blue-500` を `text-red-500` に変えよ | 何が変わる？ |
+| 続けて `500` を `200` に変えよ | 色はどうなる？ |
+| `text-2xl` を `text-4xl` に変えよ | 大きさは？ |
+:::
+
+<details class="code-fold">
+<summary>結果を確認</summary>
+
+赤い文字になり、`200` にすると薄くなる。`text-4xl` でさらに大きくなる
+
+</details>
+
+
+## **Tweak** 背景とボタン {.badge-practice}
+
+対象：[文字を大きく、青くする](#peek-style){.peek} のコード
+
+::: {.tweak}
+| やってみる | 予想すること |
+|--|--|
+| 2つ目の `.classes()` に `bg-yellow-200 p-4` を足せ | どこに色が付く？ |
+| `ui.button("提出").classes("bg-green-500")` を足せ | ボタンは緑になる？ |
+:::
+
+<details class="code-fold">
+<summary>結果を確認</summary>
+
+文字の周りに余白のある黄色い背景が付く。ボタンは緑にならない。ボタンの色は `ui.button("提出", color="green-500")` のように `color=` で指定する
+
+</details>
 
 
 ## スタイル早見表
