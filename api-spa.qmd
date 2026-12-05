@@ -277,11 +277,37 @@ ui.run(host="127.0.0.1")
 | `response.json()` | JSONをPythonの値に変換する |
 
 
-## `api.py` と `main.py` を起動する
+## サーバーを2つ起動する
 
-1. ターミナルで `python api.py` を実行する
-2. ==別のターミナル== で `python main.py` を実行する
-3. 開いた画面で「質問を読み込む」を押す
+`api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、[同じ手順](nicegui.qmd#peek-run){.peek}で1つずつ起動する
+
+#### ターミナル1
+
+```
+PS C:\work\app> python api.py
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+```
+
+#### ターミナル2（メニューの「ターミナル」→「新しいターミナル」）
+
+```
+PS C:\work\app> python main.py
+NiceGUI ready to go on http://127.0.0.1:8080
+```
+
+::: {.caption-note .center}
+NiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー
+:::
+
+
+## 画面から質問を読み込む
+
+1. `main.py` で開いた画面で「質問を読み込む」を押す
+2. ターミナル1に、`main.py` からのアクセスが表示される
+
+```
+INFO:     127.0.0.1:41178 - "GET /api/questions HTTP/1.1" 200 OK
+```
 
 ::: {.callout-warning title="動かないとき"}
 - 画面に何も表示されないときは、`api.py` の起動を確認する（エラーは `main.py` のターミナルに出る）
