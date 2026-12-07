@@ -250,10 +250,6 @@ PS C:\work\app> python main.py
 NiceGUI ready to go on http://127.0.0.1:8080
 ```
 
-::: {.callout-warning title="F5（デバッグ実行）では起動しない"}
-この資料の「止める・起動し直す」の手順は、ターミナルから起動したときのもの
-:::
-
 
 ## Hello World
 
@@ -582,16 +578,6 @@ R: ui.row {
 `row` に変えるとA・Bが横に並び、Cはその下に残る。Cを `with box:` の中へ移すと、A・B・Cが横に並ぶ
 
 </details>
-
-
-## **Tweak** `with` と追加 {.badge-practice}
-
-::: {.tweak}
-| やってみる | 予想すること |
-|--|--|
-| `with box:` をもう1つ追加し、`ui.label("D")` を置け | Dは箱に入る？ |
-| `with box:` の中にカード（`ui.card()`）を作り、`ui.label("E")` を置け | Eはどんな見た目で出る？ |
-:::
 
 
 ## コンテナを操作するメソッド
