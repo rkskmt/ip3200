@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,7 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="9d04140eeb28060c4962de7fde20d5721f492d21">
+  <meta name="qmd-web-source" content="89108a6bfbf42ccb7e1fb24d02f92e0f8bfcf2c0">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -344,7 +346,7 @@ rkskmt
 </tr>
 <tr class="even">
 <td><strong>創作・エンタメ系</strong></td>
-<td>ランダム決め（今日の昼飯・掃除当番） ／ 2つ名ジェネレーター（名前 → 面白い2つ名）</td>
+<td>ランダム決め（今日の昼飯・掃除当番） ／ 二つ名ジェネレーター（名前 → 面白い二つ名）</td>
 </tr>
 </tbody>
 </table>
@@ -358,7 +360,7 @@ rkskmt
 <p><strong>テーマは自由</strong></p>
 </div>
 <div class="callout-content">
-<p>この表にないテーマでもよい。<a href="./payoff-matrix.html">ペイオフマトリクス</a> の「作る手間」と「利用者にとっての効果」で検討する</p>
+<p>この表にないテーマでもよい。候補を <a href="./payoff-matrix.html">ペイオフマトリクス</a> に置き、手間と効果を比べて選ぶ</p>
 </div>
 </div>
 </div>
@@ -369,7 +371,7 @@ rkskmt
 <h2>企画に合わせて3画面を変える</h2>
 <div class="slide-body">
 <ul>
-<li>テンプレートは、<strong>3つの画面を切り替えるだけのアプリ</strong></li>
+<li>テンプレートは、<strong>3つの画面を切り替えるアプリ</strong></li>
 <li>トップ・メイン・結果という名前や、画面の中身は変更してよい</li>
 </ul>
 <table class="caption-top">
@@ -399,9 +401,7 @@ rkskmt
 <section id="提出物zipに4点" class="slide level2">
 <h2>提出物：zipに4点</h2>
 <div class="slide-body">
-<ul>
-<li>ファイル名は <strong>「学籍番号_名前.zip」</strong></li>
-</ul>
+<p>ファイル名は <strong>「学籍番号_名前.zip」</strong></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 5%">
@@ -536,7 +536,7 @@ rkskmt
 <p><strong>移動先ごとに関数を作る</strong></p>
 </div>
 <div class="callout-content">
-<p><code>on_click</code> には関数を <span class="hl">カッコを付けずに</span> 渡す。<code>on_click=show_screen("main")</code> と書くと、ボタンを作る時点で実行される</p>
+<p><code>on_click=show_screen("main")</code> と書くと、ボタンを作る時点で実行されてしまう（<a href="./nicegui.html#peek-on-click" class="peek"><code>on_click</code> には関数そのものを渡す</a>）。引数なしで呼べる <code>show_main</code> を移動先ごとに作り、<code>on_click=show_main</code> と渡す</p>
 </div>
 </div>
 </div>
@@ -580,7 +580,7 @@ rkskmt
 </tr>
 </tbody>
 </table>
-<div id="c7fafd3a" class="cell">
+<div id="cfb8fe0d" class="cell">
 <details class="code-fold">
 <summary>api.py を表示</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="co">"""</span></span>
@@ -621,7 +621,7 @@ rkskmt
 <div class="prompt">
 <p>テンプレートを動かしてから改造を始めよ。</p>
 </div>
-<div id="ae737796" class="cell">
+<div id="f68c673d" class="cell">
 <details class="code-fold">
 <summary>main.py を表示</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="co">"""</span></span>
@@ -731,7 +731,6 @@ rkskmt
 <ul>
 <li><code>api.py</code> を変更したら、<code>Ctrl + C</code> で止めて起動し直す（<code>main.py</code> と違い自動では再起動しない）</li>
 <li>「データ読み込み」で何も表示されないときは、<code>api.py</code> の起動を確認する（エラーは <code>main.py</code> のターミナルに出る）</li>
-<li><code>data.json</code> は保存すれば、次の読み込みから反映される</li>
 </ul>
 
 

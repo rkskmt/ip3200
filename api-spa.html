@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,7 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="cc79cc8eeff7c9a7ddf844688086bace08d04f40">
+  <meta name="qmd-web-source" content="5f2a9066669f29fabf06a49bae13095f4b3f681f">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -332,10 +334,8 @@ rkskmt
 <section id="最小のapiを作る" class="slide level2">
 <h2>最小のAPIを作る</h2>
 <div class="slide-body">
-<ul>
-<li><strong>FastAPI</strong>：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）</li>
-<li>次のコードを <code>api.py</code> として保存して実行する</li>
-</ul>
+<p><strong>FastAPI</strong>：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）</p>
+<p>次のコードを <code>api.py</code> として保存し、<a href="./nicegui.html#peek-run" class="peek">NiceGUI と同じ手順</a>でターミナルから実行する</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
 <span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> uvicorn</span>
 <span id="cb1-3"><a aria-label="3"></a></span>
@@ -354,7 +354,7 @@ rkskmt
 <div class="slide-body">
 
 <h4 id="ブラウザで-http127.0.0.18000apihello-を開く">ブラウザで <code>http://127.0.0.1:8000/api/hello</code> を開く</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a aria-label="1"></a><span class="fu">{</span><span class="dt">"message"</span><span class="fu">:</span> <span class="st">"Hello, API!"</span><span class="fu">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a aria-label="1"></a><span class="fu">{</span><span class="dt">"message"</span><span class="fu">:</span><span class="st">"Hello, API!"</span><span class="fu">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 57%">
@@ -381,21 +381,25 @@ rkskmt
 </tr>
 <tr class="even">
 <td><code>uvicorn.run(api, port=8000)</code></td>
-<td>8000番ポートでサーバーを起動する</td>
+<td>8000番の <strong>ポート</strong>（<span class="en">port</span>）でサーバーを起動する</td>
 </tr>
 </tbody>
 </table>
 <div class="caption-note center">
-<p><code>127.0.0.1</code> は自分のPCを指すアドレス。Windows では <code>localhost</code> と書くと応答が遅くなることがある</p>
+<ul>
+<li><code>127.0.0.1</code> は自分のPCを指すアドレス
+<ul>
+<li>Windows では <code>localhost</code> と書くと応答が遅くなることがある</li>
+</ul></li>
+<li>URLの <code>:8000</code> がポートの番号</li>
+</ul>
 </div>
 </div>
 </section>
 <section id="urlに関数を登録する" class="slide level2">
 <h2>URLに関数を登録する</h2>
 <div class="slide-body">
-<ul>
-<li>URLにも <code>on_click</code> と同じ形で関数を登録できる</li>
-</ul>
+<p>URLにも、<a href="./nicegui.html#peek-on-click" class="peek"><code>on_click</code></a> と同じ形で関数を登録できる</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -422,9 +426,7 @@ rkskmt
 <section id="データファイルを用意する" class="slide level2">
 <h2>データファイルを用意する</h2>
 <div class="slide-body">
-<ul>
-<li>質問文と選択肢を書いた <a href="data/questions.json">questions.json</a> をダウンロードして、<code>api.py</code> と同じフォルダに置く</li>
-</ul>
+<p>質問文と選択肢を書いた <a href="data/questions.json">questions.json</a> をダウンロードして、<code>api.py</code> と同じフォルダに置く</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb3-1"><a aria-label="1"></a><span class="fu">{</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"あなたにぴったりの職業診断"</span><span class="fu">,</span></span>
 <span id="cb3-3"><a aria-label="3"></a>  <span class="dt">"questions"</span><span class="fu">:</span> <span class="ot">[</span></span>
@@ -469,8 +471,8 @@ rkskmt
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>Path(__file__).parent</code></td>
-<td>このPythonファイルがあるフォルダ</td>
+<td><code>Path(__file__).parent / "questions.json"</code></td>
+<td>このPythonファイルと同じフォルダにある <code>questions.json</code></td>
 </tr>
 <tr class="even">
 <td><code>open(DATA_FILE, "r", encoding="utf-8")</code></td>
@@ -516,7 +518,7 @@ rkskmt
 <div class="slide-body">
 <ul>
 <li><strong>URLパラメータ</strong>（<span class="en">query parameter</span>）：URLの <code>?</code> の後ろに書く <code>名前=値</code></li>
-<li><a href="./wiki-api.html">Wikipedia API</a> の <code>params=</code> で渡していたもの</li>
+<li><a href="./tokyo-api.html#peek-limit" class="peek"><code>requests</code> の <code>params=</code> で渡していたもの</a></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="kw">def</span> get_question(<span class="bu">id</span>: <span class="bu">int</span>):</span>
 <span id="cb7-2"><a aria-label="2"></a>    <span class="cf">for</span> question <span class="kw">in</span> get_questions()[<span class="st">"questions"</span>]:</span>
@@ -526,6 +528,10 @@ rkskmt
 <span id="cb7-6"><a aria-label="6"></a></span>
 <span id="cb7-7"><a aria-label="7"></a>api.add_api_route(<span class="st">"/api/question"</span>, get_question)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>アクセスするURL</th>
@@ -543,7 +549,7 @@ rkskmt
 </tr>
 <tr class="odd">
 <td><code>/api/question?id=999</code></td>
-<td><code>{"error": "Not found"}</code> を返す</td>
+<td><code>get_question(id=999)</code>（該当がないので <code>{"error": "Not found"}</code> を返す）</td>
 </tr>
 </tbody>
 </table>
@@ -583,9 +589,7 @@ rkskmt
 <section id="画面からapiを呼ぶ" class="slide level2">
 <h2>画面からAPIを呼ぶ</h2>
 <div class="slide-body">
-<ul>
-<li>次のコードを <code>main.py</code> として、<code>api.py</code> と同じフォルダに保存する</li>
-</ul>
+<p>次のコードを <code>main.py</code> として、<code>api.py</code> と同じフォルダに保存する</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> requests</span>
 <span id="cb9-3"><a aria-label="3"></a></span>
@@ -631,7 +635,7 @@ rkskmt
 </tr>
 <tr class="even">
 <td><code>response.raise_for_status()</code></td>
-<td>HTTPエラーを例外として通知する</td>
+<td>ステータスコードがエラー（400番台・500番台）なら、そこで処理を止めてエラーを出す</td>
 </tr>
 <tr class="odd">
 <td><code>response.json()</code></td>
@@ -651,7 +655,7 @@ rkskmt
 <div class="caption-note center">
 <ul>
 <li>2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く</li>
-<li>NiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー</li>
+<li>NiceGUI も中では FastAPI で動くサーバー（<code>api.py</code> とはポートの番号が違う）</li>
 </ul>
 </div>
 </div>
@@ -684,7 +688,7 @@ rkskmt
 </div>
 </div>
 </section>
-<section id="番号を指定して質問を取得する" class="slide level2">
+<section id="peek-load-question" class="slide level2">
 <h2>番号を指定して質問を取得する</h2>
 <div class="slide-body">
 <ul>
@@ -722,6 +726,7 @@ rkskmt
 <section id="tweak-jsonを書き換える" class="slide level2 badge-practice">
 <h2><strong>Tweak</strong> JSONを書き換える</h2>
 <div class="slide-body">
+<p>対象：<a href="#/peek-load-question" class="peek">番号を指定して質問を取得する</a> のコード</p>
 <div class="tweak">
 <table class="caption-top">
 <colgroup>
@@ -736,12 +741,16 @@ rkskmt
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>questions.json</code> の1問目の質問文を書き換えて保存し、「質問を読み込む」を押せ</td>
-<td><code>api.py</code> の再起動は要る？</td>
+<td>番号 <code>4</code> を読み込め</td>
+<td>何が表示される？</td>
 </tr>
 <tr class="even">
-<td><code>questions.json</code> に <code>"id": 4</code> の質問を足して保存し、番号4を読み込め</td>
-<td><code>main.py</code> の変更は要る？</td>
+<td><code>questions.json</code> に <code>"id": 4</code> の質問を足して保存し、もう一度番号 <code>4</code> を読み込め</td>
+<td>何が表示される？</td>
+</tr>
+<tr class="odd">
+<td>1問目の <code>choices</code> に選択肢を足して保存し、番号 <code>1</code> を読み込め</td>
+<td>選択肢はいくつ並ぶ？</td>
 </tr>
 </tbody>
 </table>
@@ -750,7 +759,11 @@ rkskmt
 <summary>
 結果を確認
 </summary>
-<p>APIは呼ばれるたびにファイルを読むので、<code>api.py</code> を再起動しなくても新しい質問文が表示される。4問目も、<code>main.py</code> を変えずに表示される</p>
+<ul>
+<li>質問を足す前は「その番号の質問はありません」</li>
+<li>足したあとは、4問目の質問文と選択肢</li>
+<li>選択肢は、<code>choices</code> に書いた数だけ並ぶ（<code>for</code> 文が1つずつ <code>ui.label</code> を作る）</li>
+</ul>
 </details>
 </div>
 </section>

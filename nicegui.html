@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,7 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="6c40c455b64ed99975b391a124fd01c2c0b5b382">
+  <meta name="qmd-web-source" content="5fe013b083181dc19cf82d31b2cbcc28675d5e8a">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -539,7 +541,7 @@ rkskmt
 <ul>
 <li>画面の配置と遷移は動くが、中身のデータは仮</li>
 </ul></li>
-<li><a href="./wireframe.html">ワイヤーフレーム</a> の配置と遷移を、実際に操作して確かめるためのもの</li>
+<li><a href="./wireframe.html#peek-wireframe" class="peek">ワイヤーフレーム</a> の配置と遷移を、実際に操作して確かめるためのもの</li>
 </ul>
 </div>
 </section>
@@ -575,21 +577,6 @@ rkskmt
 </ol>
 <pre><code>PS C:\work\app&gt; python main.py
 NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
-<div title="F5（デバッグ実行）では起動しない">
-<div class="callout callout-warning callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>F5（デバッグ実行）では起動しない</strong></p>
-</div>
-<div class="callout-content">
-<p>この資料の「止める・起動し直す」の手順は、ターミナルから起動したときのもの</p>
-</div>
-</div>
-</div>
-</div>
 </div>
 </section>
 <section id="hello-world" class="slide level2">
@@ -615,7 +602,7 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 <li><code>ui.run(host="127.0.0.1")</code>：NiceGUIを起動
 <ul>
 <li>UIパーツをすべて書いた <span class="hl">いちばん最後に1回だけ</span> 書く</li>
-<li><code>host</code> は自分のPCだけで動かす指定</li>
+<li><code>host</code> は、自分のPCからだけ開けるようにする指定</li>
 </ul></li>
 </ul>
 </div>
@@ -713,8 +700,8 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 </div>
 </div>
 </section>
-<section id="注意on_click-に渡す値は関数名" class="slide level2">
-<h2>【注意】<code>on_click</code> に渡す値は関数「名」</h2>
+<section id="peek-on-click" class="slide level2">
+<h2>【注意】<code>on_click</code> には関数そのものを渡す</h2>
 <div class="slide-body">
 <table class="caption-top">
 <thead>
@@ -988,35 +975,6 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 </details>
 </div>
 </section>
-<section id="tweak-with-と追加" class="slide level2 badge-practice">
-<h2><strong>Tweak</strong> <code>with</code> と追加</h2>
-<div class="slide-body">
-<div class="tweak">
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>やってみる</th>
-<th>予想すること</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>with box:</code> をもう1つ追加し、<code>ui.label("D")</code> を置け</td>
-<td>Dは箱に入る？</td>
-</tr>
-<tr class="even">
-<td><code>with box:</code> の中にカード（<code>ui.card()</code>）を作り、<code>ui.label("E")</code> を置け</td>
-<td>Eはどんな見た目で出る？</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
 <section id="コンテナを操作するメソッド" class="slide level2">
 <h2>コンテナを操作するメソッド</h2>
 <div class="slide-body">
@@ -1066,7 +1024,7 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 <p><a href="imgs/nicegui/style_before_after.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="imgs/nicegui/style_before_after.png" style="width:40.0%"></a></p>
 </div>
 <div class="caption-note center">
-<p><code>.classes()</code> に見た目の名前を渡す。名前は半角スペースで区切って並べる</p>
+<p><code>.classes()</code> に見た目の名前（<strong>クラス</strong>、<span class="en">class</span>）を渡す。名前は半角スペースで区切って並べる</p>
 </div>
 </div>
 </section>
@@ -1397,7 +1355,7 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 </tbody>
 </table>
 </div>
-<div id="8511c453" class="cell">
+<div id="5dac831a" class="cell">
 <details class="code-fold">
 <summary>解答例を表示</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
@@ -1501,7 +1459,7 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 </summary>
 <p><code>list_screen.set_visibility(False)</code> を消すと、ホームと一覧が両方表示される。<code>show_home</code> は、<code>show_list</code> の <code>True</code> と <code>False</code> を入れ替えたもの。画面を足すと、<code>show_home</code> と <code>show_list</code> に <code>add_screen.set_visibility(False)</code> が要る</p>
 </details>
-<div id="e5a260af" class="cell">
+<div id="33eaae39" class="cell">
 <details class="code-fold">
 <summary>解答例を表示</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
@@ -1559,7 +1517,7 @@ NiceGUI ready to go on http://127.0.0.1:8080</code></pre>
 <li>見た目を整える（<code>.classes("...")</code>）</li>
 <li>画面を切り替える（<code>set_visibility()</code>）</li>
 </ul></li>
-<li>データをファイルから取得する方法：<a href="./api-spa.html">自作API+SPA</a></li>
+<li>画面に出すデータをAPIから取得する：<a href="./api-spa.html">自作API+SPA</a></li>
 </ul>
 
 
