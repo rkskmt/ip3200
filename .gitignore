@@ -31,6 +31,8 @@ Thumbs.db
 /badge-ui.js
 /toc-ui.js
 /network-ui.js
+/double-struck.js
+/double-struck.woff2
 
 # IPython state from the project-local profile; only the startup file is tracked
 .ipython/*
