@@ -213,7 +213,7 @@ I -> W -> K -> A -> P
 
 - **モック**：見た目を簡略化した試作品
    - 画面の配置と遷移は動くが、中身のデータは仮
-- [ワイヤーフレーム](wireframe.qmd) の配置と遷移を、実際に操作して確かめるためのもの
+- [ワイヤーフレーム](wireframe.qmd#peek-wireframe){.peek} の配置と遷移を、実際に操作して確かめるためのもの
 
 
 ## {background-color="white" .center .break-slide}
@@ -287,7 +287,7 @@ NiceGUI ready to go on http://127.0.0.1:8080
 - `ui.label(text)`：文字列を表示
 - `ui.run(host="127.0.0.1")`：NiceGUIを起動
    - UIパーツをすべて書いた ==いちばん最後に1回だけ== 書く
-   - `host` は自分のPCだけで動かす指定
+   - `host` は、自分のPCからだけ開けるようにする指定
 
 
 ## オートリロード（[Auto-Reload]{.en}）
@@ -345,7 +345,7 @@ ui.run(host="127.0.0.1")
 :::
 
 
-## 【注意】`on_click` に渡す値は関数「名」
+## 【注意】`on_click` には関数そのものを渡す {#peek-on-click}
 
 | 書き方 | 渡されるもの |
 |---|---|
@@ -625,7 +625,7 @@ ui.run(host="127.0.0.1")
 :::
 
 ::: {.caption-note .center}
-`.classes()` に見た目の名前を渡す。名前は半角スペースで区切って並べる
+`.classes()` に見た目の名前（**クラス**、[class]{.en}）を渡す。名前は半角スペースで区切って並べる
 :::
 
 
@@ -945,4 +945,4 @@ ui.run(host="127.0.0.1")
    - 反応させる（`on_click` にコールバック登録）
    - 見た目を整える（`.classes("...")`）
    - 画面を切り替える（`set_visibility()`）
-- データをファイルから取得する方法：[自作API+SPA](api-spa.qmd)
+- 画面に出すデータをAPIから取得する：[自作API+SPA](api-spa.qmd)

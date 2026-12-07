@@ -318,7 +318,7 @@ print(len(data["hits"]))   # 100
 - 東京都APIは、件数を指定しないと1回に**100件まで**しか返さない
 
 
-## `limit` で全件を受け取る
+## `limit` で全件を受け取る {#peek-limit}
 
 - 1回に受け取る件数は、パラメータ `limit` で指定する（最大1000件）
 - [Wikipedia API](wiki-api.qmd) と同じく `params=` で渡す

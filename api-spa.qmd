@@ -51,8 +51,9 @@ A -> J: 読み込み
 
 ## 最小のAPIを作る
 
-- **FastAPI**：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）
-- 次のコードを `api.py` として保存して実行する
+**FastAPI**：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）
+
+次のコードを `api.py` として保存し、[NiceGUI と同じ手順](nicegui.qmd#peek-run){.peek}でターミナルから実行する
 
 ```python
 from fastapi import FastAPI
@@ -74,7 +75,7 @@ uvicorn.run(api, port=8000)
 #### ブラウザで `http://127.0.0.1:8000/api/hello` を開く
 
 ```json
-{"message": "Hello, API!"}
+{"message":"Hello, API!"}
 ```
 
 | コード | 機能 |
@@ -82,16 +83,18 @@ uvicorn.run(api, port=8000)
 | `api = FastAPI()` | APIのアプリを作る |
 | `api.add_api_route("/api/hello", hello)` | GETの `/api/hello` に関数 `hello` を登録する |
 | `return {"message": "..."}` | ==辞書を返すと自動でJSONに変換== される |
-| `uvicorn.run(api, port=8000)` | 8000番ポートでサーバーを起動する |
+| `uvicorn.run(api, port=8000)` | 8000番の **ポート**（[port]{.en}）でサーバーを起動する |
 
 ::: {.caption-note .center}
-`127.0.0.1` は自分のPCを指すアドレス。Windows では `localhost` と書くと応答が遅くなることがある
+- `127.0.0.1` は自分のPCを指すアドレス
+   - Windows では `localhost` と書くと応答が遅くなることがある
+- URLの `:8000` がポートの番号
 :::
 
 
 ## URLに関数を登録する
 
-- URLにも `on_click` と同じ形で関数を登録できる
+URLにも、[`on_click`](nicegui.qmd#peek-on-click){.peek} と同じ形で関数を登録できる
 
 | 登録 | 関数が実行されるとき |
 |---|---|
@@ -105,7 +108,7 @@ uvicorn.run(api, port=8000)
 
 ## データファイルを用意する
 
-- 質問文と選択肢を書いた [questions.json](data/questions.json) をダウンロードして、`api.py` と同じフォルダに置く
+質問文と選択肢を書いた [questions.json](data/questions.json) をダウンロードして、`api.py` と同じフォルダに置く
 
 ```json
 {
@@ -148,7 +151,7 @@ print(data["title"])
 
 | コード | 機能 |
 |-----------------------------------------------------------|-----------------------------------------|
-| `Path(__file__).parent` | このPythonファイルがあるフォルダ |
+| `Path(__file__).parent / "questions.json"` | このPythonファイルと同じフォルダにある `questions.json` |
 | `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で文字コードを指定） |
 | `json.load(f)` | JSONファイル → Pythonの辞書 |
 
@@ -186,7 +189,7 @@ uvicorn.run(api, port=8000)
 ## URLパラメータで指定した質問を返す {#peek-type-hint}
 
 - **URLパラメータ**（[query parameter]{.en}）：URLの `?` の後ろに書く `名前=値`
-- [Wikipedia API](wiki-api.qmd) の `params=` で渡していたもの
+- [`requests` の `params=` で渡していたもの](tokyo-api.qmd#peek-limit){.peek}
 
 ```python
 def get_question(id: int):
@@ -202,7 +205,7 @@ api.add_api_route("/api/question", get_question)
 |---|---|
 | `/api/question?id=1` | `get_question(id=1)` |
 | `/api/question?id=2` | `get_question(id=2)` |
-| `/api/question?id=999` | `{"error": "Not found"}` を返す |
+| `/api/question?id=999` | `get_question(id=999)`（該当がないので `{"error": "Not found"}` を返す） |
 
 ::: {.caption-note .center}
 URLの `id=1` が、同じ名前の引数 `id` に入る。FastAPI は **型ヒント**（[type hint]{.en}）の `: int` を見て、URLの文字列を整数に変換する
@@ -240,7 +243,7 @@ uvicorn.run(api, port=8000)
 
 ## 画面からAPIを呼ぶ
 
-- 次のコードを `main.py` として、`api.py` と同じフォルダに保存する
+次のコードを `main.py` として、`api.py` と同じフォルダに保存する
 
 ```python
 from nicegui import ui
@@ -273,7 +276,7 @@ ui.run(host="127.0.0.1")
 | コード | 機能 |
 |---|---|
 | `requests.get(url, timeout=5)` | APIを呼ぶ。5秒応答がなければエラーにする |
-| `response.raise_for_status()` | HTTPエラーを例外として通知する |
+| `response.raise_for_status()` | ステータスコードがエラー（400番台・500番台）なら、そこで処理を止めてエラーを出す |
 | `response.json()` | JSONをPythonの値に変換する |
 
 
@@ -287,7 +290,7 @@ ui.run(host="127.0.0.1")
 
 ::: {.caption-note .center}
 - 2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く
-- NiceGUI も中では FastAPI で動いている。番号（ポート）の違う2つのサーバー
+- NiceGUI も中では FastAPI で動くサーバー（`api.py` とはポートの番号が違う）
 :::
 
 
@@ -306,7 +309,7 @@ INFO:     127.0.0.1:41178 - "GET /api/questions HTTP/1.1" 200 OK
 :::
 
 
-## 番号を指定して質問を取得する
+## 番号を指定して質問を取得する {#peek-load-question}
 
 - URLパラメータは `requests.get()` の `params=` に渡す
 - 入力欄の値は文字列のまま渡す（[FastAPI が整数に変換する](#peek-type-hint){.peek}）
@@ -343,17 +346,22 @@ ui.run(host="127.0.0.1")
 
 ## **Tweak** JSONを書き換える {.badge-practice}
 
+対象：[番号を指定して質問を取得する](#peek-load-question){.peek} のコード
+
 ::: {.tweak}
 | やってみる | 予想すること |
 |-----------|---------|
-| `questions.json` の1問目の質問文を書き換えて保存し、「質問を読み込む」を押せ | `api.py` の再起動は要る？ |
-| `questions.json` に `"id": 4` の質問を足して保存し、番号4を読み込め | `main.py` の変更は要る？ |
+| 番号 `4` を読み込め | 何が表示される？ |
+| `questions.json` に `"id": 4` の質問を足して保存し、もう一度番号 `4` を読み込め | 何が表示される？ |
+| 1問目の `choices` に選択肢を足して保存し、番号 `1` を読み込め | 選択肢はいくつ並ぶ？ |
 :::
 
 <details class="code-fold">
 <summary>結果を確認</summary>
 
-APIは呼ばれるたびにファイルを読むので、`api.py` を再起動しなくても新しい質問文が表示される。4問目も、`main.py` を変えずに表示される
+- 質問を足す前は「その番号の質問はありません」
+- 足したあとは、4問目の質問文と選択肢
+- 選択肢は、`choices` に書いた数だけ並ぶ（`for` 文が1つずつ `ui.label` を作る）
 
 </details>
 
