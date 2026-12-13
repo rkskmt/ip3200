@@ -298,7 +298,7 @@ fig.write_html("iframes/map.html", include_plotlyjs="directory")
 
 ## 10. コードセルの書き方（自己完結）
 
-学生は各スライドのコードを単体で `.py` にコピペして実行する前提（→ `CLAUDE.md`）。
+学生は各スライドのコードを単体で `.py` にコピペして実行する前提（→ `doc/deck-code.md`）。
 したがって:
 
 - **各 `{python}` セルは単体で動く**。必要な `import` とデータ用意
@@ -477,7 +477,7 @@ D2 では複数行のラベルが行ごとに中央揃えになり、ウィン�
    ```
 
    `--window-size` はテンプレートの2ウィンドウの大きさ。ウィンドウの数や高さを変えたら合わせて変え、PNG の端に白い帯や切れがないか確かめる
-3. 256色に減らして `imgs/<デッキ名>/` に置く（表示する図は 1920×1080・256色以内：`CLAUDE.md`）
+3. 256色に減らして `imgs/<デッキ名>/` に置く（表示する図は 1920×1080・256色以内：`tools/README.md`）
 
    ```bash
    python -c "from PIL import Image; Image.open('raw.png').convert('RGB').quantize(256, method=Image.Quantize.MEDIANCUT).save('imgs/api-spa/two_terminals.png', optimize=True)"
