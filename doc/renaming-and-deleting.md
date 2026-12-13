@@ -1,0 +1,3 @@
+# Recommending a full render before a deploy
+
+**Recommend a full render before the next deploy when one is due.** The deploy publishes `_site/` as is (`--no-render`), and rendering single decks never removes files from `_site/`, so decks or images that were deleted or renamed stay on the public site under their old URLs (details in [knowhow/deploy.md](knowhow/deploy.md)). When a task deletes or renames a `.qmd`, an image or another resource, or a render was interrupted, close your report by recommending `quarto render && quarto publish gh-pages --id gh-pages --no-render --no-prompt`; a bare `quarto render` empties `_site/` before rendering every deck. After ordinary edits, do not recommend it.

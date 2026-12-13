@@ -1,4 +1,4 @@
-# Troubleshooting
+# CSS: which file to edit, and the two layers
 
 ## Which CSS file to edit
 
@@ -25,31 +25,3 @@ different selectors (both go in the extension `custom.css`):
 | Pre margin/padding for line numbers | `pre.numberSource` |
 | Language class on pre | `pre.shell`, `pre.python`, etc. |
 | Syntax highlight spans | `code span.kw`, `code span.im`, etc. |
-
----
-
-## `quarto render` rename error
-
-```
-ERROR: NotFound: No such file or directory (os error 2): rename '.../index.html' -> '.../_site/index.html'
-```
-
-**Cause**: Adding `format: html` or `listing:` to `index.qmd` causes Quarto to
-merge it with `cleanslidekit-revealjs` from `_metadata.yaml`, producing
-conflicting outputs for the same `index.html`.
-
-**Fix**: Remove all frontmatter from `index.qmd` and keep it as a plain link list.
-
----
-
-## Stale cache after changes
-
-If changes to `_metadata.yaml`, the extension CSS/JS, or `.qmd` files don't
-appear, clear both `_site` and `.quarto` and restart preview:
-
-```bash
-rm -rf _site .quarto && quarto preview --port 4321
-```
-
-The browser may also cache `custom.css` — hard-reload (Ctrl+Shift+R) when a CSS
-change still doesn't show.
