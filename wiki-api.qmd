@@ -560,7 +560,7 @@ import numpy as np
 headers = {
     "User-Agent": "IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)"
 }
-article = "サクラ"  # 好きな記事に変更（リダイレクト元の「桜」だと別カウントになる点に注意）
+article = "サクラ"  # 好きな記事に変更（リダイレクト元の「桜」の閲覧数は別に数えられる）
 url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
        f"ja.wikipedia.org/all-access/all-agents/{article}/daily/20250101/20251231")
 

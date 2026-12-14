@@ -60,7 +60,7 @@ arr = np.array([1, 2, 3, 4]) # 1-4のndarray
 ```
 
 ::: {.callout-note}
-`np.ndarray()` ではなく `np.array()` と書くことに注意
+`np.ndarray()` ではなく `np.array()` と書く
 :::
 
 
