@@ -341,7 +341,7 @@ ui.run(host="127.0.0.1")
 :::
 
 
-## `on_click` には関数そのものを渡す {#peek-on-click}
+## 【注意】`on_click` には関数そのものを渡す {#peek-on-click}
 
 | 書き方 | 渡されるもの |
 |---|---|

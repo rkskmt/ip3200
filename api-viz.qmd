@@ -105,7 +105,7 @@ plt.show()
 
 - 山の **高さ** は `views.max()`。知りたいのは **「いつ」**
 - `item["timestamp"]` も同じ内包表記で取り出すと、`views` と **同じインデックスで並ぶ** 日付の配列ができる
-- `np.argmax()` は最大値の **インデックス** を返す（値ではない）— そのインデックスで `dates` を引く
+- `np.argmax()` は最大値の **インデックス** を返す（値ではない点に注意）— そのインデックスで `dates` を引く
 
 ```python
 dates = np.array([item["timestamp"] for item in data["items"]])

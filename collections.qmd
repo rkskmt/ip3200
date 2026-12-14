@@ -183,7 +183,7 @@ print(scores[-5])  # 85
 scores.append(95)
 print(scores)  # [85, 90, 78, 92, 88, 95]
 
-# 次の書き方では、追加後のリストを受け取れない
+# 【注意】このような書き方はできない
 score2 = scores.append(60)  # エラーにはならないが…
 print(score2)  # None ← リストではない！（60自体は追加されている）
 

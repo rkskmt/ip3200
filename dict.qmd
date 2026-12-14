@@ -71,7 +71,7 @@ name2score["Suzuki"] = 70
 print(name2score)  # {'Yamada': 95, 'Suzuki': 70, 'Takahashi': 80}
 ```
 
-::: {.callout-warning title="キーの typo"}
+::: {.callout-warning title="typo に注意"}
 追加と上書きが同じ書き方なので、**typo でキーを間違えると新しいキーが勝手に追加**される。
 
 ```python
