@@ -391,7 +391,7 @@ for item in results:
 
 ## Action API：ページ詳細
 
-- `formatversion: 2` を付けると、`pages` が「ページIDをキーにした辞書」ではなく **リスト** で返る（ループで素直に回せる）
+- `formatversion: 2` を付けると、`pages` が「ページIDをキーにした辞書」ではなく **リスト** で返る（そのままループで順に処理できる）
 
 ```python
 import requests

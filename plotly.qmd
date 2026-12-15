@@ -578,7 +578,7 @@ fig.write_html("iframes/plotly_scatter_3d.html", include_plotlyjs="directory")
 ::: {.plotly-iframe src="iframes/plotly_scatter_3d.html" height="540"}
 :::
 
-::: {.callout-note title="3Dは「回せる道具」で"}
+::: {.callout-note title="3Dは「回転できる道具」で"}
 - matplotlibでも3D図は作れるが、**視点を動かせない3Dは読みにくい**
 - 回転・ズーム・ホバーで探索できるPlotlyは、3D散布図と相性がよい
 :::
@@ -617,7 +617,7 @@ fig.write_html("graph.html")
 | ホバーで値を見たい | Plotly |
 | 拡大して細部を見たい | Plotly |
 | Webページで共有したい | Plotly |
-| 3Dを回して見たい | Plotly |
+| 3Dを回転させて見たい | Plotly |
 
 - どちらが上ではなく、目的で使い分ける
 - まずはmatplotlibで基本、Webで動かしたいときにPlotly
