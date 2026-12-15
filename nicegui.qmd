@@ -1,11 +1,58 @@
 ---
 title: "NiceGUIで作るSPAモック"
-subtitle: "WebアプリのMVPを高速作成"
+subtitle: "入力・一覧・詳細をつなぐWebアプリ"
 # Every Python cell is eval: false: without this, Quarto still starts a kernel (several seconds).
 # Remove it before adding a cell that must run.
 execute:
   enabled: false
 ---
+
+## 財布に500円。何が食べられる？ {#preview}
+
+:::: {.columns}
+
+::: {.column width="32%"}
+#### 予算を入力
+
+::: {.fig width="77%"}
+![](imgs/nicegui/budget.png)
+:::
+:::
+
+::: {.column width="32%"}
+#### 料理を選ぶ
+
+::: {.fig width="77%"}
+![](imgs/nicegui/choices.png)
+:::
+:::
+
+::: {.column width="32%"}
+#### 詳細を読む
+
+::: {.fig width="77%"}
+![](imgs/nicegui/dish.png)
+:::
+:::
+
+::::
+
+::: {.caption-note}
+[動かしてみる（main.py）](#menu-app)　予算を入れ直さずに別の料理と比べられる？
+:::
+
+
+## 作りたい機能から探す {#guide}
+
+| やりたいこと | コードと解説 |
+|---|---|
+| まず動かす | [起動と停止](#peek-run)・[クリックで関数を呼ぶ](#peek-on-click) |
+| 画面を組む | [縦・横・カード](#peek-with-box)・[色と文字](#peek-style)・[画面切り替え](#peek-screens) |
+| 入力を受け取る | [パーツ早見表](#controls)・[空欄の確認](#update-label)・[選択と同時に計算](#change) |
+| 一覧を作る | [追加と削除](#peek-input-form)・[絞り込み](#filter-menu)・[行ごとのボタン](#card-button) |
+| 操作をつなぐ | [状態の管理](#state)・[学食アプリ全体](#menu-app)・[動作確認](#checks) |
+| 自分の企画に応用する | [診断](#diagnosis)・[課題管理](#tasks)・[最終課題のAPIと接続](#api-handoff) |
+
 
 ## {background-color="white" .center .break-slide}
 
@@ -232,7 +279,7 @@ NiceGUI
 #### インストール
 
 ```bash
-pip install nicegui
+python -m pip install nicegui
 ```
 
 
@@ -381,7 +428,7 @@ Googleマップを開き、地図をドラッグせよ。
 :::
 
 
-## SSR と SPA {#peek-spa}
+## ページ全体の読み込みと SPA {#peek-spa}
 
 :::: {.columns}
 
@@ -397,7 +444,7 @@ S -> B: ページ全体（HTML）
 ```
 
 ::: {.caption-note}
-**SSR**（[**Server-Side Rendering**]{.en}）
+サーバーでHTMLを作る **SSR**（[Server-Side Rendering]{.en}）の例
 :::
 :::
 
@@ -418,6 +465,11 @@ S -> B: データだけ\n（最初の1回はアプリ）
 :::
 
 ::::
+
+
+::: {.caption-note}
+最初のHTMLをサーバーで作り、その後はSPAとして動かすこともできる
+:::
 
 
 ## SPA が主流になるまで
@@ -711,6 +763,164 @@ ui.run(host="127.0.0.1")
 :::
 
 
+## {background-color="white" .center .break-slide}
+
+::: {.break-title}
+入力に応じて表示を変える
+:::
+
+
+## 入力に合うパーツを選ぶ {#controls}
+
+::: {.table-style widths="24%,50%,26%"}
+| 入れてほしいもの | 書き方 | `.value` の例 |
+|---|---|---|
+| 検索語 | `ui.input("料理名")` | `"カレー"` |
+| 長い感想 | `ui.textarea("感想")` | `"また食べたい"` |
+| 数量・金額 | `ui.number("予算", value=500)` | `500` |
+| 候補から1つ | `ui.radio(["学食", "売店"])` | `"学食"` |
+| 長いリストから1つ | `ui.select(["月", "火", "水", "木", "金"])` | `"水"` |
+| 条件のオン・オフ | `ui.checkbox("学割あり")` | `True` / `False` |
+:::
+
+::: {.caption-note}
+`value=` で初期値を指定。`ui.number` の空欄や `ui.radio` の未選択は `None`
+:::
+
+[公式の使用例と引数一覧（Controls）](https://nicegui.io/documentation/section_controls)
+
+
+## 結果を同じ場所に出す {#update-label}
+
+:::: {.columns}
+
+::: {.column width="76%"}
+```python
+from nicegui import ui
+
+def calculate():
+    limit = budget.value
+    if limit is None or limit < 0:
+        result.set_text("予算を0円以上で入力してください")
+    elif limit < 350:
+        result.set_text(f"あと{350 - limit:g}円必要です")
+    else:
+        result.set_text(f"残りは{limit - 350:g}円です")
+
+budget = ui.number("予算（円）", value=500)
+ui.button("350円のうどんを買ったら？", on_click=calculate)
+result = ui.label()
+ui.run(host="127.0.0.1")
+```
+:::
+
+::: {.column width="24%"}
+::: {.caption-note .left}
+`set_text` でラベルの中身を交換。`:g` は `150.0` を `150` と表示する書式
+:::
+:::
+
+::::
+
+
+## **Tweak** 空欄と0円は同じ？ {.badge-practice}
+
+::: {.tweak}
+| やってみる | 予想すること |
+|---|---|
+| [残金計算](#update-label){.peek}で空欄、0、350を試せ | どの分岐に入る？ |
+| `limit is None` を `not limit` に変更せよ | どの入力で結果が変わる？ |
+| `else` の `result.set_text` を `ui.label` に変え、500円で再計算せよ | 結果の数は？ |
+:::
+
+<details class="code-fold">
+<summary>結果を確認</summary>
+
+空欄は入力を促し、0円なら350円不足、350円なら残り0円。`not limit` では0も空欄扱いになる。`ui.label` は呼ぶたびに新しい表示欄を作る
+
+</details>
+
+
+## 選んだ瞬間に合計を変える {#change}
+
+```python
+from nicegui import ui
+
+def update_total():
+    total = prices[dish.value]
+    if large.value:
+        total += 100
+    result.set_text(f"合計 {total}円")
+
+prices = {"うどん": 350, "カレー": 500}
+dish = ui.radio(list(prices), value="うどん", on_change=update_total)
+large = ui.checkbox("大盛り（＋100円）", on_change=update_total)
+result = ui.label()
+update_total()
+ui.run(host="127.0.0.1")
+```
+
+::: {.caption-note}
+`list(prices)` は料理名のリスト。値の変更時は `on_change` で再計算
+:::
+
+
+## 演習：予算内の注文か判定する {.badge-practice}
+
+::: {.prompt}
+[注文画面](#change){.peek}に予算の入力欄を加え、注文か予算が変わるたびに合計と「予算内」「予算オーバー」のどちらかを表示せよ。
+:::
+
+1. 予算の初期値は500円、空欄や負の値なら入力を促す表示
+2. カレーを選び、大盛りのオン・オフで判定を確認
+3. 大盛りのまま予算を600円に変更し、予算ちょうどのときの判定を確認
+
+```{python}
+#| echo: true
+#| eval: false
+#| code-fold: true
+#| code-summary: "解答例を表示"
+from nicegui import ui
+
+def update_total():
+    total = prices[dish.value]
+    if large.value:
+        total += 100
+    limit = budget.value
+    if limit is None or limit < 0:
+        status = "予算を0円以上で入力してください"
+    elif total <= limit:
+        status = "予算内"
+    else:
+        status = "予算オーバー"
+    result.set_text(f"合計 {total}円　{status}")
+
+prices = {"うどん": 350, "カレー": 500}
+dish = ui.radio(list(prices), value="うどん", on_change=update_total)
+large = ui.checkbox("大盛り（＋100円）", on_change=update_total)
+budget = ui.number("予算（円）", value=500, on_change=update_total)
+result = ui.label()
+update_total()
+ui.run(host="127.0.0.1")
+```
+
+
+## 何を残して、何を消す？ {#state}
+
+**状態**（[state]{.en}）は、次の操作でも使う値。注文画面なら、選んだ料理と大盛りの有無
+
+| やりたいこと | 操作 | 残るもの |
+|---|---|---|
+| 合計を直す | `result.set_text("合計 450円")` | ラベルの位置や見た目 |
+| 予算を初期値に戻す | `budget.set_value(500)` | 入力欄そのもの |
+| 注文画面を隠す | `order.set_visibility(False)` | 中のパーツと入力値 |
+| 一覧を作り直す | `content.clear()` | 空のコンテナ |
+
+::: {.callout-tip title="入力欄まで消えたら"}
+`with content:` の範囲を確認。検索欄と検索ボタンは外に置き、検索結果だけを中に置く
+:::
+
+
 ## 入力フォーム {#peek-input-form}
 
 :::: {.columns}
@@ -742,8 +952,7 @@ ui.run(host="127.0.0.1")
 ::: {.caption-note .left}
 - `name_input.value`：入力欄の値
 - `if not name: return`：入力が空なら、追加せずに関数を終了
-- `add_item` の中身が動くのはボタンを押したとき
-   - そのときには、後ろの行で作った `list_view` もできている
+- ボタンを押して `add_item` が動くときには、下の行の `list_view` も作成済み
 :::
 :::
 
@@ -800,7 +1009,8 @@ def add_item():
         with card:
             with ui.row():
                 ui.label(name)
-                ui.button("×", on_click=card.delete, color="red-500").classes("text-white")
+                remove = ui.button("×", on_click=card.delete, color="red-500")
+                remove.classes("text-white")
 
 
 def clear_all():
@@ -819,8 +1029,6 @@ ui.run(host="127.0.0.1")
 
 
 ## 画面を切り替える {#peek-screens}
-
-画面ごとにコンテナを作り、`set_visibility()` で表示するものを選ぶ（[SPA](#peek-spa){.peek} の作り方）
 
 :::: {.columns}
 
@@ -845,11 +1053,13 @@ ui.run(host="127.0.0.1")
 :::
 
 ::: {.column width="38%"}
-::: {.fig width="100%"}
+[SPA](#peek-spa){.peek}では画面ごとにコンテナを作り、`set_visibility()` で表示を切り替えられる
+
+::: {.fig width="80%"}
 ![](imgs/nicegui/screen_home.png)
 :::
 
-::: {.fig width="100%"}
+::: {.fig width="80%"}
 ![](imgs/nicegui/screen_list.png)
 :::
 :::
@@ -920,15 +1130,353 @@ ui.run(host="127.0.0.1")
 ```
 
 
+## {background-color="white" .center .break-slide}
+
+::: {.break-title}
+学食のメニューを探す
+:::
+
+
+## ワイヤーフレームから関数を決める {#actions}
+
+| 今いる画面 | 操作 | 読む値 | 書き換える場所 | 移動先 |
+|---|---|---|---|---|
+| 予算 | 探す | 予算の入力値 | 見出しと料理のカード | 一覧 |
+| 一覧 | 詳細 | 押したカードの料理 | 料理名、値段、説明 | 詳細 |
+| 詳細 | 一覧に戻る | なし | なし | 一覧 |
+| 一覧 | 予算を変える | なし | なし | 予算 |
+
+::: {.callout-important title="質問"}
+「探す」と「一覧に戻る」は移動先が同じ。どちらも検索からやり直す必要がある？
+:::
+
+
+## 予算内の料理だけを並べる {#filter-menu}
+
+```python
+from nicegui import ui
+
+def search():
+    content.clear()
+    with content:
+        for name, price in prices.items():
+            if price <= budget.value:
+                ui.label(f"{name}　{price}円")
+
+prices = {"きつねうどん": 350, "チキンカレー": 500, "焼き魚定食": 620}
+budget = ui.select([300, 350, 500, 700], label="予算（円）", value=500)
+ui.button("探す", on_click=search)
+content = ui.column()
+ui.run(host="127.0.0.1")
+```
+
+::: {.caption-note}
+`prices.items()` から料理名と価格を順に取り出す。700円の次に350円で再検索
+:::
+
+
+## **Tweak** 何も出ないのは故障？ {.badge-practice}
+
+対象：[予算内の料理だけを並べる](#filter-menu){.peek}
+
+::: {.tweak}
+| やってみる | ヒント |
+|---|---|
+| 300円を選んで「探す」を押せ | 押す前との違いは分かる？ |
+| 表示した料理の件数を数えよ | ループ前に `count = 0`、表示のたびに `count += 1` |
+| 0件なら「該当なし」と表示せよ | `if count == 0:` をどの深さに置く？ |
+:::
+
+<details class="code-fold">
+<summary>判定の位置を確認</summary>
+
+`with content:` の中、`for` と同じ深さでループの後に判定する。最初の料理が予算を超えても、次の料理は予算内かもしれない
+
+</details>
+
+
+## 押したカードの料理名を表示する {#card-button}
+
+```python
+from nicegui import ui
+
+def add_card(name):
+    def show_detail():
+        result.set_text(name)
+
+    with ui.card():
+        ui.label(name)
+        ui.button("詳細", on_click=show_detail)
+
+with ui.row():
+    for dish in ["きつねうどん", "チキンカレー", "焼き魚定食"]:
+        add_card(dish)
+result = ui.label()
+ui.run(host="127.0.0.1")
+```
+
+
+## どのボタンからも最後の料理が出るのはなぜ？ {#closure}
+
+```{.d2 sketch="true" width="82%"}
+direction: right
+A: "add_card(きつねうどん)" {style.fill: "#e3f2fd"}
+B: "add_card(チキンカレー)" {style.fill: "#fff3e0"}
+A -> X: 登録
+B -> Y: 登録
+X: うどんの詳細ボタン
+Y: カレーの詳細ボタン
+X -> U: クリック
+Y -> C: クリック
+U: "show_detail()\nname は きつねうどん" {style.fill: "#e3f2fd"}
+C: "show_detail()\nname は チキンカレー" {style.fill: "#fff3e0"}
+```
+
+- `for` の変数 `dish` は周回ごとに上書きされる。関数が `dish` を直接読むと、クリック時には最後の料理になっている
+- [カードを作る関数](#card-button){.peek}を呼ぶたびに、そのときの `name` を使う `show_detail` ができる。外側の関数が終わっても内側の関数は `name` を参照できる（**クロージャ**、[closure]{.en}）
+
+
+## 料理の情報をまとめて渡す
+
+詳細には説明も必要。料理ごとに辞書を作り、`add_card(item)` に辞書ごと渡す
+
+| `item` のキー | 例 | 使う場所 |
+|---|---|---|
+| `id` | `2` | 同じ名前の料理も区別できる番号 |
+| `name` | `"チキンカレー"` | 一覧と詳細の料理名 |
+| `price` | `500` | 予算との比較、値段の表示 |
+| `message` | `"中辛。サラダ付き"` | 詳細の説明文 |
+
+::: {.caption-note}
+値段は数値で持ち、表示するときに「円」を付ける。`"500円"` のままでは予算の数値と比較できない
+:::
+
+
+## 予算・一覧・詳細をつなぐ {#menu-app}
+
+下のコード全体を `main.py` に保存し、[ターミナルから起動](#peek-run){.peek}する
+
+| 関数 | 役割 |
+|---|---|
+| `show_screen` | 指定した名前の画面だけを表示 |
+| `search` | 入力を確認し、一覧を作り直してから表示 |
+| `add_card` | 料理のカードを作り、その料理用の `show_result` を登録 |
+| `show_result` | 詳細のラベルを書き換えてから表示 |
+| `show_main` | 作っておいた一覧を再表示 |
+
+```{python}
+#| echo: true
+#| eval: false
+#| code-fold: true
+#| code-summary: "学食アプリの main.py を表示"
+from nicegui import ui
+
+items = [
+    {"id": 1, "name": "きつねうどん", "price": 350, "message": "甘いお揚げとねぎ入り"},
+    {"id": 2, "name": "チキンカレー", "price": 500, "message": "中辛。サラダ付き"},
+    {"id": 3, "name": "焼き魚定食", "price": 620, "message": "小鉢とみそ汁付き"},
+]
+
+
+def show_screen(screen_name):
+    top_screen.set_visibility(screen_name == "top")
+    main_screen.set_visibility(screen_name == "main")
+    result_screen.set_visibility(screen_name == "result")
+
+
+def show_top():
+    show_screen("top")
+
+
+def show_main():
+    show_screen("main")
+
+
+def add_card(item):
+    def show_result():
+        title.set_text(item["name"])
+        price.set_text(f"{item['price']}円")
+        message.set_text(item["message"])
+        show_screen("result")
+
+    with ui.card().classes("w-full gap-2"):
+        ui.label(item["name"]).classes("text-lg font-bold")
+        with ui.row().classes("w-full items-center justify-between"):
+            ui.label(f"{item['price']}円")
+            ui.button("詳細", on_click=show_result, color="teal")
+
+
+def search():
+    limit = budget.value
+    if limit is None or limit < 0:
+        ui.notify("予算を0円以上で入力してください")
+        return
+
+    content.clear()
+    count = 0
+    with content:
+        for item in items:
+            if item["price"] <= limit:
+                add_card(item)
+                count += 1
+        if count == 0:
+            ui.label("該当なし。予算を上げてみてください")
+    heading.set_text(f"{limit:g}円以内のメニュー（{count}件）")
+    show_main()
+
+
+with ui.column().classes("w-full max-w-sm") as top_screen:
+    ui.label("今日の学食").classes("text-2xl font-bold text-teal-700")
+    budget = ui.number("予算（円）", value=500).classes("w-full")
+    ui.button("メニューを探す", on_click=search, color="teal")
+
+with ui.column().classes("w-full max-w-sm") as main_screen:
+    heading = ui.label().classes("text-xl font-bold text-teal-700")
+    content = ui.column().classes("w-full")
+    ui.button("予算を変える", on_click=show_top)
+
+with ui.column().classes("w-full max-w-sm") as result_screen:
+    title = ui.label().classes("text-2xl font-bold text-teal-700")
+    price = ui.label().classes("text-lg font-bold")
+    message = ui.label()
+    ui.button("一覧に戻る", on_click=show_main)
+
+show_top()
+ui.run(host="127.0.0.1")
+```
+
+
+## 画面の幅とボタンの位置をそろえる
+
+| 場所 | クラス | 効果 |
+|---|---|---|
+| 一覧画面 | `w-full max-w-sm` | 狭い画面では幅いっぱい。広い画面では最大幅を制限 |
+| 一覧の箱とカード | `w-full` | 親の幅いっぱいに広げる |
+| 値段とボタンの行 | `w-full justify-between` | 行の余った幅を値段とボタンの間に配分 |
+| 同じ行 | `items-center` | 値段とボタンの上下の中心をそろえる |
+
+::: {.prompt}
+[学食アプリ](#menu-app)の値段とボタンを囲む `ui.row()` から `w-full` を外し、位置を比べよ。
+:::
+
+
+## もう一度操作して確かめる {#checks}
+
+対象：[学食アプリ](#menu-app)
+
+| 操作 | 確かめること |
+|---|---|
+| 空欄で検索 | 入力を促す通知が出て、予算の画面に残る |
+| 0円で検索 | 0件と表示され、予算を変えられる |
+| 500円で検索 | ちょうど500円のカレーも選べる |
+| カレーの詳細 → 戻る → うどんの詳細 | 説明も値段も、うどんのものに変わる |
+| 戻る → 予算を変える | 入力欄に500が残っている |
+| 350円で再検索 | うどんだけが残り、前のカードと重複しない |
+
+::: {.takeaway}
+戻るときは表示の切り替えだけ。探し直すときは古い結果を消してから作り直す
+:::
+
+
+## 別のアプリに置き換えるなら {#adapt}
+
+| アプリ | 入力 | 残しておく状態 | 結果の出し方 |
+|---|---|---|---|
+| 時間割 | `ui.select` で曜日 | 選んだ曜日と授業一覧 | 授業ごとのボタンで教室と持ち物を表示 |
+| 診断 | `ui.radio` で回答 | 各質問の回答 | 回答の組み合わせで結果文を選択 |
+| 課題管理 | `ui.input` で課題名 | 課題のリスト | 未完了の課題だけを表示 |
+
+::: {.prompt}
+自分のワイヤーフレームから、[操作と移動先の表](#actions){.peek}を作り、戻ったときに残す値と、やり直すときに消す値を区別せよ。
+:::
+
+
+## 診断で未回答を見逃さない {#diagnosis}
+
+```python
+from nicegui import ui
+
+def recommend():
+    if taste.value is None or hurry.value is None:
+        result.set_text("両方の質問に答えてください")
+    elif hurry.value == "はい":
+        result.set_text("きつねうどん")
+    elif taste.value == "辛いもの":
+        result.set_text("チキンカレー")
+    else:
+        result.set_text("焼き魚定食")
+
+ui.label("今の気分は？")
+taste = ui.radio(["辛いもの", "あっさり"])
+ui.label("急いでいる？")
+hurry = ui.radio(["はい", "いいえ"])
+ui.button("おすすめを見る", on_click=recommend)
+result = ui.label()
+ui.run(host="127.0.0.1")
+```
+
+
+## 入力した項目をリストに残す {#tasks}
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```python
+from nicegui import ui
+
+def add_task():
+    name = field.value.strip()
+    if not name:
+        ui.notify("課題名を入力してください")
+        return
+    tasks.append(name)
+    field.set_value("")
+    content.clear()
+    with content:
+        for task in tasks:
+            ui.label(task)
+
+tasks = []
+field = ui.input("課題名")
+ui.button("追加", on_click=add_task)
+content = ui.column()
+ui.run(host="127.0.0.1")
+```
+:::
+
+::: {.column width="40%"}
+::: {.caption-note .left}
+`strip()` で前後の空白を除く。`clear()` で表示を消しても `tasks` は残る。サーバーを再起動すると空に戻る
+:::
+:::
+
+::::
+
+
+## モックから最終課題へ {#api-handoff}
+
+[学食アプリ](#menu-app)の仮データを、[最終課題](final-project.qmd)のテンプレートに移す場合
+
+| ファイル | 変更するところ |
+|---|---|
+| `data.json` | `items` に料理の辞書を並べる。各料理に `price` も追加 |
+| `api.py` | [質問一覧のAPI](api-spa.qmd)を参考に、料理の一覧を返す処理を追加 |
+| `main.py` | `search` でAPIから一覧を取得。受け取った料理に対して予算の判定と `add_card` を実行 |
+
+::: {.callout-tip title="JSONだけで内容を変えられる？"}
+料理名や説明文はJSONに置く。「詳細」「一覧に戻る」など操作の名前は `main.py` に書いてよい。JSONの料理名を変え、再検索して一覧と詳細の両方を確認
+:::
+
+
 ## まとめ
 
 - **MVP**：最小の手間で、利用者について確かな学びをいちばん多く得られる版
-- **SPA**：ブラウザが画面を作るWebアプリ（反対は、サーバーがページを作る SSR）
+- **SPA**：ページ全体を読み込み直さずに画面を切り替えるWebアプリ
 - **NiceGUI**：PythonだけでWeb画面を作るフレームワーク
 - 画面を作る基本操作
-   - UIパーツを置く（`ui.label` / `ui.button` / `ui.input`）
+   - 入力値を読む（`.value`）、表示を更新する（`set_text` / `clear`）
    - 箱に入れる（コンテナ + `with`）
-   - 反応させる（`on_click` にコールバック登録）
+   - 反応させる（`on_click` / `on_change`）
    - 見た目を整える（`.classes("...")`）
    - 画面を切り替える（`set_visibility()`）
-- 画面に出すデータをAPIから取得する：[自作API+SPA](api-spa.qmd)
+- [機能別の索引](#guide)・[学食アプリのコード](#menu-app)・[自作API+SPA](api-spa.qmd)
