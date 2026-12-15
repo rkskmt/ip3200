@@ -53,7 +53,7 @@ A -> J: 読み込み
 
 **FastAPI**：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）
 
-次のコードを `api.py` として保存し、[NiceGUI と同じ手順](nicegui.qmd#peek-run){.peek}でターミナルから実行する
+次のコードを `api.py` として保存し、[ターミナルから実行する](nicegui.qmd#peek-run){.peek}
 
 ```python
 from fastapi import FastAPI
@@ -282,7 +282,7 @@ ui.run(host="127.0.0.1")
 
 ## サーバーを2つ起動する
 
-`api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、[同じ手順](nicegui.qmd#peek-run){.peek}で1つずつ起動する
+`api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、1つずつ[起動する](nicegui.qmd#peek-run){.peek}
 
 ::: {.fig width="92%"}
 ![](imgs/api-spa/two_terminals.png)
