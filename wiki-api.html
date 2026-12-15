@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="a5e568a0a94a074a4dcab042069199af95fb0e10">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="994517538a9777e46e16e0e3ff688c531d05180f">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -923,7 +926,7 @@ rkskmt
 <h2>Action API：ページ詳細</h2>
 <div class="slide-body">
 <ul>
-<li><code>formatversion: 2</code> を付けると、<code>pages</code> が「ページIDをキーにした辞書」ではなく <strong>リスト</strong> で返る（ループで素直に回せる）</li>
+<li><code>formatversion: 2</code> を付けると、<code>pages</code> が「ページIDをキーにした辞書」ではなく <strong>リスト</strong> で返る（そのままループで順に処理できる）</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> requests</span>
 <span id="cb18-2"><a aria-label="2"></a></span>
@@ -1111,7 +1114,7 @@ rkskmt
 </div>
 </div>
 </div>
-<div id="45b5cff8" class="cell">
+<div id="269b7010" class="cell">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a><span class="im">import</span> requests</span>
@@ -1154,7 +1157,7 @@ rkskmt
 <span id="cb23-2"><a aria-label="2"></a><span class="co"># Category:日本の城</span></span>
 <span id="cb23-3"><a aria-label="3"></a><span class="co"># Category:東京都の鉄道駅</span></span>
 <span id="cb23-4"><a aria-label="4"></a><span class="co"># Category:日本のアニメ映画</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="ac5f48ce" class="cell">
+<div id="f7894c5e" class="cell">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a><span class="im">import</span> requests</span>
@@ -1183,7 +1186,7 @@ rkskmt
 <div class="prompt">
 <p>REST API v1 の <code>/page/summary/{title}</code> で好きな記事の <strong>タイトル・概要・サムネイルURL</strong> を取得して表示せよ。</p>
 </div>
-<div id="eb9ece1f" class="cell">
+<div id="54e2e132" class="cell">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a><span class="im">import</span> requests</span>

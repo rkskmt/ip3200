@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="77a84222765829a558c2daca967ba0b8ebcfe3b5">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="5d8b096170209b032225948176af4ebf80ea100e">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -488,7 +491,7 @@ rkskmt
 <li>「for文が不要なため非常に高速」— どのくらい違うと思う？</li>
 </ul>
 <div class="fragment">
-<div id="1eb73dbf" class="cell" data-execution_count="1">
+<div id="d71f48b3" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>計測コードを表示</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> time</span>
@@ -521,7 +524,7 @@ rkskmt
 </figure>
 </div>
 <ul>
-<li>C言語で実装されたループが中で回るため、<strong>桁違いに速い</strong></li>
+<li>内部のループがC言語で実装されているため、<strong>桁違いに速い</strong></li>
 <li>データが大きいほど差が開く — 「数値計算にlistは使わない」のはこれが理由</li>
 </ul>
 </div>
@@ -584,7 +587,7 @@ rkskmt
 <span id="cb12-14"><a aria-label="14"></a><span class="co"># 転置（transpose）</span></span>
 <span id="cb12-15"><a aria-label="15"></a><span class="bu">print</span>(A.T)</span>
 <span id="cb12-16"><a aria-label="16"></a><span class="bu">print</span>(B.T)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="70251308" class="cell" data-execution_count="3">
+<div id="adb8d2ef" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -629,7 +632,7 @@ rkskmt
 <span id="cb14-5"><a aria-label="5"></a></span>
 <span id="cb14-6"><a aria-label="6"></a><span class="bu">print</span>(np.mean(data, axis<span class="op">=</span><span class="dv">0</span>))  <span class="co"># 列ごと（各科目の平均）</span></span>
 <span id="cb14-7"><a aria-label="7"></a><span class="bu">print</span>(np.mean(data, axis<span class="op">=</span><span class="dv">1</span>))  <span class="co"># 行ごと（各生徒の平均）</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="f321ecb6" class="cell" data-execution_count="4">
+<div id="cc9d6a8f" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -653,7 +656,7 @@ rkskmt
 <span id="cb15-4"><a aria-label="4"></a></span>
 <span id="cb15-5"><a aria-label="5"></a><span class="bu">print</span>(scores <span class="op">&gt;=</span> <span class="dv">85</span>)           <span class="co"># True/False</span></span>
 <span id="cb15-6"><a aria-label="6"></a><span class="bu">print</span>(scores[scores <span class="op">&gt;=</span> <span class="dv">85</span>])   <span class="co"># 85点以上のデータ</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="525b20db" class="cell" data-execution_count="5">
+<div id="0e75566c" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -680,7 +683,7 @@ rkskmt
 <li>100以上400以下のランダムな整数１つ</li>
 <li>0以上1未満のランダムな数１つ</li>
 </ol>
-<div id="8ca94f15" class="cell" data-execution_count="6">
+<div id="eb4d85e7" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -712,7 +715,7 @@ rkskmt
 <li><code>li = [0.1, 0.2, 0.3]</code> でも同様に全要素の型を表示</li>
 <li>これもNumPyの配列 <code>arr2</code> に変換し、要素の型を表示</li>
 </ol>
-<div id="09f4b643" class="cell" data-execution_count="7">
+<div id="304af4f2" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>

@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="5e1403e959763acba8d342deed2f0586f7f63dea">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="f0a8a0087945a02b8c2876d9a12386e3c22e2db1">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -323,7 +326,7 @@ rkskmt
 <ul>
 <li>あるWikipediaページの <strong>2025年・1年分の閲覧数</strong> を可視化</li>
 </ul>
-<div id="b02b81cd" class="cell" data-execution_count="1">
+<div id="84f258f4" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -568,7 +571,7 @@ rkskmt
 <section id="peek-income" class="slide level2">
 <h2>平均以下の世帯は 62.2%</h2>
 <div class="slide-body">
-<div id="73787ff6" class="cell" data-execution_count="3">
+<div id="88605ba3" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -674,7 +677,7 @@ rkskmt
 <li>典型的な普通のデータ</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="95a01d30" class="cell" data-execution_count="4">
+<div id="f02205e9" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -734,7 +737,7 @@ rkskmt
 <li>統計量だけ見ていると「直線で説明できた」と思い込みやすい</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="51a09f1f" class="cell" data-execution_count="5">
+<div id="c3f8237d" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -795,7 +798,7 @@ rkskmt
 <li>その1点に <strong>回帰直線が引っ張られている</strong></li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="5c810cb7" class="cell" data-execution_count="6">
+<div id="34954c8e" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -856,7 +859,7 @@ rkskmt
 <li>同じ条件で測定しすぎていて、<code>x</code> が振れていない</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="a40b9e82" class="cell" data-execution_count="7">
+<div id="b432d6fb" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -911,7 +914,7 @@ rkskmt
 <div class="slide-body">
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="d932f593" class="cell" data-execution_count="8">
+<div id="77780a76" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1016,7 +1019,7 @@ rkskmt
 <p>そのうちの1つを散布図にすると…</p>
 </div><div class="column" style="width:50%;">
 <div class="fragment">
-<div id="84955cfc" class="cell" data-execution_count="9">
+<div id="ac76ef06" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1032,7 +1035,7 @@ rkskmt
 <section id="peek-datasaurus" class="slide level2">
 <h2>Datasaurus Dozen：全13個</h2>
 <div class="slide-body">
-<div id="01614306" class="cell" data-execution_count="10">
+<div id="0e60cfcc" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1087,7 +1090,7 @@ rkskmt
 <section id="商品bはaより圧倒的に売れている" class="slide level2">
 <h2>商品BはAより圧倒的に売れている？</h2>
 <div class="slide-body">
-<div id="48d338e3" class="cell" data-execution_count="11">
+<div id="95839bcf" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1104,7 +1107,7 @@ rkskmt
 <section id="peek-ycut" class="slide level2">
 <h2>y軸の切断</h2>
 <div class="slide-body">
-<div id="cf0ad211" class="cell" data-execution_count="12">
+<div id="385979a4" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1137,7 +1140,7 @@ rkskmt
 <section id="東京は寒冷化している" class="slide level2">
 <h2>東京は寒冷化している？</h2>
 <div class="slide-body">
-<div id="1e1cc78a" class="cell" data-execution_count="13">
+<div id="ec2f84b9" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1155,7 +1158,7 @@ rkskmt
 <section id="peek-cherry" class="slide level2">
 <h2>期間のチェリーピック</h2>
 <div class="slide-body">
-<div id="00d99d8e" class="cell" data-execution_count="14">
+<div id="3c21f258" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1247,7 +1250,7 @@ rkskmt
 </tr>
 <tr class="odd">
 <td>3D散布図</td>
-<td>3変量関係（回せる <strong>Plotly回</strong> で扱う）</td>
+<td>3変量関係（回転できる <strong>Plotly回</strong> で扱う）</td>
 </tr>
 </tbody>
 </table>

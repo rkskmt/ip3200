@@ -196,6 +196,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -255,7 +257,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="85a2e61b0051526ef94633d4d03099b1c5804102">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="a0bcf7939e2ee67c5939c791dde2c0cdaa482f93">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -341,7 +344,7 @@ rkskmt
 <li>「どの列をx軸に、どの列をy軸にするか」を <strong>列名で指定するだけ</strong></li>
 <li>まずは以下をVS Codeにコピペして実行</li>
 </ul>
-<div id="201c0154" class="cell" data-execution_count="1">
+<div id="fce6a4ec" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-2"><a aria-label="2"></a></span>
 <span id="cb3-3"><a aria-label="3"></a>df <span class="op">=</span> pd.DataFrame({</span>
@@ -502,7 +505,7 @@ rkskmt
 <li>CSVを <code>data</code> フォルダに置いて以下で読み込み</li>
 </ul></li>
 </ul>
-<div id="27f053e7" class="cell" data-execution_count="5">
+<div id="12ca3640" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb9-3"><a aria-label="3"></a></span>
@@ -598,7 +601,7 @@ rkskmt
 <li><a href="data/tokyo_temp_annual.csv">tokyo_temp_annual.csv</a> を <code>data</code> フォルダに置く</li>
 </ul></li>
 </ul>
-<div id="679bc972" class="cell" data-execution_count="8">
+<div id="55a16249" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb13-2"><a aria-label="2"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb13-3"><a aria-label="3"></a></span>
@@ -703,7 +706,7 @@ rkskmt
 <li><a href="./pandas.html">Pandas入門</a>の <code>groupby()</code> の復習 — <a href="data/students.csv">students.csv</a> でクラスごとの平均点を出す</li>
 <li><code>groupby()</code> の結果は <code>Series</code>（<code>index</code> がクラス、<code>values</code> が平均点）</li>
 </ul>
-<div id="0b94dba9" class="cell" data-execution_count="12">
+<div id="d5b51f30" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb18-2"><a aria-label="2"></a></span>
 <span id="cb18-3"><a aria-label="3"></a>df_students <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -731,7 +734,7 @@ Name: 平均点, dtype: float64</code></pre>
 <ul>
 <li><code>reset_index()</code> で、<code>index</code> を普通の列に戻した <strong>DataFrame</strong> が得られる</li>
 </ul>
-<div id="db334402" class="cell" data-execution_count="13">
+<div id="812ce457" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb20-2"><a aria-label="2"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb20-3"><a aria-label="3"></a></span>
@@ -776,7 +779,7 @@ Name: 平均点, dtype: float64</code></pre>
 <li><code>groupby(..., as_index=False)</code> とすると、最初から <strong>DataFrame</strong> で結果を受け取れる</li>
 <li>Plotlyに渡す前提なら、<code>reset_index()</code> が要らないこちらが1行短い</li>
 </ul>
-<div id="e94236c9" class="cell" data-execution_count="15">
+<div id="d6d602b7" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb23-2"><a aria-label="2"></a></span>
 <span id="cb23-3"><a aria-label="3"></a>df_students <span class="op">=</span> pd.read_csv(<span class="st">"data/students.csv"</span>)</span>
@@ -806,7 +809,7 @@ Name: 平均点, dtype: float64</code></pre>
 <li><code>groupby("クラス", as_index=False)</code> でクラスごとの平均点を集計</li>
 <li><code>px.bar()</code> で棒グラフを描く（<code>color="クラス"</code> で色分け、y軸は <code>0</code>〜<code>100</code> に固定）</li>
 </ol>
-<div id="a5c03978" class="cell" data-execution_count="16">
+<div id="535e69bd" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -861,14 +864,14 @@ Name: 平均点, dtype: float64</code></pre>
 <div style="display:flex; justify-content:center;">
 <iframe src="iframes/plotly_scatter_3d.html" width="900" height="540" style="border:none;" onload="try{var d=this.contentDocument;if(d){d.documentElement.style.margin='0';d.documentElement.style.padding='0';d.body.style.margin='0';d.body.style.padding='0';}}catch(e){}"></iframe>
 </div>
-<div title="3Dは「回せる道具」で">
+<div title="3Dは「回転できる道具」で">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>3Dは「回せる道具」で</strong></p>
+<p><strong>3Dは「回転できる道具」で</strong></p>
 </div>
 <div class="callout-content">
 <ul>
@@ -976,7 +979,7 @@ Name: 平均点, dtype: float64</code></pre>
 <td>Plotly</td>
 </tr>
 <tr class="even">
-<td>3Dを回して見たい</td>
+<td>3Dを回転させて見たい</td>
 <td>Plotly</td>
 </tr>
 </tbody>
@@ -1003,7 +1006,7 @@ Name: 平均点, dtype: float64</code></pre>
 </ul></li>
 <li>Plotlyには <strong>このデータが同梱</strong> されている — ダウンロード不要</li>
 </ul>
-<div id="2f64ab4d" class="cell" data-execution_count="18">
+<div id="5415efbc" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-label="1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb28-2"><a aria-label="2"></a></span>
 <span id="cb28-3"><a aria-label="3"></a>gap <span class="op">=</span> px.data.gapminder()</span>
