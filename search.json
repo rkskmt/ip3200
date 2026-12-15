@@ -2251,7 +2251,7 @@
     "href": "api-spa.html#最小のapiを作る",
     "title": "自作API+SPA",
     "section": "最小のAPIを作る",
-    "text": "最小のAPIを作る\n\nFastAPI：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）\n次のコードを api.py として保存し、NiceGUI と同じ手順でターミナルから実行する\nfrom fastapi import FastAPI\nimport uvicorn\n\napi = FastAPI()\n\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napi.add_api_route(\"/api/hello\", hello)\n\nuvicorn.run(api, port=8000)"
+    "text": "最小のAPIを作る\n\nFastAPI：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）\n次のコードを api.py として保存し、ターミナルから実行する\nfrom fastapi import FastAPI\nimport uvicorn\n\napi = FastAPI()\n\ndef hello():\n    return {\"message\": \"Hello, API!\"}\n\napi.add_api_route(\"/api/hello\", hello)\n\nuvicorn.run(api, port=8000)"
   },
   {
     "objectID": "api-spa.html#apiの応答を確認する",
@@ -2321,7 +2321,7 @@
     "href": "api-spa.html#サーバーを2つ起動する",
     "title": "自作API+SPA",
     "section": "サーバーを2つ起動する",
-    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、同じ手順で1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
+    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
   },
   {
     "objectID": "api-spa.html#画面から質問を読み込む",

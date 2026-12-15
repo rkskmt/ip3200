@@ -260,7 +260,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="5f2a9066669f29fabf06a49bae13095f4b3f681f">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="7525fe67e830270b6598b3b57d6c61d4215fc0cd">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -335,7 +336,7 @@ rkskmt
 <h2>最小のAPIを作る</h2>
 <div class="slide-body">
 <p><strong>FastAPI</strong>：PythonでAPIを作るライブラリ（NiceGUIと一緒にインストールされる）</p>
-<p>次のコードを <code>api.py</code> として保存し、<a href="./nicegui.html#peek-run" class="peek">NiceGUI と同じ手順</a>でターミナルから実行する</p>
+<p>次のコードを <code>api.py</code> として保存し、<a href="./nicegui.html#peek-run" class="peek">ターミナルから実行する</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
 <span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> uvicorn</span>
 <span id="cb1-3"><a aria-label="3"></a></span>
@@ -648,7 +649,7 @@ rkskmt
 <section id="サーバーを2つ起動する" class="slide level2">
 <h2>サーバーを2つ起動する</h2>
 <div class="slide-body">
-<p><code>api.py</code> と <code>main.py</code> は、どちらも止めるまで動き続けるサーバー。<span class="hl">ターミナルを2つ開き</span>、<a href="./nicegui.html#peek-run" class="peek">同じ手順</a>で1つずつ起動する</p>
+<p><code>api.py</code> と <code>main.py</code> は、どちらも止めるまで動き続けるサーバー。<span class="hl">ターミナルを2つ開き</span>、1つずつ<a href="./nicegui.html#peek-run" class="peek">起動する</a></p>
 <div class="fig">
 <p><a href="imgs/api-spa/two_terminals.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="imgs/api-spa/two_terminals.png" style="width:92.0%"></a></p>
 </div>
