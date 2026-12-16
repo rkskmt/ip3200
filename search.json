@@ -1432,7 +1432,7 @@
     "href": "nicegui.html#pythonだけで画面を作るnicegui",
     "title": "NiceGUIで作るSPAモック",
     "section": "Pythonだけで画面を作る：NiceGUI",
-    "text": "Pythonだけで画面を作る：NiceGUI\n\n\nWebの画面は、ふつう HTML・CSS・JavaScript で書く\nNiceGUI（nicegui.io）：Pythonだけで Web の画面を作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npip install nicegui"
+    "text": "Pythonだけで画面を作る：NiceGUI\n\n\nWebの画面は、ふつう HTML・CSS・JavaScript で書く\nNiceGUI（nicegui.io）：Pythonだけで Web の画面を作れるフレームワーク\n\nフレームワーク（framework）：開発の土台になるプログラム群\n\n\nインストール\npython -m pip install nicegui"
   },
   {
     "objectID": "nicegui.html#peek-run",
@@ -1447,13 +1447,6 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "Hello World",
     "text": "Hello World\n\n\n\nfrom nicegui import ui\n\nui.label(\"Hello, NiceGUI!\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック\n\nNiceGUI ready to go on http://127.0.0.1:8080\n\nui.label(text)：文字列を表示\nui.run(host=\"127.0.0.1\")：NiceGUIを起動\n\nUIパーツをすべて書いた いちばん最後に1回だけ 書く\nhost は、自分のPCからだけ開けるようにする指定"
-  },
-  {
-    "objectID": "nicegui.html#オートリロードauto-reload",
-    "href": "nicegui.html#オートリロードauto-reload",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "オートリロード（Auto-Reload）",
-    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加したUIパーツは消える\n\n\n\n\n\n\n\n\n\nおかしいと思ったら\n\n\n次の順に試す\n\nターミナルにエラーが出ていれば、コードを直して保存（画面も自動で戻る）\nブラウザをリロード（F5）\nサーバーを再起動（ターミナルで Ctrl + C を押し、もう一度実行）"
   },
   {
     "objectID": "nicegui.html#オートリロードがうまくいかないとき",
@@ -1487,8 +1480,8 @@
     "objectID": "nicegui.html#peek-spa",
     "href": "nicegui.html#peek-spa",
     "title": "NiceGUIで作るSPAモック",
-    "section": "SSR と SPA",
-    "text": "SSR と SPA\n\n\n\n\n\nSSR（Server-Side Rendering）\n\n\n\n\nSPA（Single Page Application）"
+    "section": "ページ全体の読み込みと SPA",
+    "text": "ページ全体の読み込みと SPA\n\n\n\n\n\nサーバーでHTMLを作る SSR（Server-Side Rendering）の例\n\n\n\n\nSPA（Single Page Application）\n\n\n\n最初のHTMLをサーバーで作り、その後はSPAとして動かすこともできる"
   },
   {
     "objectID": "nicegui.html#spa-が主流になるまで",
@@ -1607,7 +1600,7 @@
     "href": "nicegui.html#peek-input-form",
     "title": "NiceGUIで作るSPAモック",
     "section": "入力フォーム",
-    "text": "入力フォーム\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\n\nlist_view = ui.column().classes(\"gap-2\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nname_input.value：入力欄の値\nif not name: return：入力が空なら、追加せずに関数を終了\nadd_item の中身が動くのはボタンを押したとき\n\nそのときには、後ろの行で作った list_view もできている"
+    "text": "入力フォーム\n\n\n\nfrom nicegui import ui\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n    with list_view:\n        ui.label(name)\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\n\nlist_view = ui.column().classes(\"gap-2\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nname_input.value：入力欄の値\nif not name: return：入力が空なら、追加せずに関数を終了\nボタンを押して add_item が動くときには、下の行の list_view も作成済み"
   },
   {
     "objectID": "nicegui.html#tweak-一覧の配置を変える",
@@ -1628,14 +1621,14 @@
     "href": "nicegui.html#tweak-削除機能を付ける",
     "title": "NiceGUIで作るSPAモック",
     "section": "Tweak 削除機能を付ける",
-    "text": "Tweak 削除機能を付ける\n\n\n\n\n\n\n\n\n\nやりたいこと\nヒント\n\n\n\n\n「全部削除」ボタンを追加せよ\nコールバックの中で list_view.clear()\n\n\nカードごとに削除する×ボタンを付けよ\nwith card: の中に × ボタンを置き、on_click=card.delete（メソッドもコールバックにできる）\n\n\n\n\n\n\n解答例を表示\nfrom nicegui import ui\n\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n\n    with list_view:\n        card = ui.card().classes(\"bg-gray-100 rounded-lg\")\n        with card:\n            with ui.row():\n                ui.label(name)\n                ui.button(\"×\", on_click=card.delete, color=\"red-500\").classes(\"text-white\")\n\n\ndef clear_all():\n    list_view.clear()\n    ui.notify(\"全部削除しました\")\n\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\nui.button(\"全部削除\", on_click=clear_all)\n\nlist_view = ui.row().classes(\"gap-4\")\n\nui.run(host=\"127.0.0.1\")"
+    "text": "Tweak 削除機能を付ける\n\n\n\n\n\n\n\n\n\nやりたいこと\nヒント\n\n\n\n\n「全部削除」ボタンを追加せよ\nコールバックの中で list_view.clear()\n\n\nカードごとに削除する×ボタンを付けよ\nwith card: の中に × ボタンを置き、on_click=card.delete（メソッドもコールバックにできる）\n\n\n\n\n\n\n解答例を表示\nfrom nicegui import ui\n\n\ndef add_item():\n    name = name_input.value\n    if not name:\n        return\n\n    with list_view:\n        card = ui.card().classes(\"bg-gray-100 rounded-lg\")\n        with card:\n            with ui.row():\n                ui.label(name)\n                remove = ui.button(\"×\", on_click=card.delete, color=\"red-500\")\n                remove.classes(\"text-white\")\n\n\ndef clear_all():\n    list_view.clear()\n    ui.notify(\"全部削除しました\")\n\n\nname_input = ui.input(\"名前\")\nui.button(\"追加\", on_click=add_item)\nui.button(\"全部削除\", on_click=clear_all)\n\nlist_view = ui.row().classes(\"gap-4\")\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "nicegui.html#peek-screens",
     "href": "nicegui.html#peek-screens",
     "title": "NiceGUIで作るSPAモック",
     "section": "画面を切り替える",
-    "text": "画面を切り替える\n\n画面ごとにコンテナを作り、set_visibility() で表示するものを選ぶ（SPA の作り方）\n\n\nfrom nicegui import ui\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n\nlist_screen.set_visibility(False)\nui.run(host=\"127.0.0.1\")"
+    "text": "画面を切り替える\n\n\n\nfrom nicegui import ui\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n\nlist_screen.set_visibility(False)\nui.run(host=\"127.0.0.1\")\n\nSPAでは画面ごとにコンテナを作り、set_visibility() で表示を切り替えられる"
   },
   {
     "objectID": "nicegui.html#tweak-画面を増やす",
@@ -1649,7 +1642,7 @@
     "href": "nicegui.html#まとめ",
     "title": "NiceGUIで作るSPAモック",
     "section": "まとめ",
-    "text": "まとめ\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\nSPA：ブラウザが画面を作るWebアプリ（反対は、サーバーがページを作る SSR）\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\nUIパーツを置く（ui.label / ui.button / ui.input）\n箱に入れる（コンテナ + with）\n反応させる（on_click にコールバック登録）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\n画面に出すデータをAPIから取得する：自作API+SPA"
+    "text": "まとめ\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\nSPA：ページ全体を読み込み直さずに画面を切り替えるWebアプリ\nNiceGUI：PythonだけでWeb画面を作るフレームワーク\n画面を作る基本操作\n\n入力値を読む（.value）、表示を更新する（set_text / clear）\n箱に入れる（コンテナ + with）\n反応させる（on_click / on_change）\n見た目を整える（.classes(\"...\")）\n画面を切り替える（set_visibility()）\n\n機能別の索引・レシピ一覧・学食アプリのコード・自作API+SPA"
   },
   {
     "objectID": "list.html#復習listとは",
@@ -2275,13 +2268,6 @@
     "text": "データファイルを用意する\n\n質問文と選択肢を書いた questions.json をダウンロードして、api.py と同じフォルダに置く\n{\n  \"title\": \"あなたにぴったりの職業診断\",\n  \"questions\": [\n    {\"id\": 1, \"text\": \"休日は何をしたい？\",\n     \"choices\": [\"外で遊ぶ\", \"家でゆっくり\", \"友達と集まる\"]},\n    {\"id\": 2, \"text\": \"得意なことは？\",\n     \"choices\": [\"計算\", \"絵を描く\", \"話すこと\"]},\n    ...\n  ],\n  \"results\": {\n    \"A\": \"あなたは営業職タイプ！人と話すのが得意です。\",\n    \"B\": \"あなたはデザイナータイプ！創造力が豊かです。\",\n    ...\n  }\n}"
   },
   {
-    "objectID": "api-spa.html#jsonファイルを読む",
-    "href": "api-spa.html#jsonファイルを読む",
-    "title": "自作API+SPA",
-    "section": "JSONファイルを読む",
-    "text": "JSONファイルを読む\n\n次のコードを read_json.py として、questions.json と同じフォルダに保存して実行する\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"questions.json\"\n\nwith open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data[\"title\"])\nあなたにぴったりの職業診断\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nPath(__file__).parent / \"questions.json\"\nこのPythonファイルと同じフォルダにある questions.json\n\n\nopen(DATA_FILE, \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で文字コードを指定）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書\n\n\n\n\nwith の範囲を出ると、ファイルは自動で閉じられる"
-  },
-  {
     "objectID": "api-spa.html#jsonファイルの内容をapiで返す",
     "href": "api-spa.html#jsonファイルの内容をapiで返す",
     "title": "自作API+SPA",
@@ -2317,13 +2303,6 @@
     "text": "requests でAPIを呼ぶ\n\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nrequests.get(url, timeout=5)\nAPIを呼ぶ。5秒応答がなければエラーにする\n\n\nresponse.raise_for_status()\nステータスコードがエラー（400番台・500番台）なら、そこで処理を止めてエラーを出す\n\n\nresponse.json()\nJSONをPythonの値に変換する"
   },
   {
-    "objectID": "api-spa.html#サーバーを2つ起動する",
-    "href": "api-spa.html#サーバーを2つ起動する",
-    "title": "自作API+SPA",
-    "section": "サーバーを2つ起動する",
-    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
-  },
-  {
     "objectID": "api-spa.html#画面から質問を読み込む",
     "href": "api-spa.html#画面から質問を読み込む",
     "title": "自作API+SPA",
@@ -2349,7 +2328,7 @@
     "href": "api-spa.html#まとめ",
     "title": "自作API+SPA",
     "section": "まとめ",
-    "text": "まとめ\n\n\napi.add_api_route()：URLへのGETを処理する関数を登録\nURLパラメータ：?id=1 の値が関数の引数に入る\nrequests.get()：画面のプログラムからAPIを呼ぶ\n表示の更新：container.clear() で消して、取得し直して表示\n\n\n\n\n\n\n\n\n3画面のアプリ\n\n\n最終課題 に、画面切り替えとAPIを組み合わせたテンプレートを掲載"
+    "text": "まとめ\n\n\napi.add_api_route()：URLへのGETを処理する関数を登録\nURLパラメータ：?id=1 の値が関数の引数に入る\nrequests.get()：画面のプログラムからAPIを呼ぶ\n表示の更新：container.clear() で消して、取得し直して表示\n\n\n\n\n\n\n\n\n3画面のアプリ\n\n\n最終課題 の（参考）に、3画面のテンプレートを自作APIにつなぐ方法を掲載"
   },
   {
     "objectID": "api.html#webブラウザで受け取っている情報",
@@ -2706,7 +2685,7 @@
     "href": "final-project.html#最終課題オリジナルアプリ",
     "title": "最終課題",
     "section": "最終課題：オリジナルアプリ",
-    "text": "最終課題：オリジナルアプリ\n\nNiceGUIで API+SPA のオリジナルアプリ を作って提出する\n\n\n3画面テンプレート を動かし、自分の企画に合わせて変更する"
+    "text": "最終課題：オリジナルアプリ\n\nNiceGUIで SPA のオリジナルアプリ を作って提出する\n\n\n3画面テンプレート を動かし、自分の企画に合わせて変更する"
   },
   {
     "objectID": "final-project.html#テーマ例診断ゲーム系",
@@ -2734,77 +2713,70 @@
     "href": "final-project.html#提出物zipに4点",
     "title": "最終課題",
     "section": "提出物：zipに4点",
-    "text": "提出物：zipに4点\n\nファイル名は 「学籍番号_名前.zip」\n\n\n\n\n\n\n\n\n\n内容\n形式\n\n\n\n\n1\n635法などのカードで考えた 企画案 の写真（グループで発想したもの）\nPDF\n\n\n2\nMiroで作った ワイヤーフレーム のスクショ\nPDF\n\n\n3\nテンプレートを元に実装した ソースコード（api.py、main.py、.json）\nzip\n\n\n4\nアプリを紹介する スライド1枚（タイトル・特徴・スクショ程度でOK）\nPDF\n\n\n\n\n\n\n\n\n\n\n3のzipは「入れ子」構造\n\n\napi.py、main.py、.json をまとめたzipを、提出zipの中に入れる"
+    "text": "提出物：zipに4点\n\nファイル名は 「学籍番号_名前.zip」\n\n\n\n\n\n\n\n\n\n内容\n形式\n\n\n\n\n1\n635法などのカードで考えた 企画案 の写真（グループで発想したもの）\nPDF\n\n\n2\nMiroで作った ワイヤーフレーム のスクショ\nPDF\n\n\n3\nテンプレートを元に実装した ソースコード（main.py、.json。自作APIを使う場合は api.py も）\nzip\n\n\n4\nアプリを紹介する スライド1枚（タイトル・特徴・スクショ程度でOK）\nPDF\n\n\n\n\n\n\n\n\n\n\n3のzipは「入れ子」構造\n\n\nmain.py と .json をまとめたzipを、提出zipの中に入れる"
   },
   {
     "objectID": "final-project.html#ルール",
     "href": "final-project.html#ルール",
     "title": "最終課題",
     "section": "ルール",
-    "text": "ルール\n\n\nテンプレートに付け足す形 で実装する\n\n文字・レイアウト変更、ボタン追加、遷移画面追加はOK\napi.py と main.py の2ファイル構成と、APIからのデータ取得は変えない\n\n生成AIの出力の丸写しはNG\n遷移画面は3画面以上\n使用できるライブラリは、NumPy や Requests など 授業で使ったもの と、math など pip install が不要なもの\nワイヤーフレームと実装は、方向性が合っていれば同一でなくてよい（見た目に過度にこだわらない）\n質問や助け合いは可。助けてもらったら、紹介スライドに協力者の名前と協力内容を書く"
+    "text": "ルール\n\n\nテンプレートに付け足す形 で実装する\n\n文字・レイアウト変更、ボタン追加、遷移画面追加はOK\n画面は main.py に書き、表示する内容はJSONファイルに置く\n\n生成AIの出力の丸写しはNG\n遷移画面は3画面以上\n使用できるライブラリは、NumPy や Requests など 授業で使ったもの と、math など pip install が不要なもの\nワイヤーフレームと実装は、方向性が合っていれば同一でなくてよい（見た目に過度にこだわらない）\n質問や助け合いは可。助けてもらったら、紹介スライドに協力者の名前と協力内容を書く"
   },
   {
     "objectID": "final-project.html#表示する内容はjsonに書く",
     "href": "final-project.html#表示する内容はjsonに書く",
     "title": "最終課題",
     "section": "表示する内容はJSONに書く",
-    "text": "表示する内容はJSONに書く\n\n\n表示するコンテンツは JSONに書き、APIから取得 する\n\nJSONを編集するだけで表示内容を変更できる ようにする\n質問文や結果文を ui.label(\"...\") に直接書かない（ハードコード、hard-coding）\nボタンの「スタート」などコンテンツ以外のラベルはハードコードOK\n\nJSONへの 書き込みも可"
+    "text": "表示する内容はJSONに書く\n\n\n表示するコンテンツは JSONに書き、main.py で読み込む\n\nJSONを編集するだけで表示内容を変更できる ようにする\n質問文や結果文を ui.label(\"...\") に直接書かない（ハードコード、hard-coding）\nボタンの「スタート」などコンテンツ以外のラベルはハードコードOK\n\nJSONへの 書き込みも可"
   },
   {
     "objectID": "final-project.html#評価基準",
     "href": "final-project.html#評価基準",
     "title": "最終課題",
     "section": "評価基準",
-    "text": "評価基準\n\n\n提出物の内容とフォーマットが 指定通り\n公序良俗 に反していない\n生成AIの丸写しではなく、テンプレートに沿って 実装されている\nエラーなく実行できる"
+    "text": "評価基準\n\n\n提出物の内容とフォーマットが 指定通り\n公序良俗 に反していない\n生成AIの丸写しではなく、テンプレートに沿って 実装されている\nエラーなく実行できる\n\n\n\n\n\n\n\n\n加点\n\n\n外部APIからデータを取得して表示する作品は加点する"
   },
   {
     "objectID": "final-project.html#テンプレートの構造",
     "href": "final-project.html#テンプレートの構造",
     "title": "最終課題",
     "section": "テンプレートの構造",
-    "text": "テンプレートの構造\n\n\napi.py：JSONを読み、URLごとにデータを返す\nmain.py：3画面を表示し、requests でAPIからデータを取得する"
+    "text": "テンプレートの構造\n\n\n\n\n\n\n\n\nファイル\n役割\n\n\n\n\nmain.py\n3画面を表示する。表示するデータは get_item() でJSONから読む\n\n\ndata.json\n画面に表示するデータ"
   },
   {
     "objectID": "final-project.html#画面の表示非表示を切り替える",
     "href": "final-project.html#画面の表示非表示を切り替える",
     "title": "最終課題",
     "section": "画面の表示・非表示を切り替える",
-    "text": "画面の表示・非表示を切り替える\n\n\n画面ごとに ui.column() が1つ\nshow_screen()：名前で指定した画面だけを表示する関数\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_main():\n    show_screen(\"main\")\n\nui.button(\"スタート\", on_click=show_main)\n\nscreen_name == \"top\" は True / False になる。指定した画面だけ表示し、他の画面は非表示にする\n\n\n\n\n\n\n\n\n移動先ごとに関数を作る\n\n\non_click=show_screen(\"main\") と書くと、ボタンを作る時点で実行されてしまう（on_click には関数そのものを渡す）。引数なしで呼べる show_main を移動先ごとに作り、on_click=show_main と渡す"
+    "text": "画面の表示・非表示を切り替える\n\n\n画面ごとに ui.column() が1つ\nshow_screen()：名前で指定した画面だけを表示する関数\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_main():\n    show_screen(\"main\")\n\nui.button(\"スタート\", on_click=show_main)\n\nscreen_name == \"top\" は True / False になる。指定した画面だけ表示し、他の画面は非表示にする\n\n\n\n\n\n\n\n\n移動先ごとに関数を作る\n\n\non_click=show_screen(\"main\") と書くとボタンを作る時点で実行されてしまう（on_click には関数そのものを渡す）。引数なしで呼べる show_main を移動先ごとに作り、on_click=show_main と渡す"
   },
   {
     "objectID": "final-project.html#データファイルを用意する",
     "href": "final-project.html#データファイルを用意する",
     "title": "最終課題",
     "section": "データファイルを用意する",
-    "text": "データファイルを用意する\n\n\ndata.json をダウンロードし、api.py と同じフォルダに置く\nitems の各要素が、画面に表示するデータ\n\n{\n  \"items\": [\n    {\"id\": 1, \"name\": \"サンプル1\", \"message\": \"1件目のメッセージ\"},\n    {\"id\": 2, \"name\": \"サンプル2\", \"message\": \"2件目のメッセージ\"},\n    {\"id\": 3, \"name\": \"サンプル3\", \"message\": \"3件目のメッセージ\"}\n  ]\n}"
-  },
-  {
-    "objectID": "final-project.html#テンプレートapi.py",
-    "href": "final-project.html#テンプレートapi.py",
-    "title": "最終課題",
-    "section": "テンプレート：api.py",
-    "text": "テンプレート：api.py\n\n\n\n\nURL\n返すデータ\n\n\n\n\n/api/data\nJSON全体\n\n\n/api/item?id=1\nid が1のデータ\n\n\n\n\n\napi.py を表示\n\"\"\"\nAPI server for the final project. Start this file first.\n\"\"\"\n\nfrom fastapi import FastAPI\nfrom pathlib import Path\nimport json\nimport uvicorn\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\napi = FastAPI()\n\n# API endpoints\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id: int):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/data\", get_data)\napi.add_api_route(\"/api/item\", get_item)\n\nuvicorn.run(api, port=8000)"
+    "text": "データファイルを用意する\n\n\ndata.json をダウンロードし、main.py と同じフォルダに置く\nitems の各要素が、画面に表示するデータ\n\n{\n  \"items\": [\n    {\"id\": 1, \"name\": \"サンプル1\", \"message\": \"1件目のメッセージ\"},\n    {\"id\": 2, \"name\": \"サンプル2\", \"message\": \"2件目のメッセージ\"},\n    {\"id\": 3, \"name\": \"サンプル3\", \"message\": \"3件目のメッセージ\"}\n  ]\n}"
   },
   {
     "objectID": "final-project.html#テンプレートmain.py",
     "href": "final-project.html#テンプレートmain.py",
     "title": "最終課題",
     "section": "テンプレート：main.py",
-    "text": "テンプレート：main.py\n\n\nテンプレートを動かしてから改造を始めよ。\n\n\n\nmain.py を表示\n\"\"\"\nNiceGUI SPA template with three screens. Start api.py first.\n\"\"\"\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\n# Screen switching\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_top():\n    show_screen(\"top\")\n\ndef show_main():\n    show_screen(\"main\")\n\ndef show_result():\n    show_screen(\"result\")\n\n# Top screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as top_screen:\n    ui.label(\"アプリタイトル\").classes(\"text-4xl font-bold\")\n    ui.button(\"スタート\", on_click=show_main, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Main screen\nwith ui.column().classes(\"w-full min-h-screen items-center p-8 gap-4\") as main_screen:\n    ui.label(\"メイン画面\").classes(\"text-3xl font-bold\")\n    id_input = ui.number(\"番号\", value=1, min=1, precision=0)\n\n    # Container for JSON content.\n    content = ui.column().classes(\"gap-2\")\n\n    def load_data():\n        content.clear()\n        params = {\"id\": int(id_input.value)}\n        response = requests.get(f\"{API_URL}/item\", params=params, timeout=5)\n        response.raise_for_status()\n        item = response.json()\n\n        # Display content from data here.\n        with content:\n            if \"error\" in item:\n                ui.label(\"見つかりません\")\n            else:\n                ui.label(f\"名前: {item['name']}\")\n                ui.label(item[\"message\"])\n\n    ui.button(\"データ読み込み\", on_click=load_data, color=\"green-500\").classes(\"text-white p-2 rounded\")\n    ui.button(\"結果へ\", on_click=show_result, color=\"purple-500\").classes(\"text-white p-4 rounded-lg mt-4\")\n\n# Result screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as result_screen:\n    ui.label(\"結果画面\").classes(\"text-3xl font-bold\")\n    ui.label(\"ここに結果を表示\")\n    ui.button(\"もう一度\", on_click=show_top, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Initial screen\nshow_top()\n\nui.run(host=\"127.0.0.1\")"
+    "text": "テンプレート：main.py\n\n\nテンプレートを動かしてから改造を始めよ。\n\n\n\nmain.py を表示\n\"\"\"\nNiceGUI SPA template with three screens. Put data.json in the same folder.\n\"\"\"\n\nfrom nicegui import ui\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\n# Data access\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n# Screen switching\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_top():\n    show_screen(\"top\")\n\ndef show_main():\n    show_screen(\"main\")\n\ndef show_result():\n    show_screen(\"result\")\n\n# Top screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as top_screen:\n    ui.label(\"アプリタイトル\").classes(\"text-4xl font-bold\")\n    ui.button(\"スタート\", on_click=show_main, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Main screen\nwith ui.column().classes(\"w-full min-h-screen items-center p-8 gap-4\") as main_screen:\n    ui.label(\"メイン画面\").classes(\"text-3xl font-bold\")\n    id_input = ui.number(\"番号\", value=1, min=1, precision=0)\n\n    # Container for JSON content.\n    content = ui.column().classes(\"gap-2\")\n\n    def load_data():\n        content.clear()\n        item = get_item(int(id_input.value))\n\n        # Display content from data here.\n        with content:\n            if \"error\" in item:\n                ui.label(\"見つかりません\")\n            else:\n                ui.label(f\"名前: {item['name']}\")\n                ui.label(item[\"message\"])\n\n    ui.button(\"データ読み込み\", on_click=load_data, color=\"green-500\").classes(\"text-white p-2 rounded\")\n    ui.button(\"結果へ\", on_click=show_result, color=\"purple-500\").classes(\"text-white p-4 rounded-lg mt-4\")\n\n# Result screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as result_screen:\n    ui.label(\"結果画面\").classes(\"text-3xl font-bold\")\n    ui.label(\"ここに結果を表示\")\n    ui.button(\"もう一度\", on_click=show_top, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Initial screen\nshow_top()\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "final-project.html#実装の進め方",
     "href": "final-project.html#実装の進め方",
     "title": "最終課題",
     "section": "実装の進め方",
-    "text": "実装の進め方\n\n\napi.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\nmain.py を起動し、3画面の遷移と「データ読み込み」を確認\ndata.json に企画に必要なデータを記述\nデータを表示・処理するコードを追加\nワイヤーフレームをもとに、画面・ボタン・配置を変更\nzipにして別のフォルダに解凍し、動作確認後に提出\n\n\n\n\n\n\n\n\n参照先\n\n\n\n画面のUIパーツ・スタイル：NiceGUI\nAPIとJSON：自作API+SPA\n画面構成：ワイヤーフレーム"
+    "text": "実装の進め方\n\n\nmain.py と data.json を同じフォルダに置き、main.py を起動して3画面の遷移と「データ読み込み」を確認\ndata.json に企画に必要なデータを記述\nデータを表示・処理するコードを追加\nワイヤーフレームをもとに、画面・ボタン・配置を変更\nzipにして別のフォルダに解凍し、動作確認後に提出\n\n\n\n\n\n\n\n\n参照先\n\n\n\n画面のUIパーツ・スタイル：NiceGUI\nJSONの読み書きとAPI：自作API+SPA\n画面構成：ワイヤーフレーム"
   },
   {
     "objectID": "final-project.html#動かないとき",
     "href": "final-project.html#動かないとき",
     "title": "最終課題",
     "section": "動かないとき",
-    "text": "動かないとき\n\n\napi.py を変更したら、Ctrl + C で止めて起動し直す（main.py と違い自動では再起動しない）\n「データ読み込み」で何も表示されないときは、api.py の起動を確認する（エラーは main.py のターミナルに出る）"
+    "text": "動かないとき\n\n「データ読み込み」で何も表示されないときは、main.py のターミナルに出たエラーを見る\n\n\n\n\n\n\n\nエラー\n原因\n\n\n\n\nFileNotFoundError\ndata.json が main.py と同じフォルダにない\n\n\nJSONDecodeError\nJSONの書き間違い（, の過不足、\" の閉じ忘れなど）\n\n\nKeyError\nコードの item[\"...\"] に書いたキー名が、JSONにない\n\n\n\n\nmain.py は保存すると自動で再起動する。data.json は保存したあと、もう一度「データ読み込み」を押す"
   },
   {
     "objectID": "ideation.html#後期のゴールこれを自分で作る",
@@ -2818,7 +2790,7 @@
     "href": "ideation.html#アプリの企画設計実装",
     "title": "発想法（発散思考）",
     "section": "アプリの企画・設計・実装",
-    "text": "アプリの企画・設計・実装\n\n\n最終課題は Webアプリの企画・設計・実装\n\n画面はPython（NiceGUI）で作成\nデータは自作APIから取得\n\n発想法で案を出し、作るものを選ぶ"
+    "text": "アプリの企画・設計・実装\n\n\n最終課題は Webアプリの企画・設計・実装\n\n画面はPython（NiceGUI）で作成\n表示する内容はJSONファイルに書く\n\n発想法で案を出し、作るものを選ぶ"
   },
   {
     "objectID": "ideation.html#section",
@@ -4310,5 +4282,362 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "作る・測る・学ぶを速く繰り返す",
     "text": "作る・測る・学ぶを速く繰り返す\n\n\n\n1周が小さいほど、外れに早く気づく\n\n封筒詰め：1通ずつ仕上げる\nZappos：倉庫の代わりに写真のページ"
+  },
+  {
+    "objectID": "nicegui.html#preview",
+    "href": "nicegui.html#preview",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "財布に500円。何が食べられる？",
+    "text": "財布に500円。何が食べられる？\n\n\n\n予算を入力\n\n\n\n\n料理を選ぶ\n\n\n\n\n詳細を読む\n\n\n\n\n\n動かしてみる（main.py）　予算を入れ直さずに別の料理と比べられる？"
+  },
+  {
+    "objectID": "nicegui.html#guide",
+    "href": "nicegui.html#guide",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作りたい機能から探す",
+    "text": "作りたい機能から探す\n\n\n\n\nやりたいこと\nコードと解説\n\n\n\n\n便利な機能を足す\nレシピ一覧・抽選・タイマー・表の検索\n\n\nまず動かす\n起動と停止・クリックで関数を呼ぶ\n\n\n画面を組む\n縦・横・カード・色と文字・画面切り替え\n\n\n入力を受け取る\nパーツ早見表・空欄の確認・選択と同時に計算\n\n\n一覧を作る\n追加と削除・絞り込み・行ごとのボタン\n\n\n操作をつなぐ\n状態の管理・学食アプリ全体・動作確認\n\n\n自分の企画に応用する\n診断・課題管理・最終課題のAPIと接続"
+  },
+  {
+    "objectID": "nicegui.html#section-3",
+    "href": "nicegui.html#section-3",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "入力に応じて表示を変える"
+  },
+  {
+    "objectID": "nicegui.html#controls",
+    "href": "nicegui.html#controls",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "入力に合うパーツを選ぶ",
+    "text": "入力に合うパーツを選ぶ\n\n\n\n\n\n入れてほしいもの\n書き方\n.value の例\n\n\n\n\n検索語\nui.input(\"料理名\")\n\"カレー\"\n\n\n長い感想\nui.textarea(\"感想\")\n\"また食べたい\"\n\n\n数量・金額\nui.number(\"予算\", value=500)\n500\n\n\n候補から1つ\nui.radio([\"学食\", \"売店\"])\n\"学食\"\n\n\n長いリストから1つ\nui.select([\"月\", \"火\", \"水\", \"木\", \"金\"])\n\"水\"\n\n\n条件のオン・オフ\nui.checkbox(\"学割あり\")\nTrue / False\n\n\n\n\n\nvalue= で初期値を指定。ui.number の空欄や ui.radio の未選択は None\n\n公式の使用例と引数一覧（Controls）"
+  },
+  {
+    "objectID": "nicegui.html#update-label",
+    "href": "nicegui.html#update-label",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "結果を同じ場所に出す",
+    "text": "結果を同じ場所に出す\n\n\n\nfrom nicegui import ui\n\ndef calculate():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        result.set_text(\"予算を0円以上で入力してください\")\n    elif limit &lt; 350:\n        result.set_text(f\"あと{350 - limit:g}円必要です\")\n    else:\n        result.set_text(f\"残りは{limit - 350:g}円です\")\n\nbudget = ui.number(\"予算（円）\", value=500)\nui.button(\"350円のうどんを買ったら？\", on_click=calculate)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")\n\n\nset_text でラベルの中身を交換。:g は 150.0 を 150 と表示する書式"
+  },
+  {
+    "objectID": "nicegui.html#tweak-空欄と0円は同じ",
+    "href": "nicegui.html#tweak-空欄と0円は同じ",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 空欄と0円は同じ？",
+    "text": "Tweak 空欄と0円は同じ？\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\n残金計算で空欄、0、350を試せ\nどの分岐に入る？\n\n\nlimit is None を not limit に変更せよ\nどの入力で結果が変わる？\n\n\nelse の result.set_text を ui.label に変え、500円で再計算せよ\n結果の数は？\n\n\n\n\n\n\n結果を確認\n\n空欄は入力を促し、0円なら350円不足、350円なら残り0円。not limit では0も空欄扱いになる。ui.label は呼ぶたびに新しい表示欄を作る"
+  },
+  {
+    "objectID": "nicegui.html#change",
+    "href": "nicegui.html#change",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "選んだ瞬間に合計を変える",
+    "text": "選んだ瞬間に合計を変える\n\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    result.set_text(f\"合計 {total}円\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")\n\nlist(prices) は料理名のリスト。値の変更時は on_change で再計算"
+  },
+  {
+    "objectID": "nicegui.html#演習予算内の注文か判定する",
+    "href": "nicegui.html#演習予算内の注文か判定する",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "演習：予算内の注文か判定する",
+    "text": "演習：予算内の注文か判定する\n\n\n注文画面に予算の入力欄を加え、注文か予算が変わるたびに合計と「予算内」「予算オーバー」のどちらかを表示せよ。\n\n\n予算の初期値は500円、空欄や負の値なら入力を促す表示\nカレーを選び、大盛りのオン・オフで判定を確認\n大盛りのまま予算を600円に変更し、予算ちょうどのときの判定を確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        status = \"予算を0円以上で入力してください\"\n    elif total &lt;= limit:\n        status = \"予算内\"\n    else:\n        status = \"予算オーバー\"\n    result.set_text(f\"合計 {total}円　{status}\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nbudget = ui.number(\"予算（円）\", value=500, on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#state",
+    "href": "nicegui.html#state",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "何を残して、何を消す？",
+    "text": "何を残して、何を消す？\n\n状態（state）は、次の操作でも使う値。注文画面なら、選んだ料理と大盛りの有無\n\n\n\nやりたいこと\n操作\n残るもの\n\n\n\n\n合計を直す\nresult.set_text(\"合計 450円\")\nラベルの位置や見た目\n\n\n予算を初期値に戻す\nbudget.set_value(500)\n入力欄そのもの\n\n\n注文画面を隠す\norder.set_visibility(False)\n中のパーツと入力値\n\n\n一覧を作り直す\ncontent.clear()\n空のコンテナ\n\n\n\n\n\n\n\n\n\n\n入力欄まで消えたら\n\n\nwith content: の範囲を確認。検索欄と検索ボタンは外に置き、検索結果だけを中に置く"
+  },
+  {
+    "objectID": "nicegui.html#section-4",
+    "href": "nicegui.html#section-4",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "学食のメニューを探す"
+  },
+  {
+    "objectID": "nicegui.html#actions",
+    "href": "nicegui.html#actions",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "ワイヤーフレームから関数を決める",
+    "text": "ワイヤーフレームから関数を決める\n\n\n\n\n今いる画面\n操作\n読む値\n書き換える場所\n移動先\n\n\n\n\n予算\n探す\n予算の入力値\n見出しと料理のカード\n一覧\n\n\n一覧\n詳細\n押したカードの料理\n料理名、値段、説明\n詳細\n\n\n詳細\n一覧に戻る\nなし\nなし\n一覧\n\n\n一覧\n予算を変える\nなし\nなし\n予算\n\n\n\n\n\n\n\n\n\n\n質問\n\n\n「探す」と「一覧に戻る」は移動先が同じ。どちらも検索からやり直す必要がある？"
+  },
+  {
+    "objectID": "nicegui.html#filter-menu",
+    "href": "nicegui.html#filter-menu",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "予算内の料理だけを並べる",
+    "text": "予算内の料理だけを並べる\n\nfrom nicegui import ui\n\ndef search():\n    content.clear()\n    with content:\n        for name, price in prices.items():\n            if price &lt;= budget.value:\n                ui.label(f\"{name}　{price}円\")\n\nprices = {\"きつねうどん\": 350, \"チキンカレー\": 500, \"焼き魚定食\": 620}\nbudget = ui.select([300, 350, 500, 700], label=\"予算（円）\", value=500)\nui.button(\"探す\", on_click=search)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\nprices.items() から料理名と価格を順に取り出す。700円の次に350円で再検索"
+  },
+  {
+    "objectID": "nicegui.html#tweak-何も出ないのは故障",
+    "href": "nicegui.html#tweak-何も出ないのは故障",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 何も出ないのは故障？",
+    "text": "Tweak 何も出ないのは故障？\n\n対象：予算内の料理だけを並べる\n\n\n\n\n\n\n\n\nやってみる\nヒント\n\n\n\n\n300円を選んで「探す」を押せ\n押す前との違いは分かる？\n\n\n表示した料理の件数を数えよ\nループ前に count = 0、表示のたびに count += 1\n\n\n0件なら「該当なし」と表示せよ\nif count == 0: をどの深さに置く？\n\n\n\n\n\n\n判定の位置を確認\n\nwith content: の中、for と同じ深さでループの後に判定する。最初の料理が予算を超えても、次の料理は予算内かもしれない"
+  },
+  {
+    "objectID": "nicegui.html#card-button",
+    "href": "nicegui.html#card-button",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "押したカードの料理名を表示する",
+    "text": "押したカードの料理名を表示する\n\nfrom nicegui import ui\n\ndef add_card(name):\n    def show_detail():\n        result.set_text(name)\n\n    with ui.card():\n        ui.label(name)\n        ui.button(\"詳細\", on_click=show_detail)\n\nwith ui.row():\n    for dish in [\"きつねうどん\", \"チキンカレー\", \"焼き魚定食\"]:\n        add_card(dish)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#closure",
+    "href": "nicegui.html#closure",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "どのボタンからも最後の料理が出るのはなぜ？",
+    "text": "どのボタンからも最後の料理が出るのはなぜ？\n\n\n\nfor の変数 dish は周回ごとに上書きされる。関数が dish を直接読むと、クリック時には最後の料理になっている\nカードを作る関数を呼ぶたびに、そのときの name を使う show_detail ができる。外側の関数が終わっても内側の関数は name を参照できる（クロージャ、closure）"
+  },
+  {
+    "objectID": "nicegui.html#料理の情報をまとめて渡す",
+    "href": "nicegui.html#料理の情報をまとめて渡す",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "料理の情報をまとめて渡す",
+    "text": "料理の情報をまとめて渡す\n\n詳細には説明も必要。料理ごとに辞書を作り、add_card(item) に辞書ごと渡す\n\n\n\nitem のキー\n例\n使う場所\n\n\n\n\nid\n2\n同じ名前の料理も区別できる番号\n\n\nname\n\"チキンカレー\"\n一覧と詳細の料理名\n\n\nprice\n500\n予算との比較、値段の表示\n\n\nmessage\n\"中辛。サラダ付き\"\n詳細の説明文\n\n\n\n\n値段は数値で持ち、表示するときに「円」を付ける。\"500円\" のままでは予算の数値と比較できない"
+  },
+  {
+    "objectID": "nicegui.html#menu-app",
+    "href": "nicegui.html#menu-app",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "予算・一覧・詳細をつなぐ",
+    "text": "予算・一覧・詳細をつなぐ\n\n下のコード全体を main.py に保存し、ターミナルから起動する\n\n\n\n関数\n役割\n\n\n\n\nshow_screen\n指定した名前の画面だけを表示\n\n\nsearch\n入力を確認し、一覧を作り直してから表示\n\n\nadd_card\n料理のカードを作り、その料理用の show_result を登録\n\n\nshow_result\n詳細のラベルを書き換えてから表示\n\n\nshow_main\n作っておいた一覧を再表示\n\n\n\n\n\n学食アプリの main.py を表示\nfrom nicegui import ui\n\nitems = [\n    {\"id\": 1, \"name\": \"きつねうどん\", \"price\": 350, \"message\": \"甘いお揚げとねぎ入り\"},\n    {\"id\": 2, \"name\": \"チキンカレー\", \"price\": 500, \"message\": \"中辛。サラダ付き\"},\n    {\"id\": 3, \"name\": \"焼き魚定食\", \"price\": 620, \"message\": \"小鉢とみそ汁付き\"},\n]\n\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\n\ndef show_top():\n    show_screen(\"top\")\n\n\ndef show_main():\n    show_screen(\"main\")\n\n\ndef add_card(item):\n    def show_result():\n        title.set_text(item[\"name\"])\n        price.set_text(f\"{item['price']}円\")\n        message.set_text(item[\"message\"])\n        show_screen(\"result\")\n\n    with ui.card().classes(\"w-full gap-2\"):\n        ui.label(item[\"name\"]).classes(\"text-lg font-bold\")\n        with ui.row().classes(\"w-full items-center justify-between\"):\n            ui.label(f\"{item['price']}円\")\n            ui.button(\"詳細\", on_click=show_result, color=\"teal\")\n\n\ndef search():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        ui.notify(\"予算を0円以上で入力してください\")\n        return\n\n    content.clear()\n    count = 0\n    with content:\n        for item in items:\n            if item[\"price\"] &lt;= limit:\n                add_card(item)\n                count += 1\n        if count == 0:\n            ui.label(\"該当なし。予算を上げてみてください\")\n    heading.set_text(f\"{limit:g}円以内のメニュー（{count}件）\")\n    show_main()\n\n\nwith ui.column().classes(\"w-full max-w-sm\") as top_screen:\n    ui.label(\"今日の学食\").classes(\"text-2xl font-bold text-teal-700\")\n    budget = ui.number(\"予算（円）\", value=500).classes(\"w-full\")\n    ui.button(\"メニューを探す\", on_click=search, color=\"teal\")\n\nwith ui.column().classes(\"w-full max-w-sm\") as main_screen:\n    heading = ui.label().classes(\"text-xl font-bold text-teal-700\")\n    content = ui.column().classes(\"w-full\")\n    ui.button(\"予算を変える\", on_click=show_top)\n\nwith ui.column().classes(\"w-full max-w-sm\") as result_screen:\n    title = ui.label().classes(\"text-2xl font-bold text-teal-700\")\n    price = ui.label().classes(\"text-lg font-bold\")\n    message = ui.label()\n    ui.button(\"一覧に戻る\", on_click=show_main)\n\nshow_top()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#画面の幅とボタンの位置をそろえる",
+    "href": "nicegui.html#画面の幅とボタンの位置をそろえる",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "画面の幅とボタンの位置をそろえる",
+    "text": "画面の幅とボタンの位置をそろえる\n\n\n\n\n\n\n\n\n\n場所\nクラス\n効果\n\n\n\n\n一覧画面\nw-full max-w-sm\n狭い画面では幅いっぱい。広い画面では最大幅を制限\n\n\n一覧の箱とカード\nw-full\n親の幅いっぱいに広げる\n\n\n値段とボタンの行\nw-full justify-between\n行の余った幅を値段とボタンの間に配分\n\n\n同じ行\nitems-center\n値段とボタンの上下の中心をそろえる\n\n\n\n\n学食アプリの値段とボタンを囲む ui.row() から w-full を外し、位置を比べよ。"
+  },
+  {
+    "objectID": "nicegui.html#checks",
+    "href": "nicegui.html#checks",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "もう一度操作して確かめる",
+    "text": "もう一度操作して確かめる\n\n対象：学食アプリ\n\n\n\n\n\n\n\n操作\n確かめること\n\n\n\n\n空欄で検索\n入力を促す通知が出て、予算の画面に残る\n\n\n0円で検索\n0件と表示され、予算を変えられる\n\n\n500円で検索\nちょうど500円のカレーも選べる\n\n\nカレーの詳細 → 戻る → うどんの詳細\n説明も値段も、うどんのものに変わる\n\n\n戻る → 予算を変える\n入力欄に500が残っている\n\n\n350円で再検索\nうどんだけが残り、前のカードと重複しない\n\n\n\n\n戻るときは表示の切り替えだけ。探し直すときは古い結果を消してから作り直す"
+  },
+  {
+    "objectID": "nicegui.html#adapt",
+    "href": "nicegui.html#adapt",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "別のアプリに置き換えるなら",
+    "text": "別のアプリに置き換えるなら\n\n\n\n\n\n\n\n\n\n\nアプリ\n入力\n残しておく状態\n結果の出し方\n\n\n\n\n時間割\nui.select で曜日\n選んだ曜日と授業一覧\n授業ごとのボタンで教室と持ち物を表示\n\n\n診断\nui.radio で回答\n各質問の回答\n回答の組み合わせで結果文を選択\n\n\n課題管理\nui.input で課題名\n課題のリスト\n未完了の課題だけを表示\n\n\n\n\n自分のワイヤーフレームから、操作と移動先の表を作り、戻ったときに残す値と、やり直すときに消す値を区別せよ。"
+  },
+  {
+    "objectID": "nicegui.html#diagnosis",
+    "href": "nicegui.html#diagnosis",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "診断で未回答を見逃さない",
+    "text": "診断で未回答を見逃さない\n\nfrom nicegui import ui\n\ndef recommend():\n    if taste.value is None or hurry.value is None:\n        result.set_text(\"両方の質問に答えてください\")\n    elif hurry.value == \"はい\":\n        result.set_text(\"きつねうどん\")\n    elif taste.value == \"辛いもの\":\n        result.set_text(\"チキンカレー\")\n    else:\n        result.set_text(\"焼き魚定食\")\n\nui.label(\"今の気分は？\")\ntaste = ui.radio([\"辛いもの\", \"あっさり\"])\nui.label(\"急いでいる？\")\nhurry = ui.radio([\"はい\", \"いいえ\"])\nui.button(\"おすすめを見る\", on_click=recommend)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#tasks",
+    "href": "nicegui.html#tasks",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "入力した項目をリストに残す",
+    "text": "入力した項目をリストに残す\n\n\n\nfrom nicegui import ui\n\ndef add_task():\n    name = field.value.strip()\n    if not name:\n        ui.notify(\"課題名を入力してください\")\n        return\n    tasks.append(name)\n    field.set_value(\"\")\n    content.clear()\n    with content:\n        for task in tasks:\n            ui.label(task)\n\ntasks = []\nfield = ui.input(\"課題名\")\nui.button(\"追加\", on_click=add_task)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\nstrip() で前後の空白を除く。clear() で表示を消しても tasks は残る。サーバーを再起動すると空に戻る"
+  },
+  {
+    "objectID": "nicegui.html#api-handoff",
+    "href": "nicegui.html#api-handoff",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "モックから最終課題へ",
+    "text": "モックから最終課題へ\n\n学食アプリの仮データを、最終課題のテンプレートに移す場合\n\n\n\n\n\n\n\nファイル\n変更するところ\n\n\n\n\ndata.json\nitems に料理の辞書を並べる。各料理に price も追加\n\n\nmain.py\nitems のリストを消し、search ではテンプレートの get_data()[\"items\"] から料理を取り出す。取り出した料理に対して予算の判定と add_card を実行\n\n\n\n\n\n\n\n\n\n\nJSONだけで内容を変えられる？\n\n\n料理名や説明文はJSONに置く。「詳細」「一覧に戻る」など操作の名前は main.py に書いてよい。JSONの料理名を変え、再検索して一覧と詳細の両方を確認"
+  },
+  {
+    "objectID": "nicegui.html#section-5",
+    "href": "nicegui.html#section-5",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "アプリ制作のレシピ"
+  },
+  {
+    "objectID": "nicegui.html#recipes",
+    "href": "nicegui.html#recipes",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作りたい機能を選ぶ",
+    "text": "作りたい機能を選ぶ\n\n各レシピはコード全体を main.py に貼り、ターミナルから起動して試す\n\n\n\nやりたいこと\nレシピ\n\n\n\n\n見せ方を変える\nヒント・タブ・画像の切り替え\n\n\n入力してもらう\nスライダー・カレンダー・星の評価・レビュー演習\n\n\n操作を受け付ける\nEnterキー・ボタンの有効化・確認ダイアログ\n\n\nクイズやゲームを作る\n重複なしの抽選・タイマー・進捗バー・得点とリセット\n\n\n結果を活用する\n表の検索・ダウンロード\n\n\n\n\n組み合わせるときは from nicegui import ui を先頭、ui.run(...) を末尾に各1回。変数名や関数名が重なったら、呼び出す側も含めて変更"
+  },
+  {
+    "objectID": "nicegui.html#recipe-hint",
+    "href": "nicegui.html#recipe-hint",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "必要なときだけヒントを開く",
+    "text": "必要なときだけヒントを開く\n\n\n\nfrom nicegui import ui\n\nui.label(\"Q. 2進数の101は10進数でいくつ？\")\nwith ui.expansion(\"ヒント\"):\n    ui.label(\"右から1、2、4の位\")\nwith ui.expansion(\"答えと解説\"):\n    ui.label(\"4 + 0 + 1 で5\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.expansion は開閉できる箱。解説やよくある質問にも使える"
+  },
+  {
+    "objectID": "nicegui.html#recipe-tabs",
+    "href": "nicegui.html#recipe-tabs",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "曜日をタブで切り替える",
+    "text": "曜日をタブで切り替える\n\n\n\nfrom nicegui import ui\n\nwith ui.tabs() as days:\n    mon = ui.tab(\"月曜\")\n    tue = ui.tab(\"火曜\")\n\nwith ui.tab_panels(days, value=mon):\n    with ui.tab_panel(mon):\n        ui.label(\"1限　英語\")\n    with ui.tab_panel(tue):\n        ui.label(\"2限　情報処理\")\n        ui.label(\"3限　統計学\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.tab が見出し、ui.tab_panel が中身。value=mon が最初に開くタブ（tab）"
+  },
+  {
+    "objectID": "nicegui.html#recipe-photo",
+    "href": "nicegui.html#recipe-photo",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "選んだ画面の見本を表示する",
+    "text": "選んだ画面の見本を表示する\n\n\n\nfrom nicegui import ui\n\ndef change():\n    picture.set_source(files[choice.value])\n\nfiles = {\"予算\": \"budget.png\",\n         \"詳細\": \"dish.png\"}\nchoice = ui.radio(list(files), value=\"予算\",\n                  on_change=change)\npicture = ui.image(files[\"予算\"])\npicture.classes(\"w-48\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nbudget.png と dish.png を保存し、main.py と同じフォルダに置く\nset_source で画像を交換。自分の写真を使うなら辞書のファイル名も変更"
+  },
+  {
+    "objectID": "nicegui.html#recipe-slider",
+    "href": "nicegui.html#recipe-slider",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "スライダーで人数を決めて割り勘する",
+    "text": "スライダーで人数を決めて割り勘する\n\n\n\nimport math\nfrom nicegui import ui\n\ndef split():\n    n = people.value\n    share = math.ceil(3000 / n)\n    result.set_text(f\"{n}人なら1人{share}円\")\n\nui.label(\"部屋代 3000円\")\npeople = ui.slider(min=1, max=10, value=4,\n                   on_change=split)\nresult = ui.label()\nsplit()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nつまみをドラッグ。0人で割らないように最小値は1。math.ceil は端数を切り上げる。7人だと合計はいくら余る？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-date",
+    "href": "nicegui.html#recipe-date",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "カレンダーで締切日を選ぶ",
+    "text": "カレンダーで締切日を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef update():\n    if day.value is None:\n        result.set_text(\"締切は未定\")\n    else:\n        result.set_text(f\"締切：{day.value}\")\n\nresult = ui.label(\"締切は未定\")\nday = ui.date(on_change=update)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nday.value は \"2026-04-15\" のような文字列。同じ日をもう一度押して選択を解除すると None"
+  },
+  {
+    "objectID": "nicegui.html#recipe-stars",
+    "href": "nicegui.html#recipe-stars",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "星で満足度を選ぶ",
+    "text": "星で満足度を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef rate():\n    if stars.value:\n        result.set_text(f\"評価は星{stars.value}つ\")\n    else:\n        result.set_text(\"未評価\")\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0,\n                  on_change=rate)\nresult = ui.label(\"未評価\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n星の数は stars.value。映画や本のレビューにも使える。max を変えるとどうなる？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-enter",
+    "href": "nicegui.html#recipe-enter",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "英単語をEnterキーで投稿する",
+    "text": "英単語をEnterキーで投稿する\n\n\n\nfrom nicegui import ui\n\ndef post():\n    text = field.value.strip()\n    if not text:\n        ui.notify(\"英単語を入力してください\")\n        return\n    with timeline:\n        ui.chat_message(text, sent=True)\n    field.set_value(\"\")\n\nfield = ui.input(\"英単語\")\nfield.on(\"keydown.enter\", post)\nui.button(\"投稿\", on_click=post)\ntimeline = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n英字入力で試す。日本語では変換確定のEnterでも投稿されるので、投稿ボタンだけにするとよい"
+  },
+  {
+    "objectID": "nicegui.html#recipe-enable",
+    "href": "nicegui.html#recipe-enable",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "確認するまで提出ボタンを押せなくする",
+    "text": "確認するまで提出ボタンを押せなくする\n\n\n\nfrom nicegui import ui\n\ndef update():\n    submit.set_enabled(checked.value)\n\ndef send():\n    ui.notify(\"提出しました\")\n\nchecked = ui.checkbox(\"内容を確認した\",\n                      on_change=update)\nsubmit = ui.button(\"提出\", on_click=send)\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n最初の update() でボタンを無効にする。チェックを外すとどうなる？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-confirm",
+    "href": "nicegui.html#recipe-confirm",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "削除する前に確認する",
+    "text": "削除する前に確認する\n\n\n\nfrom nicegui import ui\n\ndef erase():\n    memo.set_value(\"\")\n    dialog.close()\n\nmemo = ui.textarea(\"下書き\")\nwith ui.dialog() as dialog:\n    with ui.card():\n        ui.label(\"下書きを消しますか？\")\n        with ui.row():\n            ui.button(\"戻る\",\n                      on_click=dialog.close)\n            ui.button(\"消す\", on_click=erase)\n\nui.button(\"削除\", on_click=dialog.open)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nダイアログ（dialog）を開いた時点では下書きを残す。「消す」を選んだ場合だけ erase を実行"
+  },
+  {
+    "objectID": "nicegui.html#recipe-draw",
+    "href": "nicegui.html#recipe-draw",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "抽選で当たった人を候補から外す",
+    "text": "抽選で当たった人を候補から外す\n\n\n\nimport random\nfrom nicegui import ui\n\ndef draw():\n    name = random.choice(names)\n    names.remove(name)\n    result.set_text(f\"次は{name}さん\")\n    if not names:\n        button.disable()\n\nnames = [\"青木\", \"石井\", \"上田\"]\nresult = ui.label(\"発表順を決めよう\")\nbutton = ui.button(\"抽選\", on_click=draw)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nrandom.choice はリストから1つ選ぶ。全員が出たらボタンを無効にする。名前が同じ人は番号で区別"
+  },
+  {
+    "objectID": "nicegui.html#recipe-timer",
+    "href": "nicegui.html#recipe-timer",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "少し待ってから答えを出す",
+    "text": "少し待ってから答えを出す\n\n\n\nfrom nicegui import ui\n\ndef reveal():\n    answer.set_text(\"答えは library\")\n    start.enable()\n\ndef ask():\n    answer.set_text(\"図書館を英語で言うと？\")\n    start.disable()\n    ui.timer(3, reveal, once=True)\n\nanswer = ui.label()\nstart = ui.button(\"出題\", on_click=ask)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nonce=True なら3秒後に1回だけ実行。待っている間は再出題を防ぐ。time.sleep で画面の処理を止めずに済む"
+  },
+  {
+    "objectID": "nicegui.html#recipe-progress",
+    "href": "nicegui.html#recipe-progress",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "クイズの残りの問題数を表示する",
+    "text": "クイズの残りの問題数を表示する\n\n\n\nfrom nicegui import ui\n\ndef update():\n    done = 0\n    for question in questions:\n        if question.value is not None:\n            done += 1\n    bar.set_value(done / len(questions))\n    n = len(questions) - done\n    left.set_text(f\"残り{n}問\")\n\nquestions = []\nfor text in [\"1 + 1 は？\", \"2 × 2 は？\"]:\n    ui.label(text)\n    q = ui.radio([2, 4], on_change=update)\n    questions.append(q)\nbar = ui.linear_progress(show_value=False)\nleft = ui.label()\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n進捗バー（progress bar）に渡す値は0〜1。回答を変えても二重に数えないように、毎回数え直す"
+  },
+  {
+    "objectID": "nicegui.html#recipe-counter",
+    "href": "nicegui.html#recipe-counter",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "得点を増やす・最初からやり直す",
+    "text": "得点を増やす・最初からやり直す\n\n\n\nfrom nicegui import ui\n\ndef add():\n    game[\"score\"] += 10\n    score.set_text(f\"{game['score']}点\")\n\ndef reset():\n    game[\"score\"] = 0\n    score.set_text(\"0点\")\n\ngame = {\"score\": 0}\nscore = ui.label().classes(\"text-3xl\")\nwith ui.row():\n    ui.button(\"正解\", on_click=add)\n    ui.button(\"最初から\", on_click=reset)\nreset()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n計算には辞書の数値を使う。やり直すときは表示と数値の両方を戻す"
+  },
+  {
+    "objectID": "nicegui.html#recipe-table",
+    "href": "nicegui.html#recipe-table",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "教室名や科目名で表を検索する",
+    "text": "教室名や科目名で表を検索する\n\n\n\nfrom nicegui import ui\n\ndef search():\n    table.set_filter(word.value)\n\nrows = [\n    {\"科目\": \"英語\", \"教室\": \"A101\"},\n    {\"科目\": \"統計学\", \"教室\": \"B203\"},\n    {\"科目\": \"情報処理\", \"教室\": \"A102\"},\n]\nword = ui.input(\"科目・教室\", on_change=search)\ntable = ui.table(rows=rows, row_key=\"科目\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n辞書のキーが列名になる。row_key は各行を区別できる列。A1 と入力してから消してみよう"
+  },
+  {
+    "objectID": "nicegui.html#recipe-save",
+    "href": "nicegui.html#recipe-save",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "書いたメモをファイルで持ち帰る",
+    "text": "書いたメモをファイルで持ち帰る\n\n\n\nfrom nicegui import ui\n\ndef save():\n    text = memo.value\n    if not text.strip():\n        ui.notify(\"メモが空です\")\n        return\n    ui.download.content(text, \"memo.txt\")\n\nmemo = ui.textarea(\"今日の振り返り\")\nui.button(\"保存\", on_click=save)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nブラウザからテキストファイルをダウンロードする。改行を含むメモを書いて、保存先のファイルを開いてみよう"
+  },
+  {
+    "objectID": "nicegui.html#recipe-combo",
+    "href": "nicegui.html#recipe-combo",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "演習：星を選んでレビューを送る",
+    "text": "演習：星を選んでレビューを送る\n\n\n星の評価とボタンの有効化を組み合わせ、星を選ぶと送信できるレビュー画面のモックを作れ。\n\n\n初期状態は未評価、送信ボタンは無効\n星を選んだらボタンを有効化\n送信時に選んだ星の数を通知し、星とボタンを初期状態に戻す\n\n\n星を選び直してから送信。通知に最後の星の数が出るか、続けて送信できてしまわないか確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update():\n    if stars.value:\n        send.enable()\n    else:\n        send.disable()\n\ndef submit():\n    ui.notify(f\"星{stars.value}つで送信しました\")\n    stars.set_value(0)\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0, on_change=update)\nsend = ui.button(\"送信\", on_click=submit)\nupdate()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "final-project.html#peek-bonus",
+    "href": "final-project.html#peek-bonus",
+    "title": "最終課題",
+    "section": "加点 外部APIを使う",
+    "text": "加点 外部APIを使う\n\n外部API：main.py の外で動くAPI。公開APIも、自分で立てたAPIも含む\n\nmain.py が外部APIからデータを取得して表示する作品は、加点する\nAPIから取得したデータは、JSONに書かなくてよい\n\n\n\n\n種類\n例\n\n\n\n\n公開API\nWikipedia API、東京都オープンデータAPI\n\n\n自作API\n自分で立てた api.py（作り方）\n\n\n\n\n\n\n\n\n\n\n公開APIを使う条件\n\n\n\nAPIキー（利用登録で発行される文字列）が要らないAPIに限る\n\nキーが要るAPIでは、提出したコードにキーが残る\n\nそのAPIの利用条件（Wikipedia API の User-Agent など）を守る\n1回の操作で大量のリクエストを送らない（for 文で何十回も呼ぶなど）"
+  },
+  {
+    "objectID": "final-project.html#jsonからデータを読む",
+    "href": "final-project.html#jsonからデータを読む",
+    "title": "最終課題",
+    "section": "JSONからデータを読む",
+    "text": "JSONからデータを読む\n\nmain.py の先頭にある、JSONファイルを読む関数\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n\n\n呼び出し\n返すデータ\n\n\n\n\nget_data()\nJSON全体\n\n\nget_item(1)\nid が1のデータ（なければ \"error\" の辞書）"
+  },
+  {
+    "objectID": "final-project.html#section-1",
+    "href": "final-project.html#section-1",
+    "title": "最終課題",
+    "section": "",
+    "text": "（参考）自作APIからデータを取得する"
+  },
+  {
+    "objectID": "final-project.html#peek-self-api",
+    "href": "final-project.html#peek-self-api",
+    "title": "最終課題",
+    "section": "（参考）データを返す処理を api.py に分ける",
+    "text": "（参考）データを返す処理を api.py に分ける\n\nmain.py では、get_item() の中身だけを自作APIの呼び出しに替える\n\n\nmain.py の外で動くAPIなので、加点の対象になる"
+  },
+  {
+    "objectID": "final-project.html#参考api.py",
+    "href": "final-project.html#参考api.py",
+    "title": "最終課題",
+    "section": "（参考）api.py",
+    "text": "（参考）api.py\n\n\n\n\nURL\n返すデータ\n\n\n\n\n/api/data\nJSON全体\n\n\n/api/item?id=1\nid が1のデータ\n\n\n\n\n\napi.py を表示\n\"\"\"\nAPI server for the final project. Start this file before main.py.\n\"\"\"\n\nfrom fastapi import FastAPI\nfrom pathlib import Path\nimport json\nimport uvicorn\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\napi = FastAPI()\n\n# API endpoints\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id: int):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/data\", get_data)\napi.add_api_route(\"/api/item\", get_item)\n\nuvicorn.run(api, port=8000)\n\n\n\nmain.py の get_data() と get_item() が、ほぼそのまま api.py に移る"
+  },
+  {
+    "objectID": "final-project.html#参考main.py-の-get_item-を書き換える",
+    "href": "final-project.html#参考main.py-の-get_item-を書き換える",
+    "title": "最終課題",
+    "section": "（参考）main.py の get_item() を書き換える",
+    "text": "（参考）main.py の get_item() を書き換える\n\n\nmain.py の DATA_FILE、get_data()、get_item() を消し、下のコードに置き換える\n\nfrom pathlib import Path と import json も不要になる\n\n画面のコードは変えなくてよい（get_item() が返すデータの形は同じ）\n\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef get_item(id):\n    params = {\"id\": id}\n    response = requests.get(f\"{API_URL}/item\", params=params, timeout=5)\n    response.raise_for_status()\n    return response.json()"
+  },
+  {
+    "objectID": "final-project.html#参考自作apiを動かす",
+    "href": "final-project.html#参考自作apiを動かす",
+    "title": "最終課題",
+    "section": "（参考）自作APIを動かす",
+    "text": "（参考）自作APIを動かす\n\n\nターミナルを2つ開く\n1つ目のターミナルで api.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\n2つ目のターミナルで main.py を起動し、「データ読み込み」を確認\n\n\n\n\n\n\n\n\n症状\n原因と直し方\n\n\n\n\n「データ読み込み」で何も表示されない\napi.py が起動していない（エラーは main.py のターミナルに出る）\n\n\napi.py を変更しても応答が変わらない\napi.py は自動では再起動しない。Ctrl + C で止めて起動し直す\n\n\napi.py のターミナルに error while attempting to bind on address と出て止まる\n前に起動した api.py が別のターミナルで動いている。そちらを Ctrl + C で止めてから起動し直す\n\n\n\n\n\n\n\n\n\n\n解凍したフォルダで確認するとき\n\n\n元のフォルダで起動した api.py を止めてから確認する。動いたままなら、main.py は元のフォルダにある data.json を表示する"
+  },
+  {
+    "objectID": "api-spa.html#peek-read-json",
+    "href": "api-spa.html#peek-read-json",
+    "title": "自作API+SPA",
+    "section": "JSONファイルを読む",
+    "text": "JSONファイルを読む\n\n次のコードを read_json.py として、questions.json と同じフォルダに保存して実行する\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"questions.json\"\n\nwith open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data[\"title\"])\nあなたにぴったりの職業診断\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nPath(__file__).parent / \"questions.json\"\nこのPythonファイルと同じフォルダにある questions.json\n\n\nopen(DATA_FILE, \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で文字コードを指定）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書\n\n\n\n\nwith の範囲を出ると、ファイルは自動で閉じられる"
+  },
+  {
+    "objectID": "api-spa.html#peek-two-servers",
+    "href": "api-spa.html#peek-two-servers",
+    "title": "自作API+SPA",
+    "section": "サーバーを2つ起動する",
+    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
+  },
+  {
+    "objectID": "nicegui.html#peek-auto-reload",
+    "href": "nicegui.html#peek-auto-reload",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "オートリロード（Auto-Reload）",
+    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加したUIパーツは消える\n\n\n\n\n\n\n\n\n\nおかしいと思ったら\n\n\n次の順に試す\n\nターミナルにエラーが出ていれば、コードを直して保存（画面も自動で戻る）\nブラウザをリロード（F5）\nサーバーを再起動（ターミナルで Ctrl + C を押し、もう一度実行）"
   }
 ]
