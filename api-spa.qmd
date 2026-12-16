@@ -129,7 +129,7 @@ URLにも、[`on_click`](nicegui.qmd#peek-on-click){.peek} と同じ形で関数
 ```
 
 
-## JSONファイルを読む
+## JSONファイルを読む {#peek-read-json}
 
 次のコードを `read_json.py` として、`questions.json` と同じフォルダに保存して実行する
 
@@ -280,7 +280,7 @@ ui.run(host="127.0.0.1")
 | `response.json()` | JSONをPythonの値に変換する |
 
 
-## サーバーを2つ起動する
+## サーバーを2つ起動する {#peek-two-servers}
 
 `api.py` と `main.py` は、どちらも止めるまで動き続けるサーバー。==ターミナルを2つ開き==、1つずつ[起動する](nicegui.qmd#peek-run){.peek}
 
@@ -390,5 +390,5 @@ def hello():
 - **表示の更新**：`container.clear()` で消して、取得し直して表示
 
 ::: {.callout-note title="3画面のアプリ"}
-[最終課題](final-project.qmd) に、画面切り替えとAPIを組み合わせたテンプレートを掲載
+[最終課題](final-project.qmd#peek-self-api) の（参考）に、3画面のテンプレートを自作APIにつなぐ方法を掲載
 :::

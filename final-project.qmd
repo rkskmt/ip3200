@@ -1,6 +1,6 @@
 ---
 title: "最終課題"
-subtitle: "オリジナルのAPI+SPAアプリを作る"
+subtitle: "オリジナルのSPAアプリを作る"
 # Every Python cell is eval: false: without this, Quarto still starts a kernel (several seconds).
 # Remove it before adding a cell that must run.
 execute:
@@ -16,13 +16,13 @@ execute:
 
 ## 最終課題：オリジナルアプリ
 
-**NiceGUIで API+SPA のオリジナルアプリ** を作って提出する
+**NiceGUIで SPA のオリジナルアプリ** を作って提出する
 
 ```{.d2 sketch="true" width="86%"}
 direction: right
 A: 企画\n発想法・KJ法\nペイオフ {style.fill: "#e3f2fd"}
 B: 設計\nMiroで\nワイヤーフレーム {style.fill: "#fff3e0"}
-C: 実装\nNiceGUI\n+ 自作API {style.fill: "#e8f5e9"}
+C: 実装\nNiceGUI\n+ JSON {style.fill: "#e8f5e9"}
 D: 紹介\nスライド1枚 {style.fill: "#fce4ec"}
 A -> B -> C -> D
 ```
@@ -76,11 +76,11 @@ A -> B -> C -> D
 |-|--------------|---|
 | 1 | 635法などのカードで考えた **企画案** の写真（グループで発想したもの） | PDF |
 | 2 | Miroで作った **ワイヤーフレーム** のスクショ | PDF |
-| 3 | テンプレートを元に実装した **ソースコード**（`api.py`、`main.py`、`.json`） | zip |
+| 3 | テンプレートを元に実装した **ソースコード**（`main.py`、`.json`。自作APIを使う場合は `api.py` も） | zip |
 | 4 | アプリを紹介する **スライド1枚**（タイトル・特徴・スクショ程度でOK） | PDF |
 
 ::: {.callout-warning title="3のzipは「入れ子」構造"}
-`api.py`、`main.py`、`.json` をまとめたzipを、提出zipの中に入れる
+`main.py` と `.json` をまとめたzipを、提出zipの中に入れる
 :::
 
 
@@ -88,7 +88,7 @@ A -> B -> C -> D
 
 - **テンプレートに付け足す形** で実装する
    - 文字・レイアウト変更、ボタン追加、遷移画面追加はOK
-   - `api.py` と `main.py` の2ファイル構成と、APIからのデータ取得は変えない
+   - 画面は `main.py` に書き、表示する内容はJSONファイルに置く
 - 生成AIの出力の丸写しはNG
 - **遷移画面は3画面以上**
 - 使用できるライブラリは、NumPy や Requests など **授業で使ったもの** と、`math` など **pip install が不要なもの**
@@ -98,7 +98,7 @@ A -> B -> C -> D
 
 ## 表示する内容はJSONに書く
 
-- 表示するコンテンツは **JSONに書き、APIから取得** する
+- 表示するコンテンツは **JSONに書き、`main.py` で読み込む**
    - ==JSONを編集するだけで表示内容を変更できる== ようにする
    - 質問文や結果文を `ui.label("...")` に直接書かない（**ハードコード**、[hard-coding]{.en}）
    - ボタンの「スタート」などコンテンツ以外のラベルはハードコードOK
@@ -112,21 +112,37 @@ A -> B -> C -> D
 - 生成AIの丸写しではなく、**テンプレートに沿って** 実装されている
 - **エラーなく実行できる**
 
+::: {.callout-tip title="加点"}
+[外部APIからデータを取得して表示する作品](#peek-bonus){.peek}は加点する
+:::
+
+
+## **加点** 外部APIを使う {#peek-bonus}
+
+**外部API**：`main.py` の外で動くAPI。公開APIも、自分で立てたAPIも含む
+
+- `main.py` が外部APIからデータを取得して表示する作品は、加点する
+- APIから取得したデータは、JSONに書かなくてよい
+
+| 種類 | 例 |
+|---|---|
+| 公開API | [Wikipedia API](wiki-api.qmd)、[東京都オープンデータAPI](tokyo-api.qmd) |
+| 自作API | 自分で立てた `api.py`（[作り方](#peek-self-api)） |
+
+::: {.callout-warning title="公開APIを使う条件"}
+- APIキー（利用登録で発行される文字列）が要らないAPIに限る
+   - キーが要るAPIでは、提出したコードにキーが残る
+- そのAPIの利用条件（Wikipedia API の User-Agent など）を守る
+- 1回の操作で大量のリクエストを送らない（`for` 文で何十回も呼ぶなど）
+:::
+
 
 ## テンプレートの構造
 
-- `api.py`：JSONを読み、URLごとにデータを返す
-- `main.py`：3画面を表示し、`requests` でAPIからデータを取得する
-
-```{.d2 sketch="true" width="86%"}
-direction: right
-M: main.py\n3画面 {style.fill: "#e8f5e9"}
-A: api.py\nAPI {style.fill: "#fff3e0"}
-J: data.json {style.fill: "#fce4ec"}
-M -> A: /api/item?id=1
-A -> M: JSON
-A -> J: 読み込み
-```
+| ファイル | 役割 |
+|---|---|
+| `main.py` | 3画面を表示する。表示するデータは `get_item()` でJSONから読む |
+| `data.json` | 画面に表示するデータ |
 
 
 ## 画面の表示・非表示を切り替える
@@ -151,13 +167,13 @@ ui.button("スタート", on_click=show_main)
 :::
 
 ::: {.callout-note title="移動先ごとに関数を作る"}
-`on_click=show_screen("main")` と書くと、ボタンを作る時点で実行されてしまう（[`on_click` には関数そのものを渡す](nicegui.qmd#peek-on-click){.peek}）。引数なしで呼べる `show_main` を移動先ごとに作り、`on_click=show_main` と渡す
+`on_click=show_screen("main")` と書くとボタンを作る時点で実行されてしまう（[`on_click` には関数そのものを渡す](nicegui.qmd#peek-on-click){.peek}）。引数なしで呼べる `show_main` を移動先ごとに作り、`on_click=show_main` と渡す
 :::
 
 
 ## データファイルを用意する
 
-- [data.json](data/data.json) をダウンロードし、`api.py` と同じフォルダに置く
+- [data.json](data/data.json) をダウンロードし、`main.py` と同じフォルダに置く
 - `items` の各要素が、画面に表示するデータ
 
 ```json
@@ -171,47 +187,28 @@ ui.button("スタート", on_click=show_main)
 ```
 
 
-## テンプレート：`api.py`
+## JSONからデータを読む
 
-| URL | 返すデータ |
-|---|---|
-| `/api/data` | JSON全体 |
-| `/api/item?id=1` | `id` が1のデータ |
+`main.py` の先頭にある、[JSONファイルを読む](api-spa.qmd#peek-read-json){.peek}関数
 
-```{python}
-#| echo: true
-#| eval: false
-#| code-fold: true
-#| code-summary: "api.py を表示"
-"""
-API server for the final project. Start this file first.
-"""
-
-from fastapi import FastAPI
-from pathlib import Path
-import json
-import uvicorn
-
+```python
 DATA_FILE = Path(__file__).parent / "data.json"
 
-api = FastAPI()
-
-# API endpoints
 def get_data():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def get_item(id: int):
+def get_item(id):
     for item in get_data()["items"]:
         if item["id"] == id:
             return item
     return {"error": "Not found"}
-
-api.add_api_route("/api/data", get_data)
-api.add_api_route("/api/item", get_item)
-
-uvicorn.run(api, port=8000)
 ```
+
+| 呼び出し | 返すデータ |
+|---|---|
+| `get_data()` | JSON全体 |
+| `get_item(1)` | `id` が1のデータ（なければ `"error"` の辞書） |
 
 
 ## テンプレート：`main.py`
@@ -226,13 +223,25 @@ uvicorn.run(api, port=8000)
 #| code-fold: true
 #| code-summary: "main.py を表示"
 """
-NiceGUI SPA template with three screens. Start api.py first.
+NiceGUI SPA template with three screens. Put data.json in the same folder.
 """
 
 from nicegui import ui
-import requests
+from pathlib import Path
+import json
 
-API_URL = "http://127.0.0.1:8000/api"
+DATA_FILE = Path(__file__).parent / "data.json"
+
+# Data access
+def get_data():
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def get_item(id):
+    for item in get_data()["items"]:
+        if item["id"] == id:
+            return item
+    return {"error": "Not found"}
 
 # Screen switching
 def show_screen(screen_name):
@@ -264,10 +273,7 @@ with ui.column().classes("w-full min-h-screen items-center p-8 gap-4") as main_s
 
     def load_data():
         content.clear()
-        params = {"id": int(id_input.value)}
-        response = requests.get(f"{API_URL}/item", params=params, timeout=5)
-        response.raise_for_status()
-        item = response.json()
+        item = get_item(int(id_input.value))
 
         # Display content from data here.
         with content:
@@ -295,8 +301,7 @@ ui.run(host="127.0.0.1")
 
 ## 実装の進め方
 
-0. `api.py` を起動し、ブラウザで `http://127.0.0.1:8000/api/item?id=1` を確認
-1. `main.py` を起動し、3画面の遷移と「データ読み込み」を確認
+1. `main.py` と `data.json` を同じフォルダに置き、`main.py` を起動して3画面の遷移と「データ読み込み」を確認
 2. `data.json` に企画に必要なデータを記述
 3. データを表示・処理するコードを追加
 4. ワイヤーフレームをもとに、画面・ボタン・配置を変更
@@ -304,12 +309,130 @@ ui.run(host="127.0.0.1")
 
 ::: {.callout-tip title="参照先"}
 - 画面のUIパーツ・スタイル：[NiceGUI](nicegui.qmd)
-- APIとJSON：[自作API+SPA](api-spa.qmd)
+- JSONの読み書きとAPI：[自作API+SPA](api-spa.qmd)
 - 画面構成：[ワイヤーフレーム](wireframe.qmd)
 :::
 
 
 ## 動かないとき
 
-- `api.py` を変更したら、`Ctrl + C` で止めて起動し直す（`main.py` と違い自動では再起動しない）
-- 「データ読み込み」で何も表示されないときは、`api.py` の起動を確認する（エラーは `main.py` のターミナルに出る）
+「データ読み込み」で何も表示されないときは、`main.py` のターミナルに出たエラーを見る
+
+| エラー | 原因 |
+|---|---|
+| `FileNotFoundError` | `data.json` が `main.py` と同じフォルダにない |
+| `JSONDecodeError` | JSONの書き間違い（`,` の過不足、`"` の閉じ忘れなど） |
+| `KeyError` | コードの `item["..."]` に書いたキー名が、JSONにない |
+
+::: {.caption-note .center}
+`main.py` は保存すると[自動で再起動する](nicegui.qmd#peek-auto-reload){.peek}。`data.json` は保存したあと、もう一度「データ読み込み」を押す
+:::
+
+
+## {background-color="white" .center .break-slide}
+
+::: {.break-title}
+（参考）自作APIからデータを取得する
+:::
+
+
+## （参考）データを返す処理を `api.py` に分ける {#peek-self-api}
+
+`main.py` では、`get_item()` の中身だけを[自作APIの呼び出し](api-spa.qmd#peek-load-question){.peek}に替える
+
+```{.d2 sketch="true" width="86%"}
+direction: right
+M: main.py\n3画面 {style.fill: "#e8f5e9"}
+A: api.py\nAPI {style.fill: "#fff3e0"}
+J: data.json {style.fill: "#fce4ec"}
+M -> A: /api/item?id=1
+A -> M: JSON
+A -> J: 読み込み
+```
+
+::: {.caption-note .center}
+`main.py` の外で動くAPIなので、[加点](#peek-bonus){.peek}の対象になる
+:::
+
+
+## （参考）`api.py`
+
+| URL | 返すデータ |
+|---|---|
+| `/api/data` | JSON全体 |
+| `/api/item?id=1` | `id` が1のデータ |
+
+```{python}
+#| echo: true
+#| eval: false
+#| code-fold: true
+#| code-summary: "api.py を表示"
+"""
+API server for the final project. Start this file before main.py.
+"""
+
+from fastapi import FastAPI
+from pathlib import Path
+import json
+import uvicorn
+
+DATA_FILE = Path(__file__).parent / "data.json"
+
+api = FastAPI()
+
+# API endpoints
+def get_data():
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def get_item(id: int):
+    for item in get_data()["items"]:
+        if item["id"] == id:
+            return item
+    return {"error": "Not found"}
+
+api.add_api_route("/api/data", get_data)
+api.add_api_route("/api/item", get_item)
+
+uvicorn.run(api, port=8000)
+```
+
+::: {.caption-note .center}
+`main.py` の `get_data()` と `get_item()` が、ほぼそのまま `api.py` に移る
+:::
+
+
+## （参考）`main.py` の `get_item()` を書き換える
+
+- `main.py` の `DATA_FILE`、`get_data()`、`get_item()` を消し、下のコードに置き換える
+   - `from pathlib import Path` と `import json` も不要になる
+- 画面のコードは変えなくてよい（`get_item()` が返すデータの形は同じ）
+
+```python
+import requests
+
+API_URL = "http://127.0.0.1:8000/api"
+
+def get_item(id):
+    params = {"id": id}
+    response = requests.get(f"{API_URL}/item", params=params, timeout=5)
+    response.raise_for_status()
+    return response.json()
+```
+
+
+## （参考）自作APIを動かす
+
+1. [ターミナルを2つ開く](api-spa.qmd#peek-two-servers){.peek}
+2. 1つ目のターミナルで `api.py` を起動し、ブラウザで `http://127.0.0.1:8000/api/item?id=1` を確認
+3. 2つ目のターミナルで `main.py` を起動し、「データ読み込み」を確認
+
+| 症状 | 原因と直し方 |
+|---|---|
+| 「データ読み込み」で何も表示されない | `api.py` が起動していない（エラーは `main.py` のターミナルに出る） |
+| `api.py` を変更しても応答が変わらない | `api.py` は自動では再起動しない。`Ctrl + C` で止めて起動し直す |
+| `api.py` のターミナルに `error while attempting to bind on address` と出て止まる | 前に起動した `api.py` が別のターミナルで動いている。そちらを `Ctrl + C` で止めてから起動し直す |
+
+::: {.callout-warning title="解凍したフォルダで確認するとき"}
+元のフォルダで起動した `api.py` を止めてから確認する。動いたままなら、`main.py` は元のフォルダにある `data.json` を表示する
+:::
