@@ -374,12 +374,12 @@ import japanize_matplotlib
 F = np.array([
     [0, 0], [0, 3], [2, 3], [2, 2.3], [0.7, 2.3],
     [0.7, 1.8], [1.6, 1.8], [1.6, 1.1], [0.7, 1.1], [0.7, 0], [0, 0],
-]).T
+])    # one row per vertex
 
 def draw_shape(ax, M, color, label):
-    P = M @ F
-    ax.fill(P[0], P[1], color=color, alpha=0.3, zorder=1)
-    ax.plot(P[0], P[1], color=color, lw=2, zorder=2, label=label)
+    P = F @ M.T    # row i is M @ F[i], the vertex moved by M
+    ax.fill(P[:, 0], P[:, 1], color=color, alpha=0.3, zorder=1)
+    ax.plot(P[:, 0], P[:, 1], color=color, lw=2, zorder=2, label=label)
 
 mats = [
     (np.array([[2.0, 0.0], [0.0, 1.0]]), "横に2倍に伸ばす\n[[2, 0], [0, 1]]"),
