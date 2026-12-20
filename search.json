@@ -21,6 +21,13 @@
     "text": "同じ説明でも、描く画面は人によって違う\n\n次の点で、チームのほかの人の絵と比べる。\n\n予定と課題の並べ方（上下に並べた？ タブで切り替えた？）\n表示した課題の件数\n締め切りの書き方（日付？ 「あと2日」のような残り日数？）\n課題を追加するボタンの位置\n\n\n\n\n\n\n\n\n要するに\n\n\n文章で伝えた仕様は、読む人によって違う画面になる"
   },
   {
+    "objectID": "wireframe.html#peek-wireframe",
+    "href": "wireframe.html#peek-wireframe",
+    "title": "Miroでワイヤーフレーム",
+    "section": "ワイヤーフレームとは",
+    "text": "ワイヤーフレームとは\n\nワイヤーフレーム（wireframe）は、線と四角だけで画面の構成を表した図。針金（wire）で組んだ骨組み（frame）のように、画面の構造を示す。\nワイヤーフレームで決めること\n\n何を置くか：表示する情報・ボタン・入力欄\nどこに置くか：配置と、どれを目立たせるか\nどこへ移るか：ボタンを押したあとの画面\n\nボタンなどの操作で別の画面へ移ることを 画面遷移（screen transition）という\n\n\n\n\n\n\n\n\n\nあとで決めること\n\n\n色・フォント・写真・アイコンの細部"
+  },
+  {
     "objectID": "wireframe.html#紙のワイヤーフレームは今も現役",
     "href": "wireframe.html#紙のワイヤーフレームは今も現役",
     "title": "Miroでワイヤーフレーム",
@@ -228,28 +235,28 @@
     "href": "visualize.html#アンスコムの四重奏普通のデータ",
     "title": "データの可視化",
     "section": "アンスコムの四重奏：普通のデータ",
-    "text": "アンスコムの四重奏：普通のデータ\n\n\n\n\nばらつきはあるが ゆるやかに直線的に増える\n線形回帰の前提（直線関係 + 均一なばらつき）が成立\n典型的な普通のデータ\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\n回帰直線が データの要約として正しく機能\n4つの中で線形モデルが成立する 唯一の例"
+    "text": "アンスコムの四重奏：普通のデータ\n\n\n\n\nばらつきはあるが ゆるやかに直線的に増える\n線形回帰の前提（直線関係 + 均一なばらつき）が成立\n典型的な普通のデータ\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\n回帰直線が データの要約として正しく機能\n4つの中で線形モデルが成立する 唯一の例"
   },
   {
     "objectID": "visualize.html#アンスコムの四重奏曲線にフィッティング",
     "href": "visualize.html#アンスコムの四重奏曲線にフィッティング",
     "title": "データの可視化",
     "section": "アンスコムの四重奏：曲線にフィッティング",
-    "text": "アンスコムの四重奏：曲線にフィッティング\n\n\n\n\ny が 滑らかな曲線（2次関数的）を描いている\n直線を当てはめても本質を捉えられない\n統計量だけ見ていると「直線で説明できた」と思い込みやすい\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\nそもそも 直線で表現すべきでない データ\n多項式回帰や対数変換などモデルを変える必要あり\n統計量だけだと モデル選択ミス に気づけない"
+    "text": "アンスコムの四重奏：曲線にフィッティング\n\n\n\n\ny が 滑らかな曲線（2次関数的）を描いている\n直線を当てはめても本質を捉えられない\n統計量だけ見ていると「直線で説明できた」と思い込みやすい\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\nそもそも 直線で表現すべきでない データ\n多項式回帰や対数変換などモデルを変える必要あり\n統計量だけだと モデル選択ミス に気づけない"
   },
   {
     "objectID": "visualize.html#アンスコムの四重奏外れ値が目立つデータ",
     "href": "visualize.html#アンスコムの四重奏外れ値が目立つデータ",
     "title": "データの可視化",
     "section": "アンスコムの四重奏：外れ値が目立つデータ",
-    "text": "アンスコムの四重奏：外れ値が目立つデータ\n\n\n\n\nほぼ 完全な直線 に並んでいる\nたった1点だけ大きく外れている\nその1点に 回帰直線が引っ張られている\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\n外れ値（outlier） に統計量が支配される\n入力ミスとして除外するか、本物の現象として尊重するか\n図を見ないと判断できない"
+    "text": "アンスコムの四重奏：外れ値が目立つデータ\n\n\n\n\nほぼ 完全な直線 に並んでいる\nたった1点だけ大きく外れている\nその1点に 回帰直線が引っ張られている\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\n外れ値（outlier） に統計量が支配される\n入力ミスとして除外するか、本物の現象として尊重するか\n図を見ないと判断できない"
   },
   {
     "objectID": "visualize.html#アンスコムの四重奏共通した値を共有したデータ",
     "href": "visualize.html#アンスコムの四重奏共通した値を共有したデータ",
     "title": "データの可視化",
     "section": "アンスコムの四重奏：共通した値を共有したデータ",
-    "text": "アンスコムの四重奏：共通した値を共有したデータ\n\n\n\n\nx の値が ほぼすべて 8\n1点だけ x=19 にあり、その1点が「直線がある」ように見せている\n同じ条件で測定しすぎていて、x が振れていない\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\nサンプリングが偏っている\n1点だけで「相関がある」と言っているのと同じ\n実験計画（データの取り方）そのもの を疑うべきケース"
+    "text": "アンスコムの四重奏：共通した値を共有したデータ\n\n\n\n\nx の値が ほぼすべて 8\n1点だけ x=19 にあり、その1点が「直線がある」ように見せている\n同じ条件で測定しすぎていて、x が振れていない\n\n\n\n\nコードを見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\nplt.figure(figsize=(4, 3))\nplt.scatter(x, y, color=\"#2266CC\")\nm, b = np.polyfit(x, y, 1)\nxs = np.linspace(2, 20, 50)\nplt.plot(xs, m * xs + b, color=\"#CC4444\", linewidth=1)\nplt.xlim(2, 20); plt.ylim(2, 14)\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n教訓\n\n\n\nサンプリングが偏っている\n1点だけで「相関がある」と言っているのと同じ\n実験計画（データの取り方）そのもの を疑うべきケース"
   },
   {
     "objectID": "visualize.html#四重奏を並べると",
@@ -588,6 +595,13 @@
     "text": "届いたのは100件だけ\n\n\nhits の件数を数えて、total と比べる\n\nprint(data[\"total\"])       # 152\nprint(data[\"subtotal\"])    # 100\nprint(len(data[\"hits\"]))   # 100\n\n152件のうち、届いたのは先頭の100件だけ\n\nsubtotal は、実際に届いた件数\n\n東京都APIは、件数を指定しないと1回に100件までしか返さない"
   },
   {
+    "objectID": "tokyo-api.html#peek-limit",
+    "href": "tokyo-api.html#peek-limit",
+    "title": "東京都オープンデータAPI",
+    "section": "limit で全件を受け取る",
+    "text": "limit で全件を受け取る\n\n\n1回に受け取る件数は、パラメータ limit で指定する（最大1000件）\nWikipedia API と同じく params= で渡す\n\nimport requests\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\nprint(data[\"subtotal\"])    # 152\nprint(len(data[\"hits\"]))   # 152\n\n以降は、この呼び方で152件すべてを使う"
+  },
+  {
     "objectID": "tokyo-api.html#section-4",
     "href": "tokyo-api.html#section-4",
     "title": "東京都オープンデータAPI",
@@ -634,7 +648,7 @@
     "href": "tokyo-api.html#どんな形で増えた",
     "title": "東京都オープンデータAPI",
     "section": "どんな形で増えた？",
-    "text": "どんな形で増えた？\n\n\n最小 859,345人（1872年）から最大 14,099,993人（2023年）まで、152個の値が並んでいる\nデータの可視化の大原則：Always plot your data first.\n\n\n\n\n\n\n\n\n質問\n\n\n152年分の折れ線は、どんな形？ まっすぐ右肩上がりか、途中で減った時期があるか、手で描いて予想してみよう\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n右肩上がりだが、一直線ではない\n\n明治・大正はゆるやかに伸び、昭和で加速する\n1970年代から1990年代は、ほぼ横ばい\n\n深い谷が1つ\n\n\n\n\nコードを見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\ndf = pd.DataFrame(data[\"hits\"])\n\nplt.plot(df[\"西暦（年次）\"], df[\"東京都／人口\"] / 1e6)\nplt.title(\"Tokyo Population 1872-2023\")\nplt.xlabel(\"Year\")\nplt.ylabel(\"Population (million)\")\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.show()"
+    "text": "どんな形で増えた？\n\n\n最小 859,345人（1872年）から最大 14,099,993人（2023年）まで、152個の値が並んでいる\nデータの可視化の大原則：Always plot your data first.\n\n\n\n\n\n\n\n\n質問\n\n\n152年分の折れ線は、どんな形？ まっすぐ右肩上がりか、途中で減った時期があるか、手で描いて予想してみよう\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n右肩上がりだが、一直線ではない\n\n明治・大正はゆるやかに伸び、昭和で加速する\n1970年代から1990年代は、ほぼ横ばい\n\n深い谷が1つ\n\n\n\n\nコードを見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\ndf = pd.DataFrame(data[\"hits\"])\n\nplt.plot(df[\"西暦（年次）\"], df[\"東京都／人口\"] / 1e6)\nplt.title(\"Tokyo Population 1872-2023\")\nplt.xlabel(\"Year\")\nplt.ylabel(\"Population (million)\")\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.show()"
   },
   {
     "objectID": "tokyo-api.html#何があった",
@@ -697,7 +711,7 @@
     "href": "tokyo-api.html#演習東京一極集中はいつから",
     "title": "東京都オープンデータAPI",
     "section": "演習：東京一極集中はいつから？",
-    "text": "演習：東京一極集中はいつから？\n\n\n人口データの 「東京都／対全国比(%)」 を折れ線グラフに描き、日本の人口の 1割 を最初に超えた年を答えよ。\n\n\n人口データを取得し、DataFrameにして列名を確認\n対全国比の値は文字列。数値でない値の行を除いてから .astype(float) で数値化（増減率のときと同じ下ごしらえ）\n折れ線グラフに描き、10%を最初に超えた年を確認\n\n\n\n解答例を見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\ndf = pd.DataFrame(data[\"hits\"])\nclean = df[df[\"東京都／対全国比(%)\"] != \"\"]   # 2023年は値が空\nshares = clean[\"東京都／対全国比(%)\"].astype(float)\n\nover10 = clean[shares &gt;= 10]\nprint(f\"最初に10%を超えた年: {over10['西暦（年次）'].min()}年\")\n\nplt.plot(clean[\"西暦（年次）\"], shares)\nplt.title(\"Tokyo Share of Japan Population\")\nplt.xlabel(\"Year\")\nplt.ylabel(\"Share (%)\")\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n一極集中は戦前に始まっていた\n\n\n\n1872年の時点では全国の ごく一部\n最初に10%を超えたのは 1940年\n\n戦前にすでに「1割が東京」だった\n\n1945年に 急落（人口の谷と同じ理由）し、戦後に再び10%へ"
+    "text": "演習：東京一極集中はいつから？\n\n\n人口データの 「東京都／対全国比(%)」 を折れ線グラフに描き、日本の人口の 1割 を最初に超えた年を答えよ。\n\n\n人口データを取得し、DataFrameにして列名を確認\n対全国比の値は文字列。数値でない値の行を除いてから .astype(float) で数値化（増減率のときと同じ下ごしらえ）\n折れ線グラフに描き、10%を最初に超えた年を確認\n\n\n\n解答例を見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\ndf = pd.DataFrame(data[\"hits\"])\nclean = df[df[\"東京都／対全国比(%)\"] != \"\"]   # 2023年は値が空\nshares = clean[\"東京都／対全国比(%)\"].astype(float)\n\nover10 = clean[shares &gt;= 10]\nprint(f\"最初に10%を超えた年: {over10['西暦（年次）'].min()}年\")\n\nplt.plot(clean[\"西暦（年次）\"], shares)\nplt.title(\"Tokyo Share of Japan Population\")\nplt.xlabel(\"Year\")\nplt.ylabel(\"Share (%)\")\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n一極集中は戦前に始まっていた\n\n\n\n1872年の時点では全国の ごく一部\n最初に10%を超えたのは 1940年\n\n戦前にすでに「1割が東京」だった\n\n1945年に 急落（人口の谷と同じ理由）し、戦後に再び10%へ"
   },
   {
     "objectID": "tokyo-api.html#演習2つのデータセットを比較",
@@ -1313,21 +1327,21 @@
     "href": "pandas.html#matplotlibで棒グラフにする",
     "title": "Pandas入門",
     "section": "matplotlibで棒グラフにする",
-    "text": "matplotlibで棒グラフにする\n\n\ngroupby() で作った avg（Series）を棒グラフにする\nSeries を index と values に分けて matplotlib に渡す\n縦軸は ylim(0, 100) で0点〜満点に固定（棒グラフは0から見せる）\n\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\ndf[\"平均点\"] = df[subjects].mean(axis=1)\navg = df.groupby(\"クラス\")[\"平均点\"].mean()\n\nplt.bar(avg.index, avg.values)\nplt.xlabel(\"クラス\")\nplt.ylabel(\"平均点\")\nplt.title(\"クラスごとの平均点\")\nplt.ylim(0, 100)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPandasからmatplotlibへ\n\n\nSeries → index / values → matplotlib"
+    "text": "matplotlibで棒グラフにする\n\n\ngroupby() で作った avg（Series）を棒グラフにする\nSeries を index と values に分けて matplotlib に渡す\n縦軸は ylim(0, 100) で0点〜満点に固定（棒グラフは0から見せる）\n\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\ndf[\"平均点\"] = df[subjects].mean(axis=1)\navg = df.groupby(\"クラス\")[\"平均点\"].mean()\n\nplt.bar(avg.index, avg.values)\nplt.xlabel(\"クラス\")\nplt.ylabel(\"平均点\")\nplt.title(\"クラスごとの平均点\")\nplt.ylim(0, 100)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPandasからmatplotlibへ\n\n\nSeries → index / values → matplotlib"
   },
   {
     "objectID": "pandas.html#少し整える",
     "href": "pandas.html#少し整える",
     "title": "Pandas入門",
     "section": "少し整える",
-    "text": "少し整える\n\n\n色（color=）とグリッド（grid()）を足すと、比較しやすくなる\ngrid(axis=\"y\", ...) は横線だけを薄く引く\n\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\ndf[\"平均点\"] = df[subjects].mean(axis=1)\navg = df.groupby(\"クラス\")[\"平均点\"].mean()\n\nplt.bar(avg.index, avg.values, color=\"#2266CC\")\nplt.xlabel(\"クラス\")\nplt.ylabel(\"平均点\")\nplt.title(\"クラスごとの平均点\")\nplt.ylim(0, 100)\nplt.grid(axis=\"y\", linestyle=\"--\", alpha=0.5)\nplt.show()"
+    "text": "少し整える\n\n\n色（color=）とグリッド（grid()）を足すと、比較しやすくなる\ngrid(axis=\"y\", ...) は横線だけを薄く引く\n\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\ndf[\"平均点\"] = df[subjects].mean(axis=1)\navg = df.groupby(\"クラス\")[\"平均点\"].mean()\n\nplt.bar(avg.index, avg.values, color=\"#2266CC\")\nplt.xlabel(\"クラス\")\nplt.ylabel(\"平均点\")\nplt.title(\"クラスごとの平均点\")\nplt.ylim(0, 100)\nplt.grid(axis=\"y\", linestyle=\"--\", alpha=0.5)\nplt.show()"
   },
   {
     "objectID": "pandas.html#演習高得点者を可視化",
     "href": "pandas.html#演習高得点者を可視化",
     "title": "Pandas入門",
     "section": "演習：高得点者を可視化",
-    "text": "演習：高得点者を可視化\n\n\nstudents.csv の20人から4科目平均が80点以上の高得点者だけを抜き出し、棒グラフで比較せよ。\n\n\ndata/students.csv を読み込み、4科目の平均点の列を追加\n平均点が80点以上の生徒だけを条件抽出\n生徒名を横軸、平均点を縦軸に棒グラフを描く（y軸は 0〜100 に固定）\n\n\n\n解答例を見る\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\n\ndf[\"平均点\"] = df[subjects].mean(axis=1)\nhigh = df[df[\"平均点\"] &gt;= 80]\n\nplt.bar(high[\"名前\"], high[\"平均点\"], color=\"#2266CC\")\nplt.xlabel(\"名前\")\nplt.ylabel(\"平均点\")\nplt.title(\"平均点80点以上の生徒\")\nplt.ylim(0, 100)\nplt.grid(axis=\"y\", linestyle=\"--\", alpha=0.5)\nplt.show()"
+    "text": "演習：高得点者を可視化\n\n\nstudents.csv の20人から4科目平均が80点以上の高得点者だけを抜き出し、棒グラフで比較せよ。\n\n\ndata/students.csv を読み込み、4科目の平均点の列を追加\n平均点が80点以上の生徒だけを条件抽出\n生徒名を横軸、平均点を縦軸に棒グラフを描く（y軸は 0〜100 に固定）\n\n\n\n解答例を見る\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\ndf = pd.read_csv(\"data/students.csv\")\nsubjects = [\"現代文\", \"数学I\", \"英会話\", \"物理\"]\n\ndf[\"平均点\"] = df[subjects].mean(axis=1)\nhigh = df[df[\"平均点\"] &gt;= 80]\n\nplt.bar(high[\"名前\"], high[\"平均点\"], color=\"#2266CC\")\nplt.xlabel(\"名前\")\nplt.ylabel(\"平均点\")\nplt.title(\"平均点80点以上の生徒\")\nplt.ylim(0, 100)\nplt.grid(axis=\"y\", linestyle=\"--\", alpha=0.5)\nplt.show()"
   },
   {
     "objectID": "pandas.html#まとめ",
@@ -1342,6 +1356,20 @@
     "title": "Pandas入門",
     "section": "演習：実データで明治の東京 vs 21世紀の東京",
     "text": "演習：実データで明治の東京 vs 21世紀の東京\n\n\n気象庁が公開している東京150年分の年平均気温をCSVで読み込み、明治の東京と21世紀の東京は平均で何度ちがうのかを自分のコードで確かめよ。\n\n\ntokyo_temp_annual.csv をダウンロードして data フォルダに置く\npd.read_csv() で読み込み、columns で列名を確認\n条件抽出で 明治（1911年以前） と 21世紀（2000年以降） の行に分ける\nそれぞれの気温の平均を比較（差分値も表示）\n\n\n\n解答例を見る\nimport pandas as pd\n\ndf_temp = pd.read_csv(\"data/tokyo_temp_annual.csv\")\nprint(df_temp.columns)  # (1) 列名を確認 → year と temp\n\nmeiji  = df_temp[df_temp[\"year\"] &lt;= 1911]\nrecent = df_temp[df_temp[\"year\"] &gt;= 2000]\n\nmeiji_avg  = meiji[\"temp\"].mean()\nrecent_avg = recent[\"temp\"].mean()\nprint(f\"明治の東京   : {meiji_avg:.1f} ℃\")\nprint(f\"21世紀の東京 : {recent_avg:.1f} ℃\")\nprint(f\"差           : {recent_avg - meiji_avg:.1f} ℃\")\n\n\n\n\n\n\n\n\n\n列名で読み書きできる強さ\n\n\n\n150行のデータでも、絞り込み1行＋平均1行で答えが出る\nNumPyの「何列目が年だっけ？」が、Pandasでは 列名 で済む"
+  },
+  {
+    "objectID": "nicegui.html#preview",
+    "href": "nicegui.html#preview",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "財布に500円。何が食べられる？",
+    "text": "財布に500円。何が食べられる？\n\n\n\n予算を入力\n\n\n\n\n料理を選ぶ\n\n\n\n\n詳細を読む\n\n\n\n\n\n動かしてみる（main.py）　予算を入れ直さずに別の料理と比べられる？"
+  },
+  {
+    "objectID": "nicegui.html#guide",
+    "href": "nicegui.html#guide",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作りたい機能から探す",
+    "text": "作りたい機能から探す\n\n\n\n\nやりたいこと\nコードと解説\n\n\n\n\n便利な機能を足す\nレシピ一覧・抽選・タイマー・表の検索\n\n\nまず動かす\n起動と停止・クリックで関数を呼ぶ\n\n\n画面を組む\n縦・横・カード・色と文字・画面切り替え\n\n\n入力を受け取る\nパーツ早見表・空欄の確認・選択と同時に計算\n\n\n一覧を作る\n追加と削除・絞り込み・行ごとのボタン\n\n\n操作をつなぐ\n状態の管理・学食アプリ全体・動作確認\n\n\n自分の企画に応用する\n診断・課題管理・最終課題のAPIと接続"
   },
   {
     "objectID": "nicegui.html#section",
@@ -1400,6 +1428,13 @@
     "text": "MVP（Minimum Viable Product）\n\n\nMVP：最小の手間で、利用者について確かな学びをいちばん多く得られる版\n\n機能を減らすこと自体が目的ではない（目的は学ぶこと）\n\nZappos の写真のページも MVP\n\n\n言葉を作ったのは Frank Robinson。Ries が広めた（定義は Ries のブログ記事 Minimum Viable Product: a guide から）"
   },
   {
+    "objectID": "nicegui.html#作る測る学ぶを速く繰り返す",
+    "href": "nicegui.html#作る測る学ぶを速く繰り返す",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作る・測る・学ぶを速く繰り返す",
+    "text": "作る・測る・学ぶを速く繰り返す\n\n\n\n1周が小さいほど、外れに早く気づく\n\n封筒詰め：1通ずつ仕上げる\nZappos：倉庫の代わりに写真のページ"
+  },
+  {
     "objectID": "nicegui.html#y-combinator",
     "href": "nicegui.html#y-combinator",
     "title": "NiceGUIで作るSPAモック",
@@ -1449,6 +1484,13 @@
     "text": "Hello World\n\n\n\nfrom nicegui import ui\n\nui.label(\"Hello, NiceGUI!\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n実行するとブラウザが開く。開かないときは、ターミナルに表示されたURLをCtrl+クリック\n\nNiceGUI ready to go on http://127.0.0.1:8080\n\nui.label(text)：文字列を表示\nui.run(host=\"127.0.0.1\")：NiceGUIを起動\n\nUIパーツをすべて書いた いちばん最後に1回だけ 書く\nhost は、自分のPCからだけ開けるようにする指定"
   },
   {
+    "objectID": "nicegui.html#peek-auto-reload",
+    "href": "nicegui.html#peek-auto-reload",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "オートリロード（Auto-Reload）",
+    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加したUIパーツは消える\n\n\n\n\n\n\n\n\n\nおかしいと思ったら\n\n\n次の順に試す\n\nターミナルにエラーが出ていれば、コードを直して保存（画面も自動で戻る）\nブラウザをリロード（F5）\nサーバーを再起動（ターミナルで Ctrl + C を押し、もう一度実行）"
+  },
+  {
     "objectID": "nicegui.html#オートリロードがうまくいかないとき",
     "href": "nicegui.html#オートリロードがうまくいかないとき",
     "title": "NiceGUIで作るSPAモック",
@@ -1461,6 +1503,13 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "ボタンとコールバック関数",
     "text": "ボタンとコールバック関数\n\n\nコールバック関数（callback function）：ボタン操作で呼ばれる関数\nui.button() の on_click に関数を渡して登録する\n\n\n\nfrom nicegui import ui\n\ndef say_hi():\n    ui.notify(\"Hi!\")\n\nui.button(\"Click me\", on_click=say_hi)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\nボタンを押すと say_hi が呼ばれ、ui.notify() が画面下に通知を出す"
+  },
+  {
+    "objectID": "nicegui.html#peek-on-click",
+    "href": "nicegui.html#peek-on-click",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "【注意】on_click には関数そのものを渡す",
+    "text": "【注意】on_click には関数そのものを渡す\n\n\n\n\n書き方\n渡されるもの\n\n\n\n\non_click=say_hi\n関数そのもの\n\n\non_click=say_hi()\nその場で関数を実行した戻り値\n\n\n\n\n\n\n\n\n\n\nsay_hi() と書いてはいけない\n\n\non_click=say_hi と、カッコを付けずに 渡す"
   },
   {
     "objectID": "nicegui.html#ボタンを押したとき内部ではこうなっている",
@@ -1596,6 +1645,55 @@
     "text": "幅・高さ・配置のクラス\n\n\n\n\n\n\n\n\n分類\nクラスと意味\n\n\n\n\n幅\nw-full：親要素の幅いっぱい\n\n\n高さ\nh-screen：表示領域と同じ高さ ／ min-h-screen：最低でも表示領域と同じ高さ\n\n\n中央配置\nitems-center：並ぶ方向と直角に中央揃え ／ justify-center：並ぶ方向に中央揃え\n\n\n方向つき余白\nmt-4：上 ／ mb-4：下 ／ ml-4：左 ／ mr-4：右の外側余白\n\n\n\n\nui.column() なら、items-center は左右の中央、justify-center は上下の中央に揃える"
   },
   {
+    "objectID": "nicegui.html#section-3",
+    "href": "nicegui.html#section-3",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "入力に応じて表示を変える"
+  },
+  {
+    "objectID": "nicegui.html#controls",
+    "href": "nicegui.html#controls",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "入力に合うパーツを選ぶ",
+    "text": "入力に合うパーツを選ぶ\n\n\n\n\n\n入れてほしいもの\n書き方\n.value の例\n\n\n\n\n検索語\nui.input(\"料理名\")\n\"カレー\"\n\n\n長い感想\nui.textarea(\"感想\")\n\"また食べたい\"\n\n\n数量・金額\nui.number(\"予算\", value=500)\n500\n\n\n候補から1つ\nui.radio([\"学食\", \"売店\"])\n\"学食\"\n\n\n長いリストから1つ\nui.select([\"月\", \"火\", \"水\", \"木\", \"金\"])\n\"水\"\n\n\n条件のオン・オフ\nui.checkbox(\"学割あり\")\nTrue / False\n\n\n\n\n\nvalue= で初期値を指定。ui.number の空欄や ui.radio の未選択は None\n\n公式の使用例と引数一覧（Controls）"
+  },
+  {
+    "objectID": "nicegui.html#update-label",
+    "href": "nicegui.html#update-label",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "結果を同じ場所に出す",
+    "text": "結果を同じ場所に出す\n\n\n\nfrom nicegui import ui\n\ndef calculate():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        result.set_text(\"予算を0円以上で入力してください\")\n    elif limit &lt; 350:\n        result.set_text(f\"あと{350 - limit:g}円必要です\")\n    else:\n        result.set_text(f\"残りは{limit - 350:g}円です\")\n\nbudget = ui.number(\"予算（円）\", value=500)\nui.button(\"350円のうどんを買ったら？\", on_click=calculate)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")\n\n\nset_text でラベルの中身を交換。:g は 150.0 を 150 と表示する書式"
+  },
+  {
+    "objectID": "nicegui.html#tweak-空欄と0円は同じ",
+    "href": "nicegui.html#tweak-空欄と0円は同じ",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 空欄と0円は同じ？",
+    "text": "Tweak 空欄と0円は同じ？\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\n残金計算で空欄、0、350を試せ\nどの分岐に入る？\n\n\nlimit is None を not limit に変更せよ\nどの入力で結果が変わる？\n\n\nelse の result.set_text を ui.label に変え、500円で再計算せよ\n結果の数は？\n\n\n\n\n\n\n結果を確認\n\n空欄は入力を促し、0円なら350円不足、350円なら残り0円。not limit では0も空欄扱いになる。ui.label は呼ぶたびに新しい表示欄を作る"
+  },
+  {
+    "objectID": "nicegui.html#change",
+    "href": "nicegui.html#change",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "選んだ瞬間に合計を変える",
+    "text": "選んだ瞬間に合計を変える\n\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    result.set_text(f\"合計 {total}円\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")\n\nlist(prices) は料理名のリスト。値の変更時は on_change で再計算"
+  },
+  {
+    "objectID": "nicegui.html#演習予算内の注文か判定する",
+    "href": "nicegui.html#演習予算内の注文か判定する",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "演習：予算内の注文か判定する",
+    "text": "演習：予算内の注文か判定する\n\n\n注文画面に予算の入力欄を加え、注文か予算が変わるたびに合計と「予算内」「予算オーバー」のどちらかを表示せよ。\n\n\n予算の初期値は500円、空欄や負の値なら入力を促す表示\nカレーを選び、大盛りのオン・オフで判定を確認\n大盛りのまま予算を600円に変更し、予算ちょうどのときの判定を確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        status = \"予算を0円以上で入力してください\"\n    elif total &lt;= limit:\n        status = \"予算内\"\n    else:\n        status = \"予算オーバー\"\n    result.set_text(f\"合計 {total}円　{status}\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nbudget = ui.number(\"予算（円）\", value=500, on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#state",
+    "href": "nicegui.html#state",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "何を残して、何を消す？",
+    "text": "何を残して、何を消す？\n\n状態（state）は、次の操作でも使う値。注文画面なら、選んだ料理と大盛りの有無\n\n\n\nやりたいこと\n操作\n残るもの\n\n\n\n\n合計を直す\nresult.set_text(\"合計 450円\")\nラベルの位置や見た目\n\n\n予算を初期値に戻す\nbudget.set_value(500)\n入力欄そのもの\n\n\n注文画面を隠す\norder.set_visibility(False)\n中のパーツと入力値\n\n\n一覧を作り直す\ncontent.clear()\n空のコンテナ\n\n\n\n\n\n\n\n\n\n\n入力欄まで消えたら\n\n\nwith content: の範囲を確認。検索欄と検索ボタンは外に置き、検索結果だけを中に置く"
+  },
+  {
     "objectID": "nicegui.html#peek-input-form",
     "href": "nicegui.html#peek-input-form",
     "title": "NiceGUIで作るSPAモック",
@@ -1636,6 +1734,230 @@
     "title": "NiceGUIで作るSPAモック",
     "section": "Tweak 画面を増やす",
     "text": "Tweak 画面を増やす\n\n対象：画面を切り替える のコード\n\n\n\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\n最後から2行目を消せ\n起動直後の表示は？\n\n\n一覧に「ホームへ」ボタンを付けよ\nshow_home の中身は？\n\n\n3つ目の画面 add_screen を足せ\nshow_home と show_list に足す行は？\n\n\n\n\n\n\n結果を確認\n\nlist_screen.set_visibility(False) を消すと、ホームと一覧が両方表示される。show_home は、show_list の True と False を入れ替えたもの。画面を足すと、show_home と show_list に add_screen.set_visibility(False) が要る\n\n\n\n解答例を表示\nfrom nicegui import ui\n\n\ndef show_home():\n    home_screen.set_visibility(True)\n    list_screen.set_visibility(False)\n    add_screen.set_visibility(False)\n\n\ndef show_list():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(True)\n    add_screen.set_visibility(False)\n\n\ndef show_add():\n    home_screen.set_visibility(False)\n    list_screen.set_visibility(False)\n    add_screen.set_visibility(True)\n\n\nwith ui.column() as home_screen:\n    ui.label(\"ホーム\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nwith ui.column() as list_screen:\n    ui.label(\"一覧\")\n    ui.button(\"追加へ\", on_click=show_add)\n    ui.button(\"ホームへ\", on_click=show_home)\n\nwith ui.column() as add_screen:\n    ui.label(\"追加\")\n    ui.button(\"一覧へ\", on_click=show_list)\n\nshow_home()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#section-4",
+    "href": "nicegui.html#section-4",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "学食のメニューを探す"
+  },
+  {
+    "objectID": "nicegui.html#actions",
+    "href": "nicegui.html#actions",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "ワイヤーフレームから関数を決める",
+    "text": "ワイヤーフレームから関数を決める\n\n\n\n\n今いる画面\n操作\n読む値\n書き換える場所\n移動先\n\n\n\n\n予算\n探す\n予算の入力値\n見出しと料理のカード\n一覧\n\n\n一覧\n詳細\n押したカードの料理\n料理名、値段、説明\n詳細\n\n\n詳細\n一覧に戻る\nなし\nなし\n一覧\n\n\n一覧\n予算を変える\nなし\nなし\n予算\n\n\n\n\n\n\n\n\n\n\n質問\n\n\n「探す」と「一覧に戻る」は移動先が同じ。どちらも検索からやり直す必要がある？"
+  },
+  {
+    "objectID": "nicegui.html#filter-menu",
+    "href": "nicegui.html#filter-menu",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "予算内の料理だけを並べる",
+    "text": "予算内の料理だけを並べる\n\nfrom nicegui import ui\n\ndef search():\n    content.clear()\n    with content:\n        for name, price in prices.items():\n            if price &lt;= budget.value:\n                ui.label(f\"{name}　{price}円\")\n\nprices = {\"きつねうどん\": 350, \"チキンカレー\": 500, \"焼き魚定食\": 620}\nbudget = ui.select([300, 350, 500, 700], label=\"予算（円）\", value=500)\nui.button(\"探す\", on_click=search)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\nprices.items() から料理名と価格を順に取り出す。700円の次に350円で再検索"
+  },
+  {
+    "objectID": "nicegui.html#tweak-何も出ないのは故障",
+    "href": "nicegui.html#tweak-何も出ないのは故障",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "Tweak 何も出ないのは故障？",
+    "text": "Tweak 何も出ないのは故障？\n\n対象：予算内の料理だけを並べる\n\n\n\n\n\n\n\n\nやってみる\nヒント\n\n\n\n\n300円を選んで「探す」を押せ\n押す前との違いは分かる？\n\n\n表示した料理の件数を数えよ\nループ前に count = 0、表示のたびに count += 1\n\n\n0件なら「該当なし」と表示せよ\nif count == 0: をどの深さに置く？\n\n\n\n\n\n\n判定の位置を確認\n\nwith content: の中、for と同じ深さでループの後に判定する。最初の料理が予算を超えても、次の料理は予算内かもしれない"
+  },
+  {
+    "objectID": "nicegui.html#card-button",
+    "href": "nicegui.html#card-button",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "押したカードの料理名を表示する",
+    "text": "押したカードの料理名を表示する\n\nfrom nicegui import ui\n\ndef add_card(name):\n    def show_detail():\n        result.set_text(name)\n\n    with ui.card():\n        ui.label(name)\n        ui.button(\"詳細\", on_click=show_detail)\n\nwith ui.row():\n    for dish in [\"きつねうどん\", \"チキンカレー\", \"焼き魚定食\"]:\n        add_card(dish)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#closure",
+    "href": "nicegui.html#closure",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "どのボタンからも最後の料理が出るのはなぜ？",
+    "text": "どのボタンからも最後の料理が出るのはなぜ？\n\n\n\nfor の変数 dish は周回ごとに上書きされる。関数が dish を直接読むと、クリック時には最後の料理になっている\nカードを作る関数を呼ぶたびに、そのときの name を使う show_detail ができる。外側の関数が終わっても内側の関数は name を参照できる（クロージャ、closure）"
+  },
+  {
+    "objectID": "nicegui.html#料理の情報をまとめて渡す",
+    "href": "nicegui.html#料理の情報をまとめて渡す",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "料理の情報をまとめて渡す",
+    "text": "料理の情報をまとめて渡す\n\n詳細には説明も必要。料理ごとに辞書を作り、add_card(item) に辞書ごと渡す\n\n\n\nitem のキー\n例\n使う場所\n\n\n\n\nid\n2\n同じ名前の料理も区別できる番号\n\n\nname\n\"チキンカレー\"\n一覧と詳細の料理名\n\n\nprice\n500\n予算との比較、値段の表示\n\n\nmessage\n\"中辛。サラダ付き\"\n詳細の説明文\n\n\n\n\n値段は数値で持ち、表示するときに「円」を付ける。\"500円\" のままでは予算の数値と比較できない"
+  },
+  {
+    "objectID": "nicegui.html#menu-app",
+    "href": "nicegui.html#menu-app",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "予算・一覧・詳細をつなぐ",
+    "text": "予算・一覧・詳細をつなぐ\n\n下のコード全体を main.py に保存し、ターミナルから起動する\n\n\n\n関数\n役割\n\n\n\n\nshow_screen\n指定した名前の画面だけを表示\n\n\nsearch\n入力を確認し、一覧を作り直してから表示\n\n\nadd_card\n料理のカードを作り、その料理用の show_result を登録\n\n\nshow_result\n詳細のラベルを書き換えてから表示\n\n\nshow_main\n作っておいた一覧を再表示\n\n\n\n\n\n学食アプリの main.py を表示\nfrom nicegui import ui\n\nitems = [\n    {\"id\": 1, \"name\": \"きつねうどん\", \"price\": 350, \"message\": \"甘いお揚げとねぎ入り\"},\n    {\"id\": 2, \"name\": \"チキンカレー\", \"price\": 500, \"message\": \"中辛。サラダ付き\"},\n    {\"id\": 3, \"name\": \"焼き魚定食\", \"price\": 620, \"message\": \"小鉢とみそ汁付き\"},\n]\n\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\n\ndef show_top():\n    show_screen(\"top\")\n\n\ndef show_main():\n    show_screen(\"main\")\n\n\ndef add_card(item):\n    def show_result():\n        title.set_text(item[\"name\"])\n        price.set_text(f\"{item['price']}円\")\n        message.set_text(item[\"message\"])\n        show_screen(\"result\")\n\n    with ui.card().classes(\"w-full gap-2\"):\n        ui.label(item[\"name\"]).classes(\"text-lg font-bold\")\n        with ui.row().classes(\"w-full items-center justify-between\"):\n            ui.label(f\"{item['price']}円\")\n            ui.button(\"詳細\", on_click=show_result, color=\"teal\")\n\n\ndef search():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        ui.notify(\"予算を0円以上で入力してください\")\n        return\n\n    content.clear()\n    count = 0\n    with content:\n        for item in items:\n            if item[\"price\"] &lt;= limit:\n                add_card(item)\n                count += 1\n        if count == 0:\n            ui.label(\"該当なし。予算を上げてみてください\")\n    heading.set_text(f\"{limit:g}円以内のメニュー（{count}件）\")\n    show_main()\n\n\nwith ui.column().classes(\"w-full max-w-sm\") as top_screen:\n    ui.label(\"今日の学食\").classes(\"text-2xl font-bold text-teal-700\")\n    budget = ui.number(\"予算（円）\", value=500).classes(\"w-full\")\n    ui.button(\"メニューを探す\", on_click=search, color=\"teal\")\n\nwith ui.column().classes(\"w-full max-w-sm\") as main_screen:\n    heading = ui.label().classes(\"text-xl font-bold text-teal-700\")\n    content = ui.column().classes(\"w-full\")\n    ui.button(\"予算を変える\", on_click=show_top)\n\nwith ui.column().classes(\"w-full max-w-sm\") as result_screen:\n    title = ui.label().classes(\"text-2xl font-bold text-teal-700\")\n    price = ui.label().classes(\"text-lg font-bold\")\n    message = ui.label()\n    ui.button(\"一覧に戻る\", on_click=show_main)\n\nshow_top()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#画面の幅とボタンの位置をそろえる",
+    "href": "nicegui.html#画面の幅とボタンの位置をそろえる",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "画面の幅とボタンの位置をそろえる",
+    "text": "画面の幅とボタンの位置をそろえる\n\n\n\n\n\n\n\n\n\n場所\nクラス\n効果\n\n\n\n\n一覧画面\nw-full max-w-sm\n狭い画面では幅いっぱい。広い画面では最大幅を制限\n\n\n一覧の箱とカード\nw-full\n親の幅いっぱいに広げる\n\n\n値段とボタンの行\nw-full justify-between\n行の余った幅を値段とボタンの間に配分\n\n\n同じ行\nitems-center\n値段とボタンの上下の中心をそろえる\n\n\n\n\n学食アプリの値段とボタンを囲む ui.row() から w-full を外し、位置を比べよ。"
+  },
+  {
+    "objectID": "nicegui.html#checks",
+    "href": "nicegui.html#checks",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "もう一度操作して確かめる",
+    "text": "もう一度操作して確かめる\n\n対象：学食アプリ\n\n\n\n\n\n\n\n操作\n確かめること\n\n\n\n\n空欄で検索\n入力を促す通知が出て、予算の画面に残る\n\n\n0円で検索\n0件と表示され、予算を変えられる\n\n\n500円で検索\nちょうど500円のカレーも選べる\n\n\nカレーの詳細 → 戻る → うどんの詳細\n説明も値段も、うどんのものに変わる\n\n\n戻る → 予算を変える\n入力欄に500が残っている\n\n\n350円で再検索\nうどんだけが残り、前のカードと重複しない\n\n\n\n\n戻るときは表示の切り替えだけ。探し直すときは古い結果を消してから作り直す"
+  },
+  {
+    "objectID": "nicegui.html#adapt",
+    "href": "nicegui.html#adapt",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "別のアプリに置き換えるなら",
+    "text": "別のアプリに置き換えるなら\n\n\n\n\n\n\n\n\n\n\nアプリ\n入力\n残しておく状態\n結果の出し方\n\n\n\n\n時間割\nui.select で曜日\n選んだ曜日と授業一覧\n授業ごとのボタンで教室と持ち物を表示\n\n\n診断\nui.radio で回答\n各質問の回答\n回答の組み合わせで結果文を選択\n\n\n課題管理\nui.input で課題名\n課題のリスト\n未完了の課題だけを表示\n\n\n\n\n自分のワイヤーフレームから、操作と移動先の表を作り、戻ったときに残す値と、やり直すときに消す値を区別せよ。"
+  },
+  {
+    "objectID": "nicegui.html#diagnosis",
+    "href": "nicegui.html#diagnosis",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "診断で未回答を見逃さない",
+    "text": "診断で未回答を見逃さない\n\nfrom nicegui import ui\n\ndef recommend():\n    if taste.value is None or hurry.value is None:\n        result.set_text(\"両方の質問に答えてください\")\n    elif hurry.value == \"はい\":\n        result.set_text(\"きつねうどん\")\n    elif taste.value == \"辛いもの\":\n        result.set_text(\"チキンカレー\")\n    else:\n        result.set_text(\"焼き魚定食\")\n\nui.label(\"今の気分は？\")\ntaste = ui.radio([\"辛いもの\", \"あっさり\"])\nui.label(\"急いでいる？\")\nhurry = ui.radio([\"はい\", \"いいえ\"])\nui.button(\"おすすめを見る\", on_click=recommend)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#tasks",
+    "href": "nicegui.html#tasks",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "入力した項目をリストに残す",
+    "text": "入力した項目をリストに残す\n\n\n\nfrom nicegui import ui\n\ndef add_task():\n    name = field.value.strip()\n    if not name:\n        ui.notify(\"課題名を入力してください\")\n        return\n    tasks.append(name)\n    field.set_value(\"\")\n    content.clear()\n    with content:\n        for task in tasks:\n            ui.label(task)\n\ntasks = []\nfield = ui.input(\"課題名\")\nui.button(\"追加\", on_click=add_task)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\nstrip() で前後の空白を除く。clear() で表示を消しても tasks は残る。サーバーを再起動すると空に戻る"
+  },
+  {
+    "objectID": "nicegui.html#section-5",
+    "href": "nicegui.html#section-5",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "",
+    "text": "アプリ制作のレシピ"
+  },
+  {
+    "objectID": "nicegui.html#recipes",
+    "href": "nicegui.html#recipes",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "作りたい機能を選ぶ",
+    "text": "作りたい機能を選ぶ\n\n各レシピはコード全体を main.py に貼り、ターミナルから起動して試す\n\n\n\nやりたいこと\nレシピ\n\n\n\n\n見せ方を変える\nヒント・タブ・画像の切り替え\n\n\n入力してもらう\nスライダー・カレンダー・星の評価・レビュー演習\n\n\n操作を受け付ける\nEnterキー・ボタンの有効化・確認ダイアログ\n\n\nクイズやゲームを作る\n重複なしの抽選・タイマー・進捗バー・得点とリセット\n\n\n結果を活用する\n表の検索・ダウンロード\n\n\n\n\n組み合わせるときは from nicegui import ui を先頭、ui.run(...) を末尾に各1回。変数名や関数名が重なったら、呼び出す側も含めて変更"
+  },
+  {
+    "objectID": "nicegui.html#recipe-hint",
+    "href": "nicegui.html#recipe-hint",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "必要なときだけヒントを開く",
+    "text": "必要なときだけヒントを開く\n\n\n\nfrom nicegui import ui\n\nui.label(\"Q. 2進数の101は10進数でいくつ？\")\nwith ui.expansion(\"ヒント\"):\n    ui.label(\"右から1、2、4の位\")\nwith ui.expansion(\"答えと解説\"):\n    ui.label(\"4 + 0 + 1 で5\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.expansion は開閉できる箱。解説やよくある質問にも使える"
+  },
+  {
+    "objectID": "nicegui.html#recipe-tabs",
+    "href": "nicegui.html#recipe-tabs",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "曜日をタブで切り替える",
+    "text": "曜日をタブで切り替える\n\n\n\nfrom nicegui import ui\n\nwith ui.tabs() as days:\n    mon = ui.tab(\"月曜\")\n    tue = ui.tab(\"火曜\")\n\nwith ui.tab_panels(days, value=mon):\n    with ui.tab_panel(mon):\n        ui.label(\"1限　英語\")\n    with ui.tab_panel(tue):\n        ui.label(\"2限　情報処理\")\n        ui.label(\"3限　統計学\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.tab が見出し、ui.tab_panel が中身。value=mon が最初に開くタブ（tab）"
+  },
+  {
+    "objectID": "nicegui.html#recipe-photo",
+    "href": "nicegui.html#recipe-photo",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "選んだ画面の見本を表示する",
+    "text": "選んだ画面の見本を表示する\n\n\n\nfrom nicegui import ui\n\ndef change():\n    picture.set_source(files[choice.value])\n\nfiles = {\"予算\": \"budget.png\",\n         \"詳細\": \"dish.png\"}\nchoice = ui.radio(list(files), value=\"予算\",\n                  on_change=change)\npicture = ui.image(files[\"予算\"])\npicture.classes(\"w-48\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nbudget.png と dish.png を保存し、main.py と同じフォルダに置く\nset_source で画像を交換。自分の写真を使うなら辞書のファイル名も変更"
+  },
+  {
+    "objectID": "nicegui.html#recipe-slider",
+    "href": "nicegui.html#recipe-slider",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "スライダーで人数を決めて割り勘する",
+    "text": "スライダーで人数を決めて割り勘する\n\n\n\nimport math\nfrom nicegui import ui\n\ndef split():\n    n = people.value\n    share = math.ceil(3000 / n)\n    result.set_text(f\"{n}人なら1人{share}円\")\n\nui.label(\"部屋代 3000円\")\npeople = ui.slider(min=1, max=10, value=4,\n                   on_change=split)\nresult = ui.label()\nsplit()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nつまみをドラッグ。0人で割らないように最小値は1。math.ceil は端数を切り上げる。7人だと合計はいくら余る？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-date",
+    "href": "nicegui.html#recipe-date",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "カレンダーで締切日を選ぶ",
+    "text": "カレンダーで締切日を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef update():\n    if day.value is None:\n        result.set_text(\"締切は未定\")\n    else:\n        result.set_text(f\"締切：{day.value}\")\n\nresult = ui.label(\"締切は未定\")\nday = ui.date(on_change=update)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nday.value は \"2026-04-15\" のような文字列。同じ日をもう一度押して選択を解除すると None"
+  },
+  {
+    "objectID": "nicegui.html#recipe-stars",
+    "href": "nicegui.html#recipe-stars",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "星で満足度を選ぶ",
+    "text": "星で満足度を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef rate():\n    if stars.value:\n        result.set_text(f\"評価は星{stars.value}つ\")\n    else:\n        result.set_text(\"未評価\")\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0,\n                  on_change=rate)\nresult = ui.label(\"未評価\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n星の数は stars.value。映画や本のレビューにも使える。max を変えるとどうなる？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-enter",
+    "href": "nicegui.html#recipe-enter",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "英単語をEnterキーで投稿する",
+    "text": "英単語をEnterキーで投稿する\n\n\n\nfrom nicegui import ui\n\ndef post():\n    text = field.value.strip()\n    if not text:\n        ui.notify(\"英単語を入力してください\")\n        return\n    with timeline:\n        ui.chat_message(text, sent=True)\n    field.set_value(\"\")\n\nfield = ui.input(\"英単語\")\nfield.on(\"keydown.enter\", post)\nui.button(\"投稿\", on_click=post)\ntimeline = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n英字入力で試す。日本語では変換確定のEnterでも投稿されるので、投稿ボタンだけにするとよい"
+  },
+  {
+    "objectID": "nicegui.html#recipe-enable",
+    "href": "nicegui.html#recipe-enable",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "確認するまで提出ボタンを押せなくする",
+    "text": "確認するまで提出ボタンを押せなくする\n\n\n\nfrom nicegui import ui\n\ndef update():\n    submit.set_enabled(checked.value)\n\ndef send():\n    ui.notify(\"提出しました\")\n\nchecked = ui.checkbox(\"内容を確認した\",\n                      on_change=update)\nsubmit = ui.button(\"提出\", on_click=send)\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n最初の update() でボタンを無効にする。チェックを外すとどうなる？"
+  },
+  {
+    "objectID": "nicegui.html#recipe-confirm",
+    "href": "nicegui.html#recipe-confirm",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "削除する前に確認する",
+    "text": "削除する前に確認する\n\n\n\nfrom nicegui import ui\n\ndef erase():\n    memo.set_value(\"\")\n    dialog.close()\n\nmemo = ui.textarea(\"下書き\")\nwith ui.dialog() as dialog:\n    with ui.card():\n        ui.label(\"下書きを消しますか？\")\n        with ui.row():\n            ui.button(\"戻る\",\n                      on_click=dialog.close)\n            ui.button(\"消す\", on_click=erase)\n\nui.button(\"削除\", on_click=dialog.open)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nダイアログ（dialog）を開いた時点では下書きを残す。「消す」を選んだ場合だけ erase を実行"
+  },
+  {
+    "objectID": "nicegui.html#recipe-draw",
+    "href": "nicegui.html#recipe-draw",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "抽選で当たった人を候補から外す",
+    "text": "抽選で当たった人を候補から外す\n\n\n\nimport random\nfrom nicegui import ui\n\ndef draw():\n    name = random.choice(names)\n    names.remove(name)\n    result.set_text(f\"次は{name}さん\")\n    if not names:\n        button.disable()\n\nnames = [\"青木\", \"石井\", \"上田\"]\nresult = ui.label(\"発表順を決めよう\")\nbutton = ui.button(\"抽選\", on_click=draw)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nrandom.choice はリストから1つ選ぶ。全員が出たらボタンを無効にする。名前が同じ人は番号で区別"
+  },
+  {
+    "objectID": "nicegui.html#recipe-timer",
+    "href": "nicegui.html#recipe-timer",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "少し待ってから答えを出す",
+    "text": "少し待ってから答えを出す\n\n\n\nfrom nicegui import ui\n\ndef reveal():\n    answer.set_text(\"答えは library\")\n    start.enable()\n\ndef ask():\n    answer.set_text(\"図書館を英語で言うと？\")\n    start.disable()\n    ui.timer(3, reveal, once=True)\n\nanswer = ui.label()\nstart = ui.button(\"出題\", on_click=ask)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nonce=True なら3秒後に1回だけ実行。待っている間は再出題を防ぐ。time.sleep で画面の処理を止めずに済む"
+  },
+  {
+    "objectID": "nicegui.html#recipe-progress",
+    "href": "nicegui.html#recipe-progress",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "クイズの残りの問題数を表示する",
+    "text": "クイズの残りの問題数を表示する\n\n\n\nfrom nicegui import ui\n\ndef update():\n    done = 0\n    for question in questions:\n        if question.value is not None:\n            done += 1\n    bar.set_value(done / len(questions))\n    n = len(questions) - done\n    left.set_text(f\"残り{n}問\")\n\nquestions = []\nfor text in [\"1 + 1 は？\", \"2 × 2 は？\"]:\n    ui.label(text)\n    q = ui.radio([2, 4], on_change=update)\n    questions.append(q)\nbar = ui.linear_progress(show_value=False)\nleft = ui.label()\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n進捗バー（progress bar）に渡す値は0〜1。回答を変えても二重に数えないように、毎回数え直す"
+  },
+  {
+    "objectID": "nicegui.html#recipe-counter",
+    "href": "nicegui.html#recipe-counter",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "得点を増やす・最初からやり直す",
+    "text": "得点を増やす・最初からやり直す\n\n\n\nfrom nicegui import ui\n\ndef add():\n    game[\"score\"] += 10\n    score.set_text(f\"{game['score']}点\")\n\ndef reset():\n    game[\"score\"] = 0\n    score.set_text(\"0点\")\n\ngame = {\"score\": 0}\nscore = ui.label().classes(\"text-3xl\")\nwith ui.row():\n    ui.button(\"正解\", on_click=add)\n    ui.button(\"最初から\", on_click=reset)\nreset()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n計算には辞書の数値を使う。やり直すときは表示と数値の両方を戻す"
+  },
+  {
+    "objectID": "nicegui.html#recipe-table",
+    "href": "nicegui.html#recipe-table",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "教室名や科目名で表を検索する",
+    "text": "教室名や科目名で表を検索する\n\n\n\nfrom nicegui import ui\n\ndef search():\n    table.set_filter(word.value)\n\nrows = [\n    {\"科目\": \"英語\", \"教室\": \"A101\"},\n    {\"科目\": \"統計学\", \"教室\": \"B203\"},\n    {\"科目\": \"情報処理\", \"教室\": \"A102\"},\n]\nword = ui.input(\"科目・教室\", on_change=search)\ntable = ui.table(rows=rows, row_key=\"科目\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n辞書のキーが列名になる。row_key は各行を区別できる列。A1 と入力してから消してみよう"
+  },
+  {
+    "objectID": "nicegui.html#recipe-save",
+    "href": "nicegui.html#recipe-save",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "書いたメモをファイルで持ち帰る",
+    "text": "書いたメモをファイルで持ち帰る\n\n\n\nfrom nicegui import ui\n\ndef save():\n    text = memo.value\n    if not text.strip():\n        ui.notify(\"メモが空です\")\n        return\n    ui.download.content(text, \"memo.txt\")\n\nmemo = ui.textarea(\"今日の振り返り\")\nui.button(\"保存\", on_click=save)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nブラウザからテキストファイルをダウンロードする。改行を含むメモを書いて、保存先のファイルを開いてみよう"
+  },
+  {
+    "objectID": "nicegui.html#recipe-combo",
+    "href": "nicegui.html#recipe-combo",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "演習：星を選んでレビューを送る",
+    "text": "演習：星を選んでレビューを送る\n\n\n星の評価とボタンの有効化を組み合わせ、星を選ぶと送信できるレビュー画面のモックを作れ。\n\n\n初期状態は未評価、送信ボタンは無効\n星を選んだらボタンを有効化\n送信時に選んだ星の数を通知し、星とボタンを初期状態に戻す\n\n\n星を選び直してから送信。通知に最後の星の数が出るか、続けて送信できてしまわないか確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update():\n    if stars.value:\n        send.enable()\n    else:\n        send.disable()\n\ndef submit():\n    ui.notify(f\"星{stars.value}つで送信しました\")\n    stars.set_value(0)\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0, on_change=update)\nsend = ui.button(\"送信\", on_click=submit)\nupdate()\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "nicegui.html#api-handoff",
+    "href": "nicegui.html#api-handoff",
+    "title": "NiceGUIで作るSPAモック",
+    "section": "モックから最終課題へ",
+    "text": "モックから最終課題へ\n\n学食アプリの仮データを、最終課題のテンプレートに移す場合\n\n\n\n\n\n\n\nファイル\n変更するところ\n\n\n\n\ndata.json\nitems に料理の辞書を並べる。各料理に price も追加\n\n\nmain.py\nitems のリストを消し、search ではテンプレートの get_data()[\"items\"] から料理を取り出す。取り出した料理に対して予算の判定と add_card を実行\n\n\n\n\n\n\n\n\n\n\nJSONだけで内容を変えられる？\n\n\n料理名や説明文はJSONに置く。「詳細」「一覧に戻る」など操作の名前は main.py に書いてよい。JSONの料理名を変え、再検索して一覧と詳細の両方を確認"
   },
   {
     "objectID": "nicegui.html#まとめ",
@@ -2153,7 +2475,7 @@
     "href": "api-viz.html#前回の最後に描いたグラフ",
     "title": "APIからのデータを可視化する",
     "section": "前回の最後に描いたグラフ",
-    "text": "前回の最後に描いたグラフ\n\n\n数値だけでは見落とすので まず描く — データの可視化の大原則\nAPIから取得した views を、そのまま plt.plot() に渡した結果\n\n\n\n\n\n\n\n\n\n\n\n\nコードを見る\nimport requests\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\nimport numpy as np\n\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       \"ja.wikipedia.org/all-access/all-agents/\"\n       \"七夕/daily/20250101/20251231\")\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\nresponse = requests.get(url, headers=headers)\ndata = response.json()\n\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\n\nplt.plot(views)\nplt.title(\"「七夕」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()\n\n\n\n\n\n\n\n\n\n1日だけ突出している\n\n\n\nほぼ平坦な中、1日だけ大きな山（ピーク）\n\n数値だけ見ていると気づけない（アンスコムの教訓と同じ）\n\nデータの可視化の最初に見せた図も、このデータを描いたもの"
+    "text": "前回の最後に描いたグラフ\n\n\n数値だけでは見落とすので まず描く — データの可視化の大原則\nAPIから取得した views を、そのまま plt.plot() に渡した結果\n\n\n\n\n\n\n\n\n\n\n\n\nコードを見る\nimport requests\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\nimport numpy as np\n\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       \"ja.wikipedia.org/all-access/all-agents/\"\n       \"七夕/daily/20250101/20251231\")\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\nresponse = requests.get(url, headers=headers)\ndata = response.json()\n\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\n\nplt.plot(views)\nplt.title(\"「七夕」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()\n\n\n\n\n\n\n\n\n\n1日だけ突出している\n\n\n\nほぼ平坦な中、1日だけ大きな山（ピーク）\n\n数値だけ見ていると気づけない（アンスコムの教訓と同じ）\n\nデータの可視化の最初に見せた図も、このデータを描いたもの"
   },
   {
     "objectID": "api-viz.html#ピークのいつを特定する",
@@ -2202,14 +2524,14 @@
     "href": "api-viz.html#演習a1枚のグラフに2本の折れ線",
     "title": "APIからのデータを可視化する",
     "section": "演習A：1枚のグラフに2本の折れ線",
-    "text": "演習A：1枚のグラフに2本の折れ線\n\n\n「七夕」の2025年1年分を、人間の閲覧（user）に絞って desktop と mobile-web で取得し、日付をx軸にして同じグラフに重ねて比較せよ。\n\n\nURLの all-agents を user に変更\naccess を切り替えて、2つの応答を取得\nそれぞれ pd.DataFrame(data[\"items\"]) で表にし、timestamp から日付列を作成\nplt.plot(日付, views) を2回呼び、凡例つきで重ね描き\nグラフのタイトルに max / min / mean を表示\n\n\n\n\n\n\n\n\nURLの all-agents の意味\n\n\nこの部分は誰の閲覧を数えるかの指定。all-agents はbot・クローラー込み、user は人間だけ。「人がどの端末で読んだか」を聞くなら user が正しい。\n\n\n\n\n\n\n\n\n\n\n\n禁止事項\n\n\n\n軸を揃えず2枚並べる → 比較しづらい\n軸の範囲を片方だけ狭める → 印象操作（matplotlib入門の「軸の範囲で印象を操る」）\n2本を配列の位置で重ねる → このAPIは閲覧数0の日を応答から省くことがあり、2つの応答の日数と並びが一致する保証はない。時系列は日付で対応づける\n\n\n\n\n\n\n\n解答例を見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\n\ndef fetch_df(access):\n    url = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n           f\"ja.wikipedia.org/{access}/user/七夕/daily/20250101/20251231\")\n    response = requests.get(url, headers=headers)\n    df = pd.DataFrame(response.json()[\"items\"])\n    df[\"date\"] = pd.to_datetime(df[\"timestamp\"], format=\"%Y%m%d%H\")\n    return df\n\ndf_desktop = fetch_df(\"desktop\")\ndf_mobile  = fetch_df(\"mobile-web\")\n\nplt.plot(df_desktop[\"date\"], df_desktop[\"views\"], label=\"desktop\")\nplt.plot(df_mobile[\"date\"],  df_mobile[\"views\"],  label=\"mobile-web\")\nplt.legend()\n\ntitle = (f\"desktop: max={df_desktop['views'].max()} min={df_desktop['views'].min()} mean={df_desktop['views'].mean():.1f}\\n\"\n         f\"mobile-web: max={df_mobile['views'].max()} min={df_mobile['views'].min()} mean={df_mobile['views'].mean():.1f}\")\nplt.title(title)\nplt.xlabel(\"日付\")\nplt.ylabel(\"閲覧数\")\nplt.show()"
+    "text": "演習A：1枚のグラフに2本の折れ線\n\n\n「七夕」の2025年1年分を、人間の閲覧（user）に絞って desktop と mobile-web で取得し、日付をx軸にして同じグラフに重ねて比較せよ。\n\n\nURLの all-agents を user に変更\naccess を切り替えて、2つの応答を取得\nそれぞれ pd.DataFrame(data[\"items\"]) で表にし、timestamp から日付列を作成\nplt.plot(日付, views) を2回呼び、凡例つきで重ね描き\nグラフのタイトルに max / min / mean を表示\n\n\n\n\n\n\n\n\nURLの all-agents の意味\n\n\nこの部分は誰の閲覧を数えるかの指定。all-agents はbot・クローラー込み、user は人間だけ。「人がどの端末で読んだか」を聞くなら user が正しい。\n\n\n\n\n\n\n\n\n\n\n\n禁止事項\n\n\n\n軸を揃えず2枚並べる → 比較しづらい\n軸の範囲を片方だけ狭める → 印象操作（matplotlib入門の「軸の範囲で印象を操る」）\n2本を配列の位置で重ねる → このAPIは閲覧数0の日を応答から省くことがあり、2つの応答の日数と並びが一致する保証はない。時系列は日付で対応づける\n\n\n\n\n\n\n\n解答例を見る\nimport requests\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\n\ndef fetch_df(access):\n    url = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n           f\"ja.wikipedia.org/{access}/user/七夕/daily/20250101/20251231\")\n    response = requests.get(url, headers=headers)\n    df = pd.DataFrame(response.json()[\"items\"])\n    df[\"date\"] = pd.to_datetime(df[\"timestamp\"], format=\"%Y%m%d%H\")\n    return df\n\ndf_desktop = fetch_df(\"desktop\")\ndf_mobile  = fetch_df(\"mobile-web\")\n\nplt.plot(df_desktop[\"date\"], df_desktop[\"views\"], label=\"desktop\")\nplt.plot(df_mobile[\"date\"],  df_mobile[\"views\"],  label=\"mobile-web\")\nplt.legend()\n\ntitle = (f\"desktop: max={df_desktop['views'].max()} min={df_desktop['views'].min()} mean={df_desktop['views'].mean():.1f}\\n\"\n         f\"mobile-web: max={df_mobile['views'].max()} min={df_mobile['views'].min()} mean={df_mobile['views'].mean():.1f}\")\nplt.title(title)\nplt.xlabel(\"日付\")\nplt.ylabel(\"閲覧数\")\nplt.show()"
   },
   {
     "objectID": "api-viz.html#演習b富士山には山があるか",
     "href": "api-viz.html#演習b富士山には山があるか",
     "title": "APIからのデータを可視化する",
     "section": "演習B：富士山には山があるか",
-    "text": "演習B：富士山には山があるか\n\n\n「七夕」のコードの記事名を 富士山 に変えるだけで2025年1年分を取得して描き、次の問いに答えよ。\n\n\n問い：七夕のような 鋭い山（スパイク） はあるか？\n問い：スパイクがないなら、何が見えるか？ 自分の言葉で説明せよ\n\n\n\n解答例を見る\nimport requests\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\nimport numpy as np\n\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       \"ja.wikipedia.org/all-access/all-agents/\"\n       \"富士山/daily/20250101/20251231\")\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\nresponse = requests.get(url, headers=headers)\ndata = response.json()\n\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\n\nplt.plot(views)\nplt.title(\"「富士山」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n針はない。でも「波」がある\n\n\n\n七夕のような数百倍のスパイクは ない（最大でも中央値の約3倍）\n代わりに 8月（登山シーズン）と1〜2月 が高い、ゆるやかな波\n\n夏が高いのは分かる。冬はなぜ高い？\n\nスパイクだけが発見ではない。波（季節性）も、データが教えてくれる関心の動き"
+    "text": "演習B：富士山には山があるか\n\n\n「七夕」のコードの記事名を 富士山 に変えるだけで2025年1年分を取得して描き、次の問いに答えよ。\n\n\n問い：七夕のような 鋭い山（スパイク） はあるか？\n問い：スパイクがないなら、何が見えるか？ 自分の言葉で説明せよ\n\n\n\n解答例を見る\nimport requests\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\nimport numpy as np\n\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       \"ja.wikipedia.org/all-access/all-agents/\"\n       \"富士山/daily/20250101/20251231\")\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\nresponse = requests.get(url, headers=headers)\ndata = response.json()\n\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\n\nplt.plot(views)\nplt.title(\"「富士山」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n針はない。でも「波」がある\n\n\n\n七夕のような数百倍のスパイクは ない（最大でも中央値の約3倍）\n代わりに 8月（登山シーズン）と1〜2月 が高い、ゆるやかな波\n\n夏が高いのは分かる。冬はなぜ高い？\n\nスパイクだけが発見ではない。波（季節性）も、データが教えてくれる関心の動き"
   },
   {
     "objectID": "api-viz.html#参考リンク",
@@ -2268,6 +2590,13 @@
     "text": "データファイルを用意する\n\n質問文と選択肢を書いた questions.json をダウンロードして、api.py と同じフォルダに置く\n{\n  \"title\": \"あなたにぴったりの職業診断\",\n  \"questions\": [\n    {\"id\": 1, \"text\": \"休日は何をしたい？\",\n     \"choices\": [\"外で遊ぶ\", \"家でゆっくり\", \"友達と集まる\"]},\n    {\"id\": 2, \"text\": \"得意なことは？\",\n     \"choices\": [\"計算\", \"絵を描く\", \"話すこと\"]},\n    ...\n  ],\n  \"results\": {\n    \"A\": \"あなたは営業職タイプ！人と話すのが得意です。\",\n    \"B\": \"あなたはデザイナータイプ！創造力が豊かです。\",\n    ...\n  }\n}"
   },
   {
+    "objectID": "api-spa.html#peek-read-json",
+    "href": "api-spa.html#peek-read-json",
+    "title": "自作API+SPA",
+    "section": "JSONファイルを読む",
+    "text": "JSONファイルを読む\n\n次のコードを read_json.py として、questions.json と同じフォルダに保存して実行する\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"questions.json\"\n\nwith open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data[\"title\"])\nあなたにぴったりの職業診断\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nPath(__file__).parent / \"questions.json\"\nこのPythonファイルと同じフォルダにある questions.json\n\n\nopen(DATA_FILE, \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で文字コードを指定）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書\n\n\n\n\nwith の範囲を出ると、ファイルは自動で閉じられる"
+  },
+  {
     "objectID": "api-spa.html#jsonファイルの内容をapiで返す",
     "href": "api-spa.html#jsonファイルの内容をapiで返す",
     "title": "自作API+SPA",
@@ -2303,11 +2632,25 @@
     "text": "requests でAPIを呼ぶ\n\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nrequests.get(url, timeout=5)\nAPIを呼ぶ。5秒応答がなければエラーにする\n\n\nresponse.raise_for_status()\nステータスコードがエラー（400番台・500番台）なら、そこで処理を止めてエラーを出す\n\n\nresponse.json()\nJSONをPythonの値に変換する"
   },
   {
+    "objectID": "api-spa.html#peek-two-servers",
+    "href": "api-spa.html#peek-two-servers",
+    "title": "自作API+SPA",
+    "section": "サーバーを2つ起動する",
+    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
+  },
+  {
     "objectID": "api-spa.html#画面から質問を読み込む",
     "href": "api-spa.html#画面から質問を読み込む",
     "title": "自作API+SPA",
     "section": "画面から質問を読み込む",
     "text": "画面から質問を読み込む\n\n\nmain.py で開いた画面で「質問を読み込む」を押す\nターミナル1に、main.py からのアクセスが表示される\n\nINFO:     127.0.0.1:41178 - \"GET /api/questions HTTP/1.1\" 200 OK\n\n\n\n\n\n\n\n動かないとき\n\n\n\n画面に何も表示されないときは、api.py の起動を確認する（エラーは main.py のターミナルに出る）\napi.py を変更したら、Ctrl + C で止めて起動し直す（main.py と違い自動では再起動しない）"
+  },
+  {
+    "objectID": "api-spa.html#peek-load-question",
+    "href": "api-spa.html#peek-load-question",
+    "title": "自作API+SPA",
+    "section": "番号を指定して質問を取得する",
+    "text": "番号を指定して質問を取得する\n\n\nURLパラメータは requests.get() の params= に渡す\n入力欄の値は文字列のまま渡す（FastAPI が整数に変換する）\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef load_question():\n    if not id_input.value:\n        return\n    container.clear()\n    params = {\"id\": id_input.value}\n    response = requests.get(f\"{API_URL}/question\", params=params, timeout=5)\n    response.raise_for_status()\n    question = response.json()\n    with container:\n        if \"error\" in question:\n            ui.label(\"その番号の質問はありません\")\n        else:\n            ui.label(question[\"text\"]).classes(\"text-xl font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nid_input = ui.input(\"質問の番号\", value=\"1\")\nui.button(\"質問を読み込む\", on_click=load_question)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "api-spa.html#tweak-jsonを書き換える",
@@ -2737,6 +3080,13 @@
     "text": "評価基準\n\n\n提出物の内容とフォーマットが 指定通り\n公序良俗 に反していない\n生成AIの丸写しではなく、テンプレートに沿って 実装されている\nエラーなく実行できる\n\n\n\n\n\n\n\n\n加点\n\n\n外部APIからデータを取得して表示する作品は加点する"
   },
   {
+    "objectID": "final-project.html#peek-bonus",
+    "href": "final-project.html#peek-bonus",
+    "title": "最終課題",
+    "section": "加点 外部APIを使う",
+    "text": "加点 外部APIを使う\n\n外部API：main.py の外で動くAPI。公開APIも、自分で立てたAPIも含む\n\nmain.py が外部APIからデータを取得して表示する作品は、加点する\nAPIから取得したデータは、JSONに書かなくてよい\n\n\n\n\n種類\n例\n\n\n\n\n公開API\nWikipedia API、東京都オープンデータAPI\n\n\n自作API\n自分で立てた api.py（作り方）\n\n\n\n\n\n\n\n\n\n\n公開APIを使う条件\n\n\n\nAPIキー（利用登録で発行される文字列）が要らないAPIに限る\n\nキーが要るAPIでは、提出したコードにキーが残る\n\nそのAPIの利用条件（Wikipedia API の User-Agent など）を守る\n1回の操作で大量のリクエストを送らない（for 文で何十回も呼ぶなど）"
+  },
+  {
     "objectID": "final-project.html#テンプレートの構造",
     "href": "final-project.html#テンプレートの構造",
     "title": "最終課題",
@@ -2758,6 +3108,13 @@
     "text": "データファイルを用意する\n\n\ndata.json をダウンロードし、main.py と同じフォルダに置く\nitems の各要素が、画面に表示するデータ\n\n{\n  \"items\": [\n    {\"id\": 1, \"name\": \"サンプル1\", \"message\": \"1件目のメッセージ\"},\n    {\"id\": 2, \"name\": \"サンプル2\", \"message\": \"2件目のメッセージ\"},\n    {\"id\": 3, \"name\": \"サンプル3\", \"message\": \"3件目のメッセージ\"}\n  ]\n}"
   },
   {
+    "objectID": "final-project.html#jsonからデータを読む",
+    "href": "final-project.html#jsonからデータを読む",
+    "title": "最終課題",
+    "section": "JSONからデータを読む",
+    "text": "JSONからデータを読む\n\nmain.py の先頭にある、JSONファイルを読む関数\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n\n\n呼び出し\n返すデータ\n\n\n\n\nget_data()\nJSON全体\n\n\nget_item(1)\nid が1のデータ（なければ \"error\" の辞書）"
+  },
+  {
     "objectID": "final-project.html#テンプレートmain.py",
     "href": "final-project.html#テンプレートmain.py",
     "title": "最終課題",
@@ -2777,6 +3134,41 @@
     "title": "最終課題",
     "section": "動かないとき",
     "text": "動かないとき\n\n「データ読み込み」で何も表示されないときは、main.py のターミナルに出たエラーを見る\n\n\n\n\n\n\n\nエラー\n原因\n\n\n\n\nFileNotFoundError\ndata.json が main.py と同じフォルダにない\n\n\nJSONDecodeError\nJSONの書き間違い（, の過不足、\" の閉じ忘れなど）\n\n\nKeyError\nコードの item[\"...\"] に書いたキー名が、JSONにない\n\n\n\n\nmain.py は保存すると自動で再起動する。data.json は保存したあと、もう一度「データ読み込み」を押す"
+  },
+  {
+    "objectID": "final-project.html#section-1",
+    "href": "final-project.html#section-1",
+    "title": "最終課題",
+    "section": "",
+    "text": "（参考）自作APIからデータを取得する"
+  },
+  {
+    "objectID": "final-project.html#peek-self-api",
+    "href": "final-project.html#peek-self-api",
+    "title": "最終課題",
+    "section": "（参考）データを返す処理を api.py に分ける",
+    "text": "（参考）データを返す処理を api.py に分ける\n\nmain.py では、get_item() の中身だけを自作APIの呼び出しに替える\n\n\nmain.py の外で動くAPIなので、加点の対象になる"
+  },
+  {
+    "objectID": "final-project.html#参考api.py",
+    "href": "final-project.html#参考api.py",
+    "title": "最終課題",
+    "section": "（参考）api.py",
+    "text": "（参考）api.py\n\n\n\n\nURL\n返すデータ\n\n\n\n\n/api/data\nJSON全体\n\n\n/api/item?id=1\nid が1のデータ\n\n\n\n\n\napi.py を表示\n\"\"\"\nAPI server for the final project. Start this file before main.py.\n\"\"\"\n\nfrom fastapi import FastAPI\nfrom pathlib import Path\nimport json\nimport uvicorn\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\napi = FastAPI()\n\n# API endpoints\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id: int):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/data\", get_data)\napi.add_api_route(\"/api/item\", get_item)\n\nuvicorn.run(api, port=8000)\n\n\n\nmain.py の get_data() と get_item() が、ほぼそのまま api.py に移る"
+  },
+  {
+    "objectID": "final-project.html#参考main.py-の-get_item-を書き換える",
+    "href": "final-project.html#参考main.py-の-get_item-を書き換える",
+    "title": "最終課題",
+    "section": "（参考）main.py の get_item() を書き換える",
+    "text": "（参考）main.py の get_item() を書き換える\n\n\nmain.py の DATA_FILE、get_data()、get_item() を消し、下のコードに置き換える\n\nfrom pathlib import Path と import json も不要になる\n\n画面のコードは変えなくてよい（get_item() が返すデータの形は同じ）\n\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef get_item(id):\n    params = {\"id\": id}\n    response = requests.get(f\"{API_URL}/item\", params=params, timeout=5)\n    response.raise_for_status()\n    return response.json()"
+  },
+  {
+    "objectID": "final-project.html#参考自作apiを動かす",
+    "href": "final-project.html#参考自作apiを動かす",
+    "title": "最終課題",
+    "section": "（参考）自作APIを動かす",
+    "text": "（参考）自作APIを動かす\n\n\nターミナルを2つ開く\n1つ目のターミナルで api.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\n2つ目のターミナルで main.py を起動し、「データ読み込み」を確認\n\n\n\n\n\n\n\n\n症状\n原因と直し方\n\n\n\n\n「データ読み込み」で何も表示されない\napi.py が起動していない（エラーは main.py のターミナルに出る）\n\n\napi.py を変更しても応答が変わらない\napi.py は自動では再起動しない。Ctrl + C で止めて起動し直す\n\n\napi.py のターミナルに error while attempting to bind on address と出て止まる\n前に起動した api.py が別のターミナルで動いている。そちらを Ctrl + C で止めてから起動し直す\n\n\n\n\n\n\n\n\n\n\n解凍したフォルダで確認するとき\n\n\n元のフォルダで起動した api.py を止めてから確認する。動いたままなら、main.py は元のフォルダにある data.json を表示する"
   },
   {
     "objectID": "ideation.html#後期のゴールこれを自分で作る",
@@ -3063,14 +3455,14 @@
     "href": "matplotlib.html#matplotlib-とは",
     "title": "matplotlib入門",
     "section": "matplotlib とは",
-    "text": "matplotlib とは\n\n\nPythonにおけるグラフ描画の デファクトスタンダード\n\nマットプロットリブと読む\n\n内部はC実装で高速、NumPyの ndarray と相性が良い\n\nseaborn や pandas の plotting 機能など、派生ライブラリも多い\n\n\nターミナルからインストール：\npip install matplotlib japanize-matplotlib\n冒頭で import（plt としてインポートするのが一般的）：\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib"
+    "text": "matplotlib とは\n\n\nPythonにおけるグラフ描画の デファクトスタンダード\n\nマットプロットリブと読む\n\n内部はC実装で高速、NumPyの ndarray と相性が良い\n\nseaborn や pandas の plotting 機能など、派生ライブラリも多い\n\n\nターミナルからインストール：\npip install matplotlib matplotlib-fontja\n冒頭で import（plt としてインポートするのが一般的）：\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja"
   },
   {
     "objectID": "matplotlib.html#文字化け対応",
     "href": "matplotlib.html#文字化け対応",
     "title": "matplotlib入門",
     "section": "文字化け対応",
-    "text": "文字化け対応\n\n\nmatplotlib は多くの環境で 日本語が文字化け する\n\n\n\n\n\n\n\n\n\n\n\nそこで import japanize_matplotlib\n\nこれだけで解決\n\n\n\n\n\n\n\n\n\nrcParams でフォント指定しない\n\n\n\nrcParams[\"font.family\"] は環境差で失敗しやすい\n日本語表示は japanize_matplotlib に任せる"
+    "text": "文字化け対応\n\n\nmatplotlib は多くの環境で 日本語が文字化け する\n\n\n\n\n\n\n\n\n\n\n\nそこで import matplotlib_fontja\n\nこれだけで解決\n\n\n\n\n\n\n\n\n\nrcParams でフォント指定しない\n\n\n\nrcParams[\"font.family\"] は環境差で失敗しやすい\n日本語表示は matplotlib_fontja に任せる"
   },
   {
     "objectID": "matplotlib.html#まずはドキュメントをチラ見",
@@ -3091,14 +3483,14 @@
     "href": "matplotlib.html#まずは点のプロット",
     "title": "matplotlib入門",
     "section": "まずは点のプロット",
-    "text": "まずは点のプロット\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_2024, \"o\")    # \"o\" で点だけプロット\nplt.show()\n\n\n\n\n\n\n\n\n\n一番基本の plt.plot(x, y, \"o\") — \"o\" は マーカー を表す\n\nx も y も ndarray や list でOK\n\n季節の山がもう見えている"
+    "text": "まずは点のプロット\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_2024, \"o\")    # \"o\" で点だけプロット\nplt.show()\n\n\n\n\n\n\n\n\n\n一番基本の plt.plot(x, y, \"o\") — \"o\" は マーカー を表す\n\nx も y も ndarray や list でOK\n\n季節の山がもう見えている"
   },
   {
     "objectID": "matplotlib.html#peek-line-code",
     "href": "matplotlib.html#peek-line-code",
     "title": "matplotlib入門",
     "section": "点に線を付け足す",
-    "text": "点に線を付け足す\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_2024, \"o-\")   # 点＋線\nplt.show()\n\n\n\n\n\n\n\n\n\n第3引数を 省略すると折れ線\n\"o-\" だと 点＋線\n月ごとの つながり（連続的な変化）が見えるようになった"
+    "text": "点に線を付け足す\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_2024, \"o-\")   # 点＋線\nplt.show()\n\n\n\n\n\n\n\n\n\n第3引数を 省略すると折れ線\n\"o-\" だと 点＋線\n月ごとの つながり（連続的な変化）が見えるようになった"
   },
   {
     "objectID": "matplotlib.html#tweak-線の見た目",
@@ -3112,14 +3504,14 @@
     "href": "matplotlib.html#演習二次関数を描く",
     "title": "matplotlib入門",
     "section": "演習：二次関数を描く",
-    "text": "演習：二次関数を描く\n\n\n\\(y = x^2 - 2x + 3\\) を 定義域 \\(-2 \\leq x \\leq 5\\) で描け。\n\n\nnp.linspace(-2, 5, 200) で x を作る（細かく刻むと線が滑らかになる）\ny を計算（ndarray はそのまま式に入れられる — NumPy回の復習）\nplt.plot(x, y) で折れ線として描く\n\n\n\n\n\n\n\n\n平方完成で検算\n\n\n\n\\(y = (x - 1)^2 + 2\\) なので 頂点は \\((1, 2)\\)\nグラフの谷が \\((1, 2)\\) に来ているか確認\n\n\n\n\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx = np.linspace(-2, 5, 200)\ny = x ** 2 - 2 * x + 3\n\nplt.plot(x, y)\nplt.plot([1], [2], \"o\", color=\"red\")   # 頂点に印をつけて検算\nplt.show()"
+    "text": "演習：二次関数を描く\n\n\n\\(y = x^2 - 2x + 3\\) を 定義域 \\(-2 \\leq x \\leq 5\\) で描け。\n\n\nnp.linspace(-2, 5, 200) で x を作る（細かく刻むと線が滑らかになる）\ny を計算（ndarray はそのまま式に入れられる — NumPy回の復習）\nplt.plot(x, y) で折れ線として描く\n\n\n\n\n\n\n\n\n平方完成で検算\n\n\n\n\\(y = (x - 1)^2 + 2\\) なので 頂点は \\((1, 2)\\)\nグラフの谷が \\((1, 2)\\) に来ているか確認\n\n\n\n\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx = np.linspace(-2, 5, 200)\ny = x ** 2 - 2 * x + 3\n\nplt.plot(x, y)\nplt.plot([1], [2], \"o\", color=\"red\")   # 頂点に印をつけて検算\nplt.show()"
   },
   {
     "objectID": "matplotlib.html#peek-legend-code",
     "href": "matplotlib.html#peek-legend-code",
     "title": "matplotlib入門",
     "section": "2本目を重ねる・凡例をつける",
-    "text": "2本目を重ねる・凡例をつける\n\n\nplt.plot() を 2回呼ぶと重ね描き になる\nどの線が何かを示すために凡例も書ける\n\nplot関数に引数：label=\nその後plt.legend()を呼ぶ\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")   # 凡例ラベル\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()                                         # 凡例を表示\nplt.show()\n\n\n\n\n\n\n\n\n\n重ねた瞬間、124年分の差 が一目で見える\n\n2024年の冬は1900年の春なみ、夏は ほぼ全月で上"
+    "text": "2本目を重ねる・凡例をつける\n\n\nplt.plot() を 2回呼ぶと重ね描き になる\nどの線が何かを示すために凡例も書ける\n\nplot関数に引数：label=\nその後plt.legend()を呼ぶ\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")   # 凡例ラベル\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()                                         # 凡例を表示\nplt.show()\n\n\n\n\n\n\n\n\n\n重ねた瞬間、124年分の差 が一目で見える\n\n2024年の冬は1900年の春なみ、夏は ほぼ全月で上"
   },
   {
     "objectID": "matplotlib.html#tweak-凡例",
@@ -3133,14 +3525,14 @@
     "href": "matplotlib.html#ラベルグリッドタイトル",
     "title": "matplotlib入門",
     "section": "ラベル・グリッド・タイトル",
-    "text": "ラベル・グリッド・タイトル\n\n\nplt.xlabel() / plt.ylabel() で 軸ラベル\nplt.title() で グラフタイトル\nplt.grid(True) で グリッド線\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()\nplt.title(\"東京の月別平均気温\")        # タイトル\nplt.xlabel(\"月\")                       # x軸ラベル\nplt.ylabel(\"平均気温（℃）\")           # y軸ラベル\nplt.grid(True)                         # グリッド線\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n装飾の優先順位\n\n\n\n軸ラベル（何の量か）\n凡例（どの線が何か）\nタイトル（何のグラフか）\nこの3つが揃っていない図は 資料に載せてはいけない"
+    "text": "ラベル・グリッド・タイトル\n\n\nplt.xlabel() / plt.ylabel() で 軸ラベル\nplt.title() で グラフタイトル\nplt.grid(True) で グリッド線\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()\nplt.title(\"東京の月別平均気温\")        # タイトル\nplt.xlabel(\"月\")                       # x軸ラベル\nplt.ylabel(\"平均気温（℃）\")           # y軸ラベル\nplt.grid(True)                         # グリッド線\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n装飾の優先順位\n\n\n\n軸ラベル（何の量か）\n凡例（どの線が何か）\nタイトル（何のグラフか）\nこの3つが揃っていない図は 資料に載せてはいけない"
   },
   {
     "objectID": "matplotlib.html#peek-axis-code",
     "href": "matplotlib.html#peek-axis-code",
     "title": "matplotlib入門",
     "section": "表示範囲の指定（xlim / ylim）",
-    "text": "表示範囲の指定（xlim / ylim）\n\n\nplt.xlim(a, b) / plt.ylim(a, b) で軸の範囲を固定\n何も指定しないと データの範囲＋少し余白 が自動で選ばれる\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()\nplt.xlim(1, 12)        # x軸: 1〜12月\nplt.ylim(0, 35)        # y軸: あえて0から見せる\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ny軸の範囲は描く側の責任\n\n\n\n範囲をデータに合わせると 小さな変化が大きく見える\n比較するグラフは y軸を揃える か 0から見せる のが原則"
+    "text": "表示範囲の指定（xlim / ylim）\n\n\nplt.xlim(a, b) / plt.ylim(a, b) で軸の範囲を固定\n何も指定しないと データの範囲＋少し余白 が自動で選ばれる\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.plot(months, temp_1900, \"o-\", label=\"1900年\")\nplt.plot(months, temp_2024, \"o-\", label=\"2024年\")\nplt.legend()\nplt.xlim(1, 12)        # x軸: 1〜12月\nplt.ylim(0, 35)        # y軸: あえて0から見せる\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ny軸の範囲は描く側の責任\n\n\n\n範囲をデータに合わせると 小さな変化が大きく見える\n比較するグラフは y軸を揃える か 0から見せる のが原則"
   },
   {
     "objectID": "matplotlib.html#tweak-軸の範囲で印象を操る",
@@ -3154,7 +3546,7 @@
     "href": "matplotlib.html#複数のグラフを並べるsubplot",
     "title": "matplotlib入門",
     "section": "複数のグラフを並べる（subplot）",
-    "text": "複数のグラフを並べる（subplot）\n\n\nplt.subplot(行数, 列数, 場所番号) で碁盤の目状に並べる\n場所番号は 1始まり、左上から右へ\n例：plt.subplot(2, 2, 3) は2×2の3番目（左下）\n\n\n1 │ 2 ─┼─ 3 │ 4\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.subplot(1, 2, 1)        # 1行2列の左\nplt.plot(months, temp_1900, \"o-\")\nplt.ylim(0, 35)             # 並べて比較するなら軸を揃える\nplt.title(\"1900年\")\n\nplt.subplot(1, 2, 2)        # 1行2列の右\nplt.plot(months, temp_2024, \"o-\")\nplt.ylim(0, 35)\nplt.title(\"2024年\")\n\nplt.tight_layout()          # 余白を自動調整\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n重ねる vs 並べる\n\n\n\n直接比較したい → 重ねる（さっきの凡例つき1枚）\n形をそれぞれ見たい・線が多すぎる → 並べる（subplot）"
+    "text": "複数のグラフを並べる（subplot）\n\n\nplt.subplot(行数, 列数, 場所番号) で碁盤の目状に並べる\n場所番号は 1始まり、左上から右へ\n例：plt.subplot(2, 2, 3) は2×2の3番目（左下）\n\n\n1 │ 2 ─┼─ 3 │ 4\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nmonths = np.arange(1, 13)\ntemp_1900 = np.array([1.6, 3.1, 5.7, 11.4, 17.3, 19.3, 22.8, 26.1, 22.6, 16.5, 11.0, 5.5])\ntemp_2024 = np.array([7.1, 8.0, 9.6, 17.1, 20.0, 23.1, 28.7, 29.0, 26.6, 20.6, 13.7, 8.1])\n\nplt.subplot(1, 2, 1)        # 1行2列の左\nplt.plot(months, temp_1900, \"o-\")\nplt.ylim(0, 35)             # 並べて比較するなら軸を揃える\nplt.title(\"1900年\")\n\nplt.subplot(1, 2, 2)        # 1行2列の右\nplt.plot(months, temp_2024, \"o-\")\nplt.ylim(0, 35)\nplt.title(\"2024年\")\n\nplt.tight_layout()          # 余白を自動調整\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n重ねる vs 並べる\n\n\n\n直接比較したい → 重ねる（さっきの凡例つき1枚）\n形をそれぞれ見たい・線が多すぎる → 並べる（subplot）"
   },
   {
     "objectID": "matplotlib.html#ここまでで仕上げたグラフ",
@@ -3168,7 +3560,7 @@
     "href": "matplotlib.html#散布図で150年を一気に見る",
     "title": "matplotlib入門",
     "section": "散布図で150年を一気に見る",
-    "text": "散布図で150年を一気に見る\n\n\n年平均気温150年分のCSV（気象庁）を np.loadtxt で読み込む\n\nデータ：tokyo_temp_annual.csv（dataフォルダを作成して中に置く）\n\n大量の点は plt.scatter()\n\nalpha で 透明度 を指定すると重なりが見やすい\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\ndata = np.loadtxt(\"data/tokyo_temp_annual.csv\", delimiter=\",\", skiprows=1)\nyear = data[:, 0]      # 1列目：年\ntemp = data[:, 1]      # 2列目：年平均気温\n\nplt.figure(figsize=(7, 3.2))   # 横長・低めにしてスライドに収める\nplt.scatter(year, temp, alpha=0.7)\nplt.xlabel(\"年\")\nplt.ylabel(\"年平均気温（℃）\")\nplt.title(\"東京の年平均気温（1876〜2025）\")\nplt.grid(True)\nplt.tight_layout()\nplt.show()"
+    "text": "散布図で150年を一気に見る\n\n\n年平均気温150年分のCSV（気象庁）を np.loadtxt で読み込む\n\nデータ：tokyo_temp_annual.csv（dataフォルダを作成して中に置く）\n\n大量の点は plt.scatter()\n\nalpha で 透明度 を指定すると重なりが見やすい\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\ndata = np.loadtxt(\"data/tokyo_temp_annual.csv\", delimiter=\",\", skiprows=1)\nyear = data[:, 0]      # 1列目：年\ntemp = data[:, 1]      # 2列目：年平均気温\n\nplt.figure(figsize=(7, 3.2))   # 横長・低めにしてスライドに収める\nplt.scatter(year, temp, alpha=0.7)\nplt.xlabel(\"年\")\nplt.ylabel(\"年平均気温（℃）\")\nplt.title(\"東京の年平均気温（1876〜2025）\")\nplt.grid(True)\nplt.tight_layout()\nplt.show()"
   },
   {
     "objectID": "matplotlib.html#結論東京は暑くなったただし",
@@ -3182,7 +3574,7 @@
     "href": "matplotlib.html#peek-hist-code",
     "title": "matplotlib入門",
     "section": "ヒストグラム：所得分布の可視化",
-    "text": "ヒストグラム：所得分布の可視化\n\n\n前回の厚労省の所得分布は ヒストグラム（区間ごとに数えるグラフ）だった\n同じような構造の図を、ある会社の社員29人の年収で再現したとする\n\nplt.hist(x, bins=区間の数) で描ける\nplt.axvline(値) で 縦線、np.median(x) で 中央値\n\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nincome = np.array([\n    280, 310, 330, 350, 360, 380, 400, 410, 430, 450, 470, 500, 520, 450, 470, 500, 520, 550, 600, 650, 700, 760, 900, 950, 1100, 1260, 3100, 3000, 3200\n])\n\nmean_income = income.mean()\nmedian_income = np.median(income)\n\nplt.hist(income, bins=20, edgecolor=\"white\")\nplt.axvline(mean_income, color=\"red\", linewidth=2, label=f\"平均 ({mean_income:,.0f})\")\nplt.axvline(median_income, color=\"blue\", linewidth=2, label=f\"中央値 ({median_income:,.0f})\")\nplt.xlabel(\"年収（万円）\")\nplt.ylabel(\"人数\")\nplt.title(\"年収のような右に長い分布\")\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n求人票の「平均年収」\n\n\n\nこの会社は求人票に凡例の平均年収を 正直に 書ける — 読んだ人はそのくらいもらえると錯覚する\nでも中央値は 平均よりずっと低い — 半分の人は中央値以下\n描けば誰でも分かる"
+    "text": "ヒストグラム：所得分布の可視化\n\n\n前回の厚労省の所得分布は ヒストグラム（区間ごとに数えるグラフ）だった\n同じような構造の図を、ある会社の社員29人の年収で再現したとする\n\nplt.hist(x, bins=区間の数) で描ける\nplt.axvline(値) で 縦線、np.median(x) で 中央値\n\n\n\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nincome = np.array([\n    280, 310, 330, 350, 360, 380, 400, 410, 430, 450, 470, 500, 520, 450, 470, 500, 520, 550, 600, 650, 700, 760, 900, 950, 1100, 1260, 3100, 3000, 3200\n])\n\nmean_income = income.mean()\nmedian_income = np.median(income)\n\nplt.hist(income, bins=20, edgecolor=\"white\")\nplt.axvline(mean_income, color=\"red\", linewidth=2, label=f\"平均 ({mean_income:,.0f})\")\nplt.axvline(median_income, color=\"blue\", linewidth=2, label=f\"中央値 ({median_income:,.0f})\")\nplt.xlabel(\"年収（万円）\")\nplt.ylabel(\"人数\")\nplt.title(\"年収のような右に長い分布\")\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n求人票の「平均年収」\n\n\n\nこの会社は求人票に凡例の平均年収を 正直に 書ける — 読んだ人はそのくらいもらえると錯覚する\nでも中央値は 平均よりずっと低い — 半分の人は中央値以下\n描けば誰でも分かる"
   },
   {
     "objectID": "matplotlib.html#tweak-ビンの数で分布が化ける",
@@ -3203,21 +3595,21 @@
     "href": "matplotlib.html#演習datasaurus-のデータを散布図にする",
     "title": "matplotlib入門",
     "section": "演習：Datasaurus のデータを散布図にする",
-    "text": "演習：Datasaurus のデータを散布図にする\n\n\n前回見た Datasaurus Dozen 13個のうちの1つ（恐竜ではない）を散布図にして、統計量（\\(\\bar{x} = 54.27\\)、\\(\\bar{y} = 47.84\\)、\\(r = -0.06\\)）からは分からないデータの形を確かめよ。\n\n\ndatasaurus_star.csv をダウンロードして data/ フォルダに置く\nnp.loadtxt で読み込む（1行目はヘッダなので skiprows=1）\ndata[:, 0] と data[:, 1] で x, y を取り出す\nplt.scatter でプロットし、軸ラベル・タイトルをつける\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\ndata = np.loadtxt(\"data/datasaurus_star.csv\", delimiter=\",\", skiprows=1)\nx = data[:, 0]\ny = data[:, 1]\n\nplt.scatter(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"statistics are not enough\")\nplt.grid(True)\nplt.show()"
+    "text": "演習：Datasaurus のデータを散布図にする\n\n\n前回見た Datasaurus Dozen 13個のうちの1つ（恐竜ではない）を散布図にして、統計量（\\(\\bar{x} = 54.27\\)、\\(\\bar{y} = 47.84\\)、\\(r = -0.06\\)）からは分からないデータの形を確かめよ。\n\n\ndatasaurus_star.csv をダウンロードして data/ フォルダに置く\nnp.loadtxt で読み込む（1行目はヘッダなので skiprows=1）\ndata[:, 0] と data[:, 1] で x, y を取り出す\nplt.scatter でプロットし、軸ラベル・タイトルをつける\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\ndata = np.loadtxt(\"data/datasaurus_star.csv\", delimiter=\",\", skiprows=1)\nx = data[:, 0]\ny = data[:, 1]\n\nplt.scatter(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"statistics are not enough\")\nplt.grid(True)\nplt.show()"
   },
   {
     "objectID": "matplotlib.html#演習アンスコムの四重奏を再現",
     "href": "matplotlib.html#演習アンスコムの四重奏を再現",
     "title": "matplotlib入門",
     "section": "演習：アンスコムの四重奏を再現",
-    "text": "演習：アンスコムの四重奏を再現\n\n\n前回見たアンスコムの四重奏を、2×2のサブプロット＋回帰直線つき散布図で再現せよ。\n\n\n下のデータをコピペして使う\nplt.subplot(2, 2, i) で2×2に並べる\nそれぞれ scatter でプロット\nnp.polyfit(x, y, 1) で1次回帰直線を求め、plot で重ねる\nすべてのサブプロットで xlim / ylim を 揃える\n\nimport numpy as np\n\n# データセット I, II, III（x は共通）\nx1 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\ny2 = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\ny3 = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\n\n# データセット IV（x が異なる）\nx4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\n\n\n\n\n\n\nなぜ軸を揃える？\n\n\n\n4つのプロットを 公平に比較 するため\n違うスケールで並べると印象操作になる\n\n\n\n\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\n\nx1 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\ny2 = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\ny3 = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\nx4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\ndatasets = [(x1, y1, \"I\"), (x1, y2, \"II\"), (x1, y3, \"III\"), (x4, y4, \"IV\")]\n\nfor i, (x, y, title) in enumerate(datasets, 1):\n    plt.subplot(2, 2, i)\n    plt.scatter(x, y)\n    m, b = np.polyfit(x, y, 1)\n    xs = np.linspace(2, 20, 50)\n    plt.plot(xs, m * xs + b, color=\"red\")\n    plt.xlim(2, 20)\n    plt.ylim(2, 14)\n    plt.title(f\"Dataset {title}\")\n\nplt.tight_layout()\nplt.show()"
+    "text": "演習：アンスコムの四重奏を再現\n\n\n前回見たアンスコムの四重奏を、2×2のサブプロット＋回帰直線つき散布図で再現せよ。\n\n\n下のデータをコピペして使う\nplt.subplot(2, 2, i) で2×2に並べる\nそれぞれ scatter でプロット\nnp.polyfit(x, y, 1) で1次回帰直線を求め、plot で重ねる\nすべてのサブプロットで xlim / ylim を 揃える\n\nimport numpy as np\n\n# データセット I, II, III（x は共通）\nx1 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\ny2 = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\ny3 = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\n\n# データセット IV（x が異なる）\nx4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\n\n\n\n\n\n\nなぜ軸を揃える？\n\n\n\n4つのプロットを 公平に比較 するため\n違うスケールで並べると印象操作になる\n\n\n\n\n\n\n\n解答例を見る\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\n\nx1 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])\ny1 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])\ny2 = np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74])\ny3 = np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])\nx4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8])\ny4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])\n\ndatasets = [(x1, y1, \"I\"), (x1, y2, \"II\"), (x1, y3, \"III\"), (x4, y4, \"IV\")]\n\nfor i, (x, y, title) in enumerate(datasets, 1):\n    plt.subplot(2, 2, i)\n    plt.scatter(x, y)\n    m, b = np.polyfit(x, y, 1)\n    xs = np.linspace(2, 20, 50)\n    plt.plot(xs, m * xs + b, color=\"red\")\n    plt.xlim(2, 20)\n    plt.ylim(2, 14)\n    plt.title(f\"Dataset {title}\")\n\nplt.tight_layout()\nplt.show()"
   },
   {
     "objectID": "matplotlib.html#演習好きな画像を表示",
     "href": "matplotlib.html#演習好きな画像を表示",
     "title": "matplotlib入門",
     "section": "演習：好きな画像を表示",
-    "text": "演習：好きな画像を表示\n\n\nmatplotlib は 画像も描画できる — 公式チュートリアル\n\n\n下のコードを参考に、手元の好きな画像を表示せよ。\n\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\nimport matplotlib.image as mpimg\n\nimg = mpimg.imread(\"something.jpg\") # 画像名。フォルダの場合はpathを指定\nplt.imshow(img)\nplt.axis(\"off\")        # 軸を消す\nplt.show()"
+    "text": "演習：好きな画像を表示\n\n\nmatplotlib は 画像も描画できる — 公式チュートリアル\n\n\n下のコードを参考に、手元の好きな画像を表示せよ。\n\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\nimport matplotlib.image as mpimg\n\nimg = mpimg.imread(\"something.jpg\") # 画像名。フォルダの場合はpathを指定\nplt.imshow(img)\nplt.axis(\"off\")        # 軸を消す\nplt.show()"
   },
   {
     "objectID": "matplotlib.html#まとめ",
@@ -4225,7 +4617,7 @@
     "href": "wiki-api.html#演習好きな記事のpvを可視化",
     "title": "Wikipedia API リファレンス",
     "section": "演習：好きな記事のPVを可視化",
-    "text": "演習：好きな記事のPVを可視化\n\n\n好きなWikipedia記事の過去1年間の日別ページビューを取得し、折れ線グラフで描け（最大アクセス日とその値も表示）。\n\n\n\n\n\n\n\n\nヒント\n\n\n\nAQS の pageviews/per-article を使う\n記事名は日本語のままURLに入れてOK（requestsが自動エンコード）\nAPIでデータ取得の「七夕」のコードをベースに改造\n\n\n\n\n\n\n\n解答例を見る\nimport requests\nimport matplotlib.pyplot as plt\nimport japanize_matplotlib\nimport numpy as np\n\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\narticle = \"サクラ\"  # 好きな記事に変更（リダイレクト元の「桜」だと別カウントになる点に注意）\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       f\"ja.wikipedia.org/all-access/all-agents/{article}/daily/20250101/20251231\")\n\nresponse = requests.get(url, headers=headers)\nresponse.raise_for_status()\ndata = response.json()\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\ndates = np.array([item[\"timestamp\"] for item in data[\"items\"]])\n\nmax_i = np.argmax(views)\nprint(f\"最大アクセス日: {dates[max_i]} （{views[max_i]}回）\")\n\nplt.plot(views)\nplt.title(f\"「{article}」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()"
+    "text": "演習：好きな記事のPVを可視化\n\n\n好きなWikipedia記事の過去1年間の日別ページビューを取得し、折れ線グラフで描け（最大アクセス日とその値も表示）。\n\n\n\n\n\n\n\n\nヒント\n\n\n\nAQS の pageviews/per-article を使う\n記事名は日本語のままURLに入れてOK（requestsが自動エンコード）\nAPIでデータ取得の「七夕」のコードをベースに改造\n\n\n\n\n\n\n\n解答例を見る\nimport requests\nimport matplotlib.pyplot as plt\nimport matplotlib_fontja\nimport numpy as np\n\nheaders = {\n    \"User-Agent\": \"IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)\"\n}\narticle = \"サクラ\"  # 好きな記事に変更（リダイレクト元の「桜」だと別カウントになる点に注意）\nurl = (\"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/\"\n       f\"ja.wikipedia.org/all-access/all-agents/{article}/daily/20250101/20251231\")\n\nresponse = requests.get(url, headers=headers)\nresponse.raise_for_status()\ndata = response.json()\nviews = np.array([item[\"views\"] for item in data[\"items\"]])\ndates = np.array([item[\"timestamp\"] for item in data[\"items\"]])\n\nmax_i = np.argmax(views)\nprint(f\"最大アクセス日: {dates[max_i]} （{views[max_i]}回）\")\n\nplt.plot(views)\nplt.title(f\"「{article}」の閲覧数（2025年）\")\nplt.xlabel(\"日数\")\nplt.ylabel(\"閲覧数\")\nplt.show()"
   },
   {
     "objectID": "wiki-api.html#演習カテゴリ内の記事を列挙",
@@ -4247,397 +4639,5 @@
     "title": "Wikipedia API リファレンス",
     "section": "関連リソース",
     "text": "関連リソース\n\n\n\n\nリソース\nURL\n\n\n\n\nMediaWiki Action API\nmediawiki.org/wiki/API:Main_page\n\n\nWikimedia REST API v1\nen.wikipedia.org/api/rest_v1/\n\n\nAnalytics Query Service\nwikitech.wikimedia.org\n\n\nWikidata REST API\nwikidata.org/wiki/Wikidata:REST_API\n\n\nUser-Agent ポリシー\nmeta.wikimedia.org"
-  },
-  {
-    "objectID": "nicegui.html#peek-on-click",
-    "href": "nicegui.html#peek-on-click",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "【注意】on_click には関数そのものを渡す",
-    "text": "【注意】on_click には関数そのものを渡す\n\n\n\n\n書き方\n渡されるもの\n\n\n\n\non_click=say_hi\n関数そのもの\n\n\non_click=say_hi()\nその場で関数を実行した戻り値\n\n\n\n\n\n\n\n\n\n\nsay_hi() と書いてはいけない\n\n\non_click=say_hi と、カッコを付けずに 渡す"
-  },
-  {
-    "objectID": "api-spa.html#peek-load-question",
-    "href": "api-spa.html#peek-load-question",
-    "title": "自作API+SPA",
-    "section": "番号を指定して質問を取得する",
-    "text": "番号を指定して質問を取得する\n\n\nURLパラメータは requests.get() の params= に渡す\n入力欄の値は文字列のまま渡す（FastAPI が整数に変換する）\n\nfrom nicegui import ui\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef load_question():\n    if not id_input.value:\n        return\n    container.clear()\n    params = {\"id\": id_input.value}\n    response = requests.get(f\"{API_URL}/question\", params=params, timeout=5)\n    response.raise_for_status()\n    question = response.json()\n    with container:\n        if \"error\" in question:\n            ui.label(\"その番号の質問はありません\")\n        else:\n            ui.label(question[\"text\"]).classes(\"text-xl font-bold\")\n            for choice in question[\"choices\"]:\n                ui.label(f\"・{choice}\").classes(\"ml-4\")\n\nid_input = ui.input(\"質問の番号\", value=\"1\")\nui.button(\"質問を読み込む\", on_click=load_question)\ncontainer = ui.column().classes(\"w-full gap-4 p-4\")\n\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "wireframe.html#peek-wireframe",
-    "href": "wireframe.html#peek-wireframe",
-    "title": "Miroでワイヤーフレーム",
-    "section": "ワイヤーフレームとは",
-    "text": "ワイヤーフレームとは\n\nワイヤーフレーム（wireframe）は、線と四角だけで画面の構成を表した図。針金（wire）で組んだ骨組み（frame）のように、画面の構造を示す。\nワイヤーフレームで決めること\n\n何を置くか：表示する情報・ボタン・入力欄\nどこに置くか：配置と、どれを目立たせるか\nどこへ移るか：ボタンを押したあとの画面\n\nボタンなどの操作で別の画面へ移ることを 画面遷移（screen transition）という\n\n\n\n\n\n\n\n\n\nあとで決めること\n\n\n色・フォント・写真・アイコンの細部"
-  },
-  {
-    "objectID": "tokyo-api.html#peek-limit",
-    "href": "tokyo-api.html#peek-limit",
-    "title": "東京都オープンデータAPI",
-    "section": "limit で全件を受け取る",
-    "text": "limit で全件を受け取る\n\n\n1回に受け取る件数は、パラメータ limit で指定する（最大1000件）\nWikipedia API と同じく params= で渡す\n\nimport requests\n\napi_id = \"t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0\"\nurl = f\"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json\"\n\nresponse = requests.post(url, params={\"limit\": 200}, json={})\ndata = response.json()\n\nprint(data[\"subtotal\"])    # 152\nprint(len(data[\"hits\"]))   # 152\n\n以降は、この呼び方で152件すべてを使う"
-  },
-  {
-    "objectID": "nicegui.html#作る測る学ぶを速く繰り返す",
-    "href": "nicegui.html#作る測る学ぶを速く繰り返す",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "作る・測る・学ぶを速く繰り返す",
-    "text": "作る・測る・学ぶを速く繰り返す\n\n\n\n1周が小さいほど、外れに早く気づく\n\n封筒詰め：1通ずつ仕上げる\nZappos：倉庫の代わりに写真のページ"
-  },
-  {
-    "objectID": "nicegui.html#preview",
-    "href": "nicegui.html#preview",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "財布に500円。何が食べられる？",
-    "text": "財布に500円。何が食べられる？\n\n\n\n予算を入力\n\n\n\n\n料理を選ぶ\n\n\n\n\n詳細を読む\n\n\n\n\n\n動かしてみる（main.py）　予算を入れ直さずに別の料理と比べられる？"
-  },
-  {
-    "objectID": "nicegui.html#guide",
-    "href": "nicegui.html#guide",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "作りたい機能から探す",
-    "text": "作りたい機能から探す\n\n\n\n\nやりたいこと\nコードと解説\n\n\n\n\n便利な機能を足す\nレシピ一覧・抽選・タイマー・表の検索\n\n\nまず動かす\n起動と停止・クリックで関数を呼ぶ\n\n\n画面を組む\n縦・横・カード・色と文字・画面切り替え\n\n\n入力を受け取る\nパーツ早見表・空欄の確認・選択と同時に計算\n\n\n一覧を作る\n追加と削除・絞り込み・行ごとのボタン\n\n\n操作をつなぐ\n状態の管理・学食アプリ全体・動作確認\n\n\n自分の企画に応用する\n診断・課題管理・最終課題のAPIと接続"
-  },
-  {
-    "objectID": "nicegui.html#section-3",
-    "href": "nicegui.html#section-3",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "",
-    "text": "入力に応じて表示を変える"
-  },
-  {
-    "objectID": "nicegui.html#controls",
-    "href": "nicegui.html#controls",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "入力に合うパーツを選ぶ",
-    "text": "入力に合うパーツを選ぶ\n\n\n\n\n\n入れてほしいもの\n書き方\n.value の例\n\n\n\n\n検索語\nui.input(\"料理名\")\n\"カレー\"\n\n\n長い感想\nui.textarea(\"感想\")\n\"また食べたい\"\n\n\n数量・金額\nui.number(\"予算\", value=500)\n500\n\n\n候補から1つ\nui.radio([\"学食\", \"売店\"])\n\"学食\"\n\n\n長いリストから1つ\nui.select([\"月\", \"火\", \"水\", \"木\", \"金\"])\n\"水\"\n\n\n条件のオン・オフ\nui.checkbox(\"学割あり\")\nTrue / False\n\n\n\n\n\nvalue= で初期値を指定。ui.number の空欄や ui.radio の未選択は None\n\n公式の使用例と引数一覧（Controls）"
-  },
-  {
-    "objectID": "nicegui.html#update-label",
-    "href": "nicegui.html#update-label",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "結果を同じ場所に出す",
-    "text": "結果を同じ場所に出す\n\n\n\nfrom nicegui import ui\n\ndef calculate():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        result.set_text(\"予算を0円以上で入力してください\")\n    elif limit &lt; 350:\n        result.set_text(f\"あと{350 - limit:g}円必要です\")\n    else:\n        result.set_text(f\"残りは{limit - 350:g}円です\")\n\nbudget = ui.number(\"予算（円）\", value=500)\nui.button(\"350円のうどんを買ったら？\", on_click=calculate)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")\n\n\nset_text でラベルの中身を交換。:g は 150.0 を 150 と表示する書式"
-  },
-  {
-    "objectID": "nicegui.html#tweak-空欄と0円は同じ",
-    "href": "nicegui.html#tweak-空欄と0円は同じ",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "Tweak 空欄と0円は同じ？",
-    "text": "Tweak 空欄と0円は同じ？\n\n\n\n\n\nやってみる\n予想すること\n\n\n\n\n残金計算で空欄、0、350を試せ\nどの分岐に入る？\n\n\nlimit is None を not limit に変更せよ\nどの入力で結果が変わる？\n\n\nelse の result.set_text を ui.label に変え、500円で再計算せよ\n結果の数は？\n\n\n\n\n\n\n結果を確認\n\n空欄は入力を促し、0円なら350円不足、350円なら残り0円。not limit では0も空欄扱いになる。ui.label は呼ぶたびに新しい表示欄を作る"
-  },
-  {
-    "objectID": "nicegui.html#change",
-    "href": "nicegui.html#change",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "選んだ瞬間に合計を変える",
-    "text": "選んだ瞬間に合計を変える\n\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    result.set_text(f\"合計 {total}円\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")\n\nlist(prices) は料理名のリスト。値の変更時は on_change で再計算"
-  },
-  {
-    "objectID": "nicegui.html#演習予算内の注文か判定する",
-    "href": "nicegui.html#演習予算内の注文か判定する",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "演習：予算内の注文か判定する",
-    "text": "演習：予算内の注文か判定する\n\n\n注文画面に予算の入力欄を加え、注文か予算が変わるたびに合計と「予算内」「予算オーバー」のどちらかを表示せよ。\n\n\n予算の初期値は500円、空欄や負の値なら入力を促す表示\nカレーを選び、大盛りのオン・オフで判定を確認\n大盛りのまま予算を600円に変更し、予算ちょうどのときの判定を確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update_total():\n    total = prices[dish.value]\n    if large.value:\n        total += 100\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        status = \"予算を0円以上で入力してください\"\n    elif total &lt;= limit:\n        status = \"予算内\"\n    else:\n        status = \"予算オーバー\"\n    result.set_text(f\"合計 {total}円　{status}\")\n\nprices = {\"うどん\": 350, \"カレー\": 500}\ndish = ui.radio(list(prices), value=\"うどん\", on_change=update_total)\nlarge = ui.checkbox(\"大盛り（＋100円）\", on_change=update_total)\nbudget = ui.number(\"予算（円）\", value=500, on_change=update_total)\nresult = ui.label()\nupdate_total()\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "nicegui.html#state",
-    "href": "nicegui.html#state",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "何を残して、何を消す？",
-    "text": "何を残して、何を消す？\n\n状態（state）は、次の操作でも使う値。注文画面なら、選んだ料理と大盛りの有無\n\n\n\nやりたいこと\n操作\n残るもの\n\n\n\n\n合計を直す\nresult.set_text(\"合計 450円\")\nラベルの位置や見た目\n\n\n予算を初期値に戻す\nbudget.set_value(500)\n入力欄そのもの\n\n\n注文画面を隠す\norder.set_visibility(False)\n中のパーツと入力値\n\n\n一覧を作り直す\ncontent.clear()\n空のコンテナ\n\n\n\n\n\n\n\n\n\n\n入力欄まで消えたら\n\n\nwith content: の範囲を確認。検索欄と検索ボタンは外に置き、検索結果だけを中に置く"
-  },
-  {
-    "objectID": "nicegui.html#section-4",
-    "href": "nicegui.html#section-4",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "",
-    "text": "学食のメニューを探す"
-  },
-  {
-    "objectID": "nicegui.html#actions",
-    "href": "nicegui.html#actions",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "ワイヤーフレームから関数を決める",
-    "text": "ワイヤーフレームから関数を決める\n\n\n\n\n今いる画面\n操作\n読む値\n書き換える場所\n移動先\n\n\n\n\n予算\n探す\n予算の入力値\n見出しと料理のカード\n一覧\n\n\n一覧\n詳細\n押したカードの料理\n料理名、値段、説明\n詳細\n\n\n詳細\n一覧に戻る\nなし\nなし\n一覧\n\n\n一覧\n予算を変える\nなし\nなし\n予算\n\n\n\n\n\n\n\n\n\n\n質問\n\n\n「探す」と「一覧に戻る」は移動先が同じ。どちらも検索からやり直す必要がある？"
-  },
-  {
-    "objectID": "nicegui.html#filter-menu",
-    "href": "nicegui.html#filter-menu",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "予算内の料理だけを並べる",
-    "text": "予算内の料理だけを並べる\n\nfrom nicegui import ui\n\ndef search():\n    content.clear()\n    with content:\n        for name, price in prices.items():\n            if price &lt;= budget.value:\n                ui.label(f\"{name}　{price}円\")\n\nprices = {\"きつねうどん\": 350, \"チキンカレー\": 500, \"焼き魚定食\": 620}\nbudget = ui.select([300, 350, 500, 700], label=\"予算（円）\", value=500)\nui.button(\"探す\", on_click=search)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\nprices.items() から料理名と価格を順に取り出す。700円の次に350円で再検索"
-  },
-  {
-    "objectID": "nicegui.html#tweak-何も出ないのは故障",
-    "href": "nicegui.html#tweak-何も出ないのは故障",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "Tweak 何も出ないのは故障？",
-    "text": "Tweak 何も出ないのは故障？\n\n対象：予算内の料理だけを並べる\n\n\n\n\n\n\n\n\nやってみる\nヒント\n\n\n\n\n300円を選んで「探す」を押せ\n押す前との違いは分かる？\n\n\n表示した料理の件数を数えよ\nループ前に count = 0、表示のたびに count += 1\n\n\n0件なら「該当なし」と表示せよ\nif count == 0: をどの深さに置く？\n\n\n\n\n\n\n判定の位置を確認\n\nwith content: の中、for と同じ深さでループの後に判定する。最初の料理が予算を超えても、次の料理は予算内かもしれない"
-  },
-  {
-    "objectID": "nicegui.html#card-button",
-    "href": "nicegui.html#card-button",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "押したカードの料理名を表示する",
-    "text": "押したカードの料理名を表示する\n\nfrom nicegui import ui\n\ndef add_card(name):\n    def show_detail():\n        result.set_text(name)\n\n    with ui.card():\n        ui.label(name)\n        ui.button(\"詳細\", on_click=show_detail)\n\nwith ui.row():\n    for dish in [\"きつねうどん\", \"チキンカレー\", \"焼き魚定食\"]:\n        add_card(dish)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "nicegui.html#closure",
-    "href": "nicegui.html#closure",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "どのボタンからも最後の料理が出るのはなぜ？",
-    "text": "どのボタンからも最後の料理が出るのはなぜ？\n\n\n\nfor の変数 dish は周回ごとに上書きされる。関数が dish を直接読むと、クリック時には最後の料理になっている\nカードを作る関数を呼ぶたびに、そのときの name を使う show_detail ができる。外側の関数が終わっても内側の関数は name を参照できる（クロージャ、closure）"
-  },
-  {
-    "objectID": "nicegui.html#料理の情報をまとめて渡す",
-    "href": "nicegui.html#料理の情報をまとめて渡す",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "料理の情報をまとめて渡す",
-    "text": "料理の情報をまとめて渡す\n\n詳細には説明も必要。料理ごとに辞書を作り、add_card(item) に辞書ごと渡す\n\n\n\nitem のキー\n例\n使う場所\n\n\n\n\nid\n2\n同じ名前の料理も区別できる番号\n\n\nname\n\"チキンカレー\"\n一覧と詳細の料理名\n\n\nprice\n500\n予算との比較、値段の表示\n\n\nmessage\n\"中辛。サラダ付き\"\n詳細の説明文\n\n\n\n\n値段は数値で持ち、表示するときに「円」を付ける。\"500円\" のままでは予算の数値と比較できない"
-  },
-  {
-    "objectID": "nicegui.html#menu-app",
-    "href": "nicegui.html#menu-app",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "予算・一覧・詳細をつなぐ",
-    "text": "予算・一覧・詳細をつなぐ\n\n下のコード全体を main.py に保存し、ターミナルから起動する\n\n\n\n関数\n役割\n\n\n\n\nshow_screen\n指定した名前の画面だけを表示\n\n\nsearch\n入力を確認し、一覧を作り直してから表示\n\n\nadd_card\n料理のカードを作り、その料理用の show_result を登録\n\n\nshow_result\n詳細のラベルを書き換えてから表示\n\n\nshow_main\n作っておいた一覧を再表示\n\n\n\n\n\n学食アプリの main.py を表示\nfrom nicegui import ui\n\nitems = [\n    {\"id\": 1, \"name\": \"きつねうどん\", \"price\": 350, \"message\": \"甘いお揚げとねぎ入り\"},\n    {\"id\": 2, \"name\": \"チキンカレー\", \"price\": 500, \"message\": \"中辛。サラダ付き\"},\n    {\"id\": 3, \"name\": \"焼き魚定食\", \"price\": 620, \"message\": \"小鉢とみそ汁付き\"},\n]\n\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\n\ndef show_top():\n    show_screen(\"top\")\n\n\ndef show_main():\n    show_screen(\"main\")\n\n\ndef add_card(item):\n    def show_result():\n        title.set_text(item[\"name\"])\n        price.set_text(f\"{item['price']}円\")\n        message.set_text(item[\"message\"])\n        show_screen(\"result\")\n\n    with ui.card().classes(\"w-full gap-2\"):\n        ui.label(item[\"name\"]).classes(\"text-lg font-bold\")\n        with ui.row().classes(\"w-full items-center justify-between\"):\n            ui.label(f\"{item['price']}円\")\n            ui.button(\"詳細\", on_click=show_result, color=\"teal\")\n\n\ndef search():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        ui.notify(\"予算を0円以上で入力してください\")\n        return\n\n    content.clear()\n    count = 0\n    with content:\n        for item in items:\n            if item[\"price\"] &lt;= limit:\n                add_card(item)\n                count += 1\n        if count == 0:\n            ui.label(\"該当なし。予算を上げてみてください\")\n    heading.set_text(f\"{limit:g}円以内のメニュー（{count}件）\")\n    show_main()\n\n\nwith ui.column().classes(\"w-full max-w-sm\") as top_screen:\n    ui.label(\"今日の学食\").classes(\"text-2xl font-bold text-teal-700\")\n    budget = ui.number(\"予算（円）\", value=500).classes(\"w-full\")\n    ui.button(\"メニューを探す\", on_click=search, color=\"teal\")\n\nwith ui.column().classes(\"w-full max-w-sm\") as main_screen:\n    heading = ui.label().classes(\"text-xl font-bold text-teal-700\")\n    content = ui.column().classes(\"w-full\")\n    ui.button(\"予算を変える\", on_click=show_top)\n\nwith ui.column().classes(\"w-full max-w-sm\") as result_screen:\n    title = ui.label().classes(\"text-2xl font-bold text-teal-700\")\n    price = ui.label().classes(\"text-lg font-bold\")\n    message = ui.label()\n    ui.button(\"一覧に戻る\", on_click=show_main)\n\nshow_top()\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "nicegui.html#画面の幅とボタンの位置をそろえる",
-    "href": "nicegui.html#画面の幅とボタンの位置をそろえる",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "画面の幅とボタンの位置をそろえる",
-    "text": "画面の幅とボタンの位置をそろえる\n\n\n\n\n\n\n\n\n\n場所\nクラス\n効果\n\n\n\n\n一覧画面\nw-full max-w-sm\n狭い画面では幅いっぱい。広い画面では最大幅を制限\n\n\n一覧の箱とカード\nw-full\n親の幅いっぱいに広げる\n\n\n値段とボタンの行\nw-full justify-between\n行の余った幅を値段とボタンの間に配分\n\n\n同じ行\nitems-center\n値段とボタンの上下の中心をそろえる\n\n\n\n\n学食アプリの値段とボタンを囲む ui.row() から w-full を外し、位置を比べよ。"
-  },
-  {
-    "objectID": "nicegui.html#checks",
-    "href": "nicegui.html#checks",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "もう一度操作して確かめる",
-    "text": "もう一度操作して確かめる\n\n対象：学食アプリ\n\n\n\n\n\n\n\n操作\n確かめること\n\n\n\n\n空欄で検索\n入力を促す通知が出て、予算の画面に残る\n\n\n0円で検索\n0件と表示され、予算を変えられる\n\n\n500円で検索\nちょうど500円のカレーも選べる\n\n\nカレーの詳細 → 戻る → うどんの詳細\n説明も値段も、うどんのものに変わる\n\n\n戻る → 予算を変える\n入力欄に500が残っている\n\n\n350円で再検索\nうどんだけが残り、前のカードと重複しない\n\n\n\n\n戻るときは表示の切り替えだけ。探し直すときは古い結果を消してから作り直す"
-  },
-  {
-    "objectID": "nicegui.html#adapt",
-    "href": "nicegui.html#adapt",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "別のアプリに置き換えるなら",
-    "text": "別のアプリに置き換えるなら\n\n\n\n\n\n\n\n\n\n\nアプリ\n入力\n残しておく状態\n結果の出し方\n\n\n\n\n時間割\nui.select で曜日\n選んだ曜日と授業一覧\n授業ごとのボタンで教室と持ち物を表示\n\n\n診断\nui.radio で回答\n各質問の回答\n回答の組み合わせで結果文を選択\n\n\n課題管理\nui.input で課題名\n課題のリスト\n未完了の課題だけを表示\n\n\n\n\n自分のワイヤーフレームから、操作と移動先の表を作り、戻ったときに残す値と、やり直すときに消す値を区別せよ。"
-  },
-  {
-    "objectID": "nicegui.html#diagnosis",
-    "href": "nicegui.html#diagnosis",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "診断で未回答を見逃さない",
-    "text": "診断で未回答を見逃さない\n\nfrom nicegui import ui\n\ndef recommend():\n    if taste.value is None or hurry.value is None:\n        result.set_text(\"両方の質問に答えてください\")\n    elif hurry.value == \"はい\":\n        result.set_text(\"きつねうどん\")\n    elif taste.value == \"辛いもの\":\n        result.set_text(\"チキンカレー\")\n    else:\n        result.set_text(\"焼き魚定食\")\n\nui.label(\"今の気分は？\")\ntaste = ui.radio([\"辛いもの\", \"あっさり\"])\nui.label(\"急いでいる？\")\nhurry = ui.radio([\"はい\", \"いいえ\"])\nui.button(\"おすすめを見る\", on_click=recommend)\nresult = ui.label()\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "nicegui.html#tasks",
-    "href": "nicegui.html#tasks",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "入力した項目をリストに残す",
-    "text": "入力した項目をリストに残す\n\n\n\nfrom nicegui import ui\n\ndef add_task():\n    name = field.value.strip()\n    if not name:\n        ui.notify(\"課題名を入力してください\")\n        return\n    tasks.append(name)\n    field.set_value(\"\")\n    content.clear()\n    with content:\n        for task in tasks:\n            ui.label(task)\n\ntasks = []\nfield = ui.input(\"課題名\")\nui.button(\"追加\", on_click=add_task)\ncontent = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\nstrip() で前後の空白を除く。clear() で表示を消しても tasks は残る。サーバーを再起動すると空に戻る"
-  },
-  {
-    "objectID": "nicegui.html#api-handoff",
-    "href": "nicegui.html#api-handoff",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "モックから最終課題へ",
-    "text": "モックから最終課題へ\n\n学食アプリの仮データを、最終課題のテンプレートに移す場合\n\n\n\n\n\n\n\nファイル\n変更するところ\n\n\n\n\ndata.json\nitems に料理の辞書を並べる。各料理に price も追加\n\n\nmain.py\nitems のリストを消し、search ではテンプレートの get_data()[\"items\"] から料理を取り出す。取り出した料理に対して予算の判定と add_card を実行\n\n\n\n\n\n\n\n\n\n\nJSONだけで内容を変えられる？\n\n\n料理名や説明文はJSONに置く。「詳細」「一覧に戻る」など操作の名前は main.py に書いてよい。JSONの料理名を変え、再検索して一覧と詳細の両方を確認"
-  },
-  {
-    "objectID": "nicegui.html#section-5",
-    "href": "nicegui.html#section-5",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "",
-    "text": "アプリ制作のレシピ"
-  },
-  {
-    "objectID": "nicegui.html#recipes",
-    "href": "nicegui.html#recipes",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "作りたい機能を選ぶ",
-    "text": "作りたい機能を選ぶ\n\n各レシピはコード全体を main.py に貼り、ターミナルから起動して試す\n\n\n\nやりたいこと\nレシピ\n\n\n\n\n見せ方を変える\nヒント・タブ・画像の切り替え\n\n\n入力してもらう\nスライダー・カレンダー・星の評価・レビュー演習\n\n\n操作を受け付ける\nEnterキー・ボタンの有効化・確認ダイアログ\n\n\nクイズやゲームを作る\n重複なしの抽選・タイマー・進捗バー・得点とリセット\n\n\n結果を活用する\n表の検索・ダウンロード\n\n\n\n\n組み合わせるときは from nicegui import ui を先頭、ui.run(...) を末尾に各1回。変数名や関数名が重なったら、呼び出す側も含めて変更"
-  },
-  {
-    "objectID": "nicegui.html#recipe-hint",
-    "href": "nicegui.html#recipe-hint",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "必要なときだけヒントを開く",
-    "text": "必要なときだけヒントを開く\n\n\n\nfrom nicegui import ui\n\nui.label(\"Q. 2進数の101は10進数でいくつ？\")\nwith ui.expansion(\"ヒント\"):\n    ui.label(\"右から1、2、4の位\")\nwith ui.expansion(\"答えと解説\"):\n    ui.label(\"4 + 0 + 1 で5\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.expansion は開閉できる箱。解説やよくある質問にも使える"
-  },
-  {
-    "objectID": "nicegui.html#recipe-tabs",
-    "href": "nicegui.html#recipe-tabs",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "曜日をタブで切り替える",
-    "text": "曜日をタブで切り替える\n\n\n\nfrom nicegui import ui\n\nwith ui.tabs() as days:\n    mon = ui.tab(\"月曜\")\n    tue = ui.tab(\"火曜\")\n\nwith ui.tab_panels(days, value=mon):\n    with ui.tab_panel(mon):\n        ui.label(\"1限　英語\")\n    with ui.tab_panel(tue):\n        ui.label(\"2限　情報処理\")\n        ui.label(\"3限　統計学\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nui.tab が見出し、ui.tab_panel が中身。value=mon が最初に開くタブ（tab）"
-  },
-  {
-    "objectID": "nicegui.html#recipe-photo",
-    "href": "nicegui.html#recipe-photo",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "選んだ画面の見本を表示する",
-    "text": "選んだ画面の見本を表示する\n\n\n\nfrom nicegui import ui\n\ndef change():\n    picture.set_source(files[choice.value])\n\nfiles = {\"予算\": \"budget.png\",\n         \"詳細\": \"dish.png\"}\nchoice = ui.radio(list(files), value=\"予算\",\n                  on_change=change)\npicture = ui.image(files[\"予算\"])\npicture.classes(\"w-48\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nbudget.png と dish.png を保存し、main.py と同じフォルダに置く\nset_source で画像を交換。自分の写真を使うなら辞書のファイル名も変更"
-  },
-  {
-    "objectID": "nicegui.html#recipe-slider",
-    "href": "nicegui.html#recipe-slider",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "スライダーで人数を決めて割り勘する",
-    "text": "スライダーで人数を決めて割り勘する\n\n\n\nimport math\nfrom nicegui import ui\n\ndef split():\n    n = people.value\n    share = math.ceil(3000 / n)\n    result.set_text(f\"{n}人なら1人{share}円\")\n\nui.label(\"部屋代 3000円\")\npeople = ui.slider(min=1, max=10, value=4,\n                   on_change=split)\nresult = ui.label()\nsplit()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nつまみをドラッグ。0人で割らないように最小値は1。math.ceil は端数を切り上げる。7人だと合計はいくら余る？"
-  },
-  {
-    "objectID": "nicegui.html#recipe-date",
-    "href": "nicegui.html#recipe-date",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "カレンダーで締切日を選ぶ",
-    "text": "カレンダーで締切日を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef update():\n    if day.value is None:\n        result.set_text(\"締切は未定\")\n    else:\n        result.set_text(f\"締切：{day.value}\")\n\nresult = ui.label(\"締切は未定\")\nday = ui.date(on_change=update)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nday.value は \"2026-04-15\" のような文字列。同じ日をもう一度押して選択を解除すると None"
-  },
-  {
-    "objectID": "nicegui.html#recipe-stars",
-    "href": "nicegui.html#recipe-stars",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "星で満足度を選ぶ",
-    "text": "星で満足度を選ぶ\n\n\n\nfrom nicegui import ui\n\ndef rate():\n    if stars.value:\n        result.set_text(f\"評価は星{stars.value}つ\")\n    else:\n        result.set_text(\"未評価\")\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0,\n                  on_change=rate)\nresult = ui.label(\"未評価\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n星の数は stars.value。映画や本のレビューにも使える。max を変えるとどうなる？"
-  },
-  {
-    "objectID": "nicegui.html#recipe-enter",
-    "href": "nicegui.html#recipe-enter",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "英単語をEnterキーで投稿する",
-    "text": "英単語をEnterキーで投稿する\n\n\n\nfrom nicegui import ui\n\ndef post():\n    text = field.value.strip()\n    if not text:\n        ui.notify(\"英単語を入力してください\")\n        return\n    with timeline:\n        ui.chat_message(text, sent=True)\n    field.set_value(\"\")\n\nfield = ui.input(\"英単語\")\nfield.on(\"keydown.enter\", post)\nui.button(\"投稿\", on_click=post)\ntimeline = ui.column()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n英字入力で試す。日本語では変換確定のEnterでも投稿されるので、投稿ボタンだけにするとよい"
-  },
-  {
-    "objectID": "nicegui.html#recipe-enable",
-    "href": "nicegui.html#recipe-enable",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "確認するまで提出ボタンを押せなくする",
-    "text": "確認するまで提出ボタンを押せなくする\n\n\n\nfrom nicegui import ui\n\ndef update():\n    submit.set_enabled(checked.value)\n\ndef send():\n    ui.notify(\"提出しました\")\n\nchecked = ui.checkbox(\"内容を確認した\",\n                      on_change=update)\nsubmit = ui.button(\"提出\", on_click=send)\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n最初の update() でボタンを無効にする。チェックを外すとどうなる？"
-  },
-  {
-    "objectID": "nicegui.html#recipe-confirm",
-    "href": "nicegui.html#recipe-confirm",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "削除する前に確認する",
-    "text": "削除する前に確認する\n\n\n\nfrom nicegui import ui\n\ndef erase():\n    memo.set_value(\"\")\n    dialog.close()\n\nmemo = ui.textarea(\"下書き\")\nwith ui.dialog() as dialog:\n    with ui.card():\n        ui.label(\"下書きを消しますか？\")\n        with ui.row():\n            ui.button(\"戻る\",\n                      on_click=dialog.close)\n            ui.button(\"消す\", on_click=erase)\n\nui.button(\"削除\", on_click=dialog.open)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nダイアログ（dialog）を開いた時点では下書きを残す。「消す」を選んだ場合だけ erase を実行"
-  },
-  {
-    "objectID": "nicegui.html#recipe-draw",
-    "href": "nicegui.html#recipe-draw",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "抽選で当たった人を候補から外す",
-    "text": "抽選で当たった人を候補から外す\n\n\n\nimport random\nfrom nicegui import ui\n\ndef draw():\n    name = random.choice(names)\n    names.remove(name)\n    result.set_text(f\"次は{name}さん\")\n    if not names:\n        button.disable()\n\nnames = [\"青木\", \"石井\", \"上田\"]\nresult = ui.label(\"発表順を決めよう\")\nbutton = ui.button(\"抽選\", on_click=draw)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nrandom.choice はリストから1つ選ぶ。全員が出たらボタンを無効にする。名前が同じ人は番号で区別"
-  },
-  {
-    "objectID": "nicegui.html#recipe-timer",
-    "href": "nicegui.html#recipe-timer",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "少し待ってから答えを出す",
-    "text": "少し待ってから答えを出す\n\n\n\nfrom nicegui import ui\n\ndef reveal():\n    answer.set_text(\"答えは library\")\n    start.enable()\n\ndef ask():\n    answer.set_text(\"図書館を英語で言うと？\")\n    start.disable()\n    ui.timer(3, reveal, once=True)\n\nanswer = ui.label()\nstart = ui.button(\"出題\", on_click=ask)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nonce=True なら3秒後に1回だけ実行。待っている間は再出題を防ぐ。time.sleep で画面の処理を止めずに済む"
-  },
-  {
-    "objectID": "nicegui.html#recipe-progress",
-    "href": "nicegui.html#recipe-progress",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "クイズの残りの問題数を表示する",
-    "text": "クイズの残りの問題数を表示する\n\n\n\nfrom nicegui import ui\n\ndef update():\n    done = 0\n    for question in questions:\n        if question.value is not None:\n            done += 1\n    bar.set_value(done / len(questions))\n    n = len(questions) - done\n    left.set_text(f\"残り{n}問\")\n\nquestions = []\nfor text in [\"1 + 1 は？\", \"2 × 2 は？\"]:\n    ui.label(text)\n    q = ui.radio([2, 4], on_change=update)\n    questions.append(q)\nbar = ui.linear_progress(show_value=False)\nleft = ui.label()\nupdate()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n進捗バー（progress bar）に渡す値は0〜1。回答を変えても二重に数えないように、毎回数え直す"
-  },
-  {
-    "objectID": "nicegui.html#recipe-counter",
-    "href": "nicegui.html#recipe-counter",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "得点を増やす・最初からやり直す",
-    "text": "得点を増やす・最初からやり直す\n\n\n\nfrom nicegui import ui\n\ndef add():\n    game[\"score\"] += 10\n    score.set_text(f\"{game['score']}点\")\n\ndef reset():\n    game[\"score\"] = 0\n    score.set_text(\"0点\")\n\ngame = {\"score\": 0}\nscore = ui.label().classes(\"text-3xl\")\nwith ui.row():\n    ui.button(\"正解\", on_click=add)\n    ui.button(\"最初から\", on_click=reset)\nreset()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n計算には辞書の数値を使う。やり直すときは表示と数値の両方を戻す"
-  },
-  {
-    "objectID": "nicegui.html#recipe-table",
-    "href": "nicegui.html#recipe-table",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "教室名や科目名で表を検索する",
-    "text": "教室名や科目名で表を検索する\n\n\n\nfrom nicegui import ui\n\ndef search():\n    table.set_filter(word.value)\n\nrows = [\n    {\"科目\": \"英語\", \"教室\": \"A101\"},\n    {\"科目\": \"統計学\", \"教室\": \"B203\"},\n    {\"科目\": \"情報処理\", \"教室\": \"A102\"},\n]\nword = ui.input(\"科目・教室\", on_change=search)\ntable = ui.table(rows=rows, row_key=\"科目\")\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n辞書のキーが列名になる。row_key は各行を区別できる列。A1 と入力してから消してみよう"
-  },
-  {
-    "objectID": "nicegui.html#recipe-save",
-    "href": "nicegui.html#recipe-save",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "書いたメモをファイルで持ち帰る",
-    "text": "書いたメモをファイルで持ち帰る\n\n\n\nfrom nicegui import ui\n\ndef save():\n    text = memo.value\n    if not text.strip():\n        ui.notify(\"メモが空です\")\n        return\n    ui.download.content(text, \"memo.txt\")\n\nmemo = ui.textarea(\"今日の振り返り\")\nui.button(\"保存\", on_click=save)\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\nブラウザからテキストファイルをダウンロードする。改行を含むメモを書いて、保存先のファイルを開いてみよう"
-  },
-  {
-    "objectID": "nicegui.html#recipe-combo",
-    "href": "nicegui.html#recipe-combo",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "演習：星を選んでレビューを送る",
-    "text": "演習：星を選んでレビューを送る\n\n\n星の評価とボタンの有効化を組み合わせ、星を選ぶと送信できるレビュー画面のモックを作れ。\n\n\n初期状態は未評価、送信ボタンは無効\n星を選んだらボタンを有効化\n送信時に選んだ星の数を通知し、星とボタンを初期状態に戻す\n\n\n星を選び直してから送信。通知に最後の星の数が出るか、続けて送信できてしまわないか確認\n\n\n\n解答例を表示\nfrom nicegui import ui\n\ndef update():\n    if stars.value:\n        send.enable()\n    else:\n        send.disable()\n\ndef submit():\n    ui.notify(f\"星{stars.value}つで送信しました\")\n    stars.set_value(0)\n\nui.label(\"今日のランチは？\")\nstars = ui.rating(max=5, value=0, on_change=update)\nsend = ui.button(\"送信\", on_click=submit)\nupdate()\nui.run(host=\"127.0.0.1\")"
-  },
-  {
-    "objectID": "final-project.html#peek-bonus",
-    "href": "final-project.html#peek-bonus",
-    "title": "最終課題",
-    "section": "加点 外部APIを使う",
-    "text": "加点 外部APIを使う\n\n外部API：main.py の外で動くAPI。公開APIも、自分で立てたAPIも含む\n\nmain.py が外部APIからデータを取得して表示する作品は、加点する\nAPIから取得したデータは、JSONに書かなくてよい\n\n\n\n\n種類\n例\n\n\n\n\n公開API\nWikipedia API、東京都オープンデータAPI\n\n\n自作API\n自分で立てた api.py（作り方）\n\n\n\n\n\n\n\n\n\n\n公開APIを使う条件\n\n\n\nAPIキー（利用登録で発行される文字列）が要らないAPIに限る\n\nキーが要るAPIでは、提出したコードにキーが残る\n\nそのAPIの利用条件（Wikipedia API の User-Agent など）を守る\n1回の操作で大量のリクエストを送らない（for 文で何十回も呼ぶなど）"
-  },
-  {
-    "objectID": "final-project.html#jsonからデータを読む",
-    "href": "final-project.html#jsonからデータを読む",
-    "title": "最終課題",
-    "section": "JSONからデータを読む",
-    "text": "JSONからデータを読む\n\nmain.py の先頭にある、JSONファイルを読む関数\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n\n\n呼び出し\n返すデータ\n\n\n\n\nget_data()\nJSON全体\n\n\nget_item(1)\nid が1のデータ（なければ \"error\" の辞書）"
-  },
-  {
-    "objectID": "final-project.html#section-1",
-    "href": "final-project.html#section-1",
-    "title": "最終課題",
-    "section": "",
-    "text": "（参考）自作APIからデータを取得する"
-  },
-  {
-    "objectID": "final-project.html#peek-self-api",
-    "href": "final-project.html#peek-self-api",
-    "title": "最終課題",
-    "section": "（参考）データを返す処理を api.py に分ける",
-    "text": "（参考）データを返す処理を api.py に分ける\n\nmain.py では、get_item() の中身だけを自作APIの呼び出しに替える\n\n\nmain.py の外で動くAPIなので、加点の対象になる"
-  },
-  {
-    "objectID": "final-project.html#参考api.py",
-    "href": "final-project.html#参考api.py",
-    "title": "最終課題",
-    "section": "（参考）api.py",
-    "text": "（参考）api.py\n\n\n\n\nURL\n返すデータ\n\n\n\n\n/api/data\nJSON全体\n\n\n/api/item?id=1\nid が1のデータ\n\n\n\n\n\napi.py を表示\n\"\"\"\nAPI server for the final project. Start this file before main.py.\n\"\"\"\n\nfrom fastapi import FastAPI\nfrom pathlib import Path\nimport json\nimport uvicorn\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\napi = FastAPI()\n\n# API endpoints\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id: int):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\napi.add_api_route(\"/api/data\", get_data)\napi.add_api_route(\"/api/item\", get_item)\n\nuvicorn.run(api, port=8000)\n\n\n\nmain.py の get_data() と get_item() が、ほぼそのまま api.py に移る"
-  },
-  {
-    "objectID": "final-project.html#参考main.py-の-get_item-を書き換える",
-    "href": "final-project.html#参考main.py-の-get_item-を書き換える",
-    "title": "最終課題",
-    "section": "（参考）main.py の get_item() を書き換える",
-    "text": "（参考）main.py の get_item() を書き換える\n\n\nmain.py の DATA_FILE、get_data()、get_item() を消し、下のコードに置き換える\n\nfrom pathlib import Path と import json も不要になる\n\n画面のコードは変えなくてよい（get_item() が返すデータの形は同じ）\n\nimport requests\n\nAPI_URL = \"http://127.0.0.1:8000/api\"\n\ndef get_item(id):\n    params = {\"id\": id}\n    response = requests.get(f\"{API_URL}/item\", params=params, timeout=5)\n    response.raise_for_status()\n    return response.json()"
-  },
-  {
-    "objectID": "final-project.html#参考自作apiを動かす",
-    "href": "final-project.html#参考自作apiを動かす",
-    "title": "最終課題",
-    "section": "（参考）自作APIを動かす",
-    "text": "（参考）自作APIを動かす\n\n\nターミナルを2つ開く\n1つ目のターミナルで api.py を起動し、ブラウザで http://127.0.0.1:8000/api/item?id=1 を確認\n2つ目のターミナルで main.py を起動し、「データ読み込み」を確認\n\n\n\n\n\n\n\n\n症状\n原因と直し方\n\n\n\n\n「データ読み込み」で何も表示されない\napi.py が起動していない（エラーは main.py のターミナルに出る）\n\n\napi.py を変更しても応答が変わらない\napi.py は自動では再起動しない。Ctrl + C で止めて起動し直す\n\n\napi.py のターミナルに error while attempting to bind on address と出て止まる\n前に起動した api.py が別のターミナルで動いている。そちらを Ctrl + C で止めてから起動し直す\n\n\n\n\n\n\n\n\n\n\n解凍したフォルダで確認するとき\n\n\n元のフォルダで起動した api.py を止めてから確認する。動いたままなら、main.py は元のフォルダにある data.json を表示する"
-  },
-  {
-    "objectID": "api-spa.html#peek-read-json",
-    "href": "api-spa.html#peek-read-json",
-    "title": "自作API+SPA",
-    "section": "JSONファイルを読む",
-    "text": "JSONファイルを読む\n\n次のコードを read_json.py として、questions.json と同じフォルダに保存して実行する\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"questions.json\"\n\nwith open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data[\"title\"])\nあなたにぴったりの職業診断\n\n\n\n\n\n\n\nコード\n機能\n\n\n\n\nPath(__file__).parent / \"questions.json\"\nこのPythonファイルと同じフォルダにある questions.json\n\n\nopen(DATA_FILE, \"r\", encoding=\"utf-8\")\n読み込みモードで開く（encoding で文字コードを指定）\n\n\njson.load(f)\nJSONファイル → Pythonの辞書\n\n\n\n\nwith の範囲を出ると、ファイルは自動で閉じられる"
-  },
-  {
-    "objectID": "api-spa.html#peek-two-servers",
-    "href": "api-spa.html#peek-two-servers",
-    "title": "自作API+SPA",
-    "section": "サーバーを2つ起動する",
-    "text": "サーバーを2つ起動する\n\napi.py と main.py は、どちらも止めるまで動き続けるサーバー。ターミナルを2つ開き、1つずつ起動する\n\n\n\n\n\n2つ目は、メニューの「ターミナル」→「新しいターミナル」で開く\nNiceGUI も中では FastAPI で動くサーバー（api.py とはポートの番号が違う）"
-  },
-  {
-    "objectID": "nicegui.html#peek-auto-reload",
-    "href": "nicegui.html#peek-auto-reload",
-    "title": "NiceGUIで作るSPAモック",
-    "section": "オートリロード（Auto-Reload）",
-    "text": "オートリロード（Auto-Reload）\n\n\n.py を保存すると サーバーが自動で再起動し、ブラウザも更新 される\n\n入力した内容や追加したUIパーツは消える\n\n\n\n\n\n\n\n\n\nおかしいと思ったら\n\n\n次の順に試す\n\nターミナルにエラーが出ていれば、コードを直して保存（画面も自動で戻る）\nブラウザをリロード（F5）\nサーバーを再起動（ターミナルで Ctrl + C を押し、もう一度実行）"
   }
 ]

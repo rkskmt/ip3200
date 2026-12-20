@@ -199,6 +199,8 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="custom.css">
+  <!-- Not deferred: it must set its MathJax hook before MathJax loads. -->
+  <script src="double-struck.js"></script>
   <script>
   // MathJax v2's HTML-CSS renderer (Quarto hardcodes config=TeX-AMS_HTML-full)
   // measures glyph widths in the live DOM, so when its TeX webfonts arrive
@@ -258,7 +260,8 @@
   <script src="badge-ui.js" defer=""></script>
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="a116e2553fdb1e178b02f119a492a55c1589f597">
+  <script src="attention-ui.js" defer=""></script>
+  <meta name="qmd-web-source" content="a0c4133e33679c717caece66af787f77df6c7431">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -313,10 +316,10 @@ rkskmt
 </ul></li>
 </ul>
 <p>ターミナルからインストール：</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>pip install matplotlib japanize-matplotlib</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource shell number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>pip install matplotlib matplotlib-fontja</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>冒頭で import（<code>plt</code> としてインポートするのが一般的）：</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> japanize_matplotlib</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> matplotlib_fontja</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="文字化け対応" class="slide level2">
@@ -325,7 +328,7 @@ rkskmt
 <ul>
 <li>matplotlib は多くの環境で <strong>日本語が文字化け</strong> する</li>
 </ul>
-<div id="138fea14" class="cell" data-execution_count="1">
+<div id="99cb731b" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -335,7 +338,7 @@ rkskmt
 </div>
 </div>
 <ul>
-<li>そこで <strong><code>import japanize_matplotlib</code></strong>
+<li>そこで <strong><code>import matplotlib_fontja</code></strong>
 <ul>
 <li>これだけで解決</li>
 </ul></li>
@@ -352,7 +355,7 @@ rkskmt
 <div class="callout-content">
 <ul>
 <li><code>rcParams["font.family"]</code> は環境差で失敗しやすい</li>
-<li>日本語表示は <strong><code>japanize_matplotlib</code> に任せる</strong></li>
+<li>日本語表示は <strong><code>matplotlib_fontja</code> に任せる</strong></li>
 </ul>
 </div>
 </div>
@@ -426,10 +429,10 @@ rkskmt
 <section id="まずは点のプロット" class="slide level2">
 <h2>まずは点のプロット</h2>
 <div class="slide-body">
-<div id="2a7adaaa" class="cell" data-execution_count="2">
+<div id="6970e965" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb4-4"><a aria-label="4"></a></span>
 <span id="cb4-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb4-6"><a aria-label="6"></a>temp_2024 <span class="op">=</span> np.array([<span class="fl">7.1</span>, <span class="fl">8.0</span>, <span class="fl">9.6</span>, <span class="fl">17.1</span>, <span class="fl">20.0</span>, <span class="fl">23.1</span>, <span class="fl">28.7</span>, <span class="fl">29.0</span>, <span class="fl">26.6</span>, <span class="fl">20.6</span>, <span class="fl">13.7</span>, <span class="fl">8.1</span>])</span>
@@ -456,10 +459,10 @@ rkskmt
 <section id="peek-line-code" class="slide level2">
 <h2>点に線を付け足す</h2>
 <div class="slide-body">
-<div id="c6543aad" class="cell" data-execution_count="3">
+<div id="2577c82a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb5-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb5-4"><a aria-label="4"></a></span>
 <span id="cb5-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb5-6"><a aria-label="6"></a>temp_2024 <span class="op">=</span> np.array([<span class="fl">7.1</span>, <span class="fl">8.0</span>, <span class="fl">9.6</span>, <span class="fl">17.1</span>, <span class="fl">20.0</span>, <span class="fl">23.1</span>, <span class="fl">28.7</span>, <span class="fl">29.0</span>, <span class="fl">26.6</span>, <span class="fl">20.6</span>, <span class="fl">13.7</span>, <span class="fl">8.1</span>])</span>
@@ -562,12 +565,12 @@ rkskmt
 </div>
 </div>
 </div>
-<div id="612f2e39" class="cell" data-execution_count="4">
+<div id="9b370127" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb6-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb6-4"><a aria-label="4"></a></span>
 <span id="cb6-5"><a aria-label="5"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">200</span>)</span>
 <span id="cb6-6"><a aria-label="6"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> x <span class="op">+</span> <span class="dv">3</span></span>
@@ -590,10 +593,10 @@ rkskmt
 <li>その後<code>plt.legend()</code>を呼ぶ</li>
 </ul></li>
 </ul>
-<div id="45cf1fa2" class="cell" data-execution_count="5">
+<div id="69543d21" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb7-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb7-4"><a aria-label="4"></a></span>
 <span id="cb7-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb7-6"><a aria-label="6"></a>temp_1900 <span class="op">=</span> np.array([<span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">5.7</span>, <span class="fl">11.4</span>, <span class="fl">17.3</span>, <span class="fl">19.3</span>, <span class="fl">22.8</span>, <span class="fl">26.1</span>, <span class="fl">22.6</span>, <span class="fl">16.5</span>, <span class="fl">11.0</span>, <span class="fl">5.5</span>])</span>
@@ -660,10 +663,10 @@ rkskmt
 <li><code>plt.title()</code> で <strong>グラフタイトル</strong></li>
 <li><code>plt.grid(True)</code> で <strong>グリッド線</strong></li>
 </ul>
-<div id="8732b88b" class="cell" data-execution_count="6">
+<div id="e4538818" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb8-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb8-4"><a aria-label="4"></a></span>
 <span id="cb8-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb8-6"><a aria-label="6"></a>temp_1900 <span class="op">=</span> np.array([<span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">5.7</span>, <span class="fl">11.4</span>, <span class="fl">17.3</span>, <span class="fl">19.3</span>, <span class="fl">22.8</span>, <span class="fl">26.1</span>, <span class="fl">22.6</span>, <span class="fl">16.5</span>, <span class="fl">11.0</span>, <span class="fl">5.5</span>])</span>
@@ -714,10 +717,10 @@ rkskmt
 <li><code>plt.xlim(a, b)</code> / <code>plt.ylim(a, b)</code> で軸の範囲を固定</li>
 <li>何も指定しないと <strong>データの範囲＋少し余白</strong> が自動で選ばれる</li>
 </ul>
-<div id="e447fb6b" class="cell" data-execution_count="7">
+<div id="3a136ee1" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb9-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb9-4"><a aria-label="4"></a></span>
 <span id="cb9-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb9-6"><a aria-label="6"></a>temp_1900 <span class="op">=</span> np.array([<span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">5.7</span>, <span class="fl">11.4</span>, <span class="fl">17.3</span>, <span class="fl">19.3</span>, <span class="fl">22.8</span>, <span class="fl">26.1</span>, <span class="fl">22.6</span>, <span class="fl">16.5</span>, <span class="fl">11.0</span>, <span class="fl">5.5</span>])</span>
@@ -814,10 +817,10 @@ rkskmt
 <div style="text-align:center; font-family:monospace;">
 <p>1 │ 2<br> ─┼─<br> 3 │ 4</p>
 </div>
-<div id="e1ddbb5f" class="cell" data-execution_count="8">
+<div id="512687e5" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb10-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb10-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb10-4"><a aria-label="4"></a></span>
 <span id="cb10-5"><a aria-label="5"></a>months <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
 <span id="cb10-6"><a aria-label="6"></a>temp_1900 <span class="op">=</span> np.array([<span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">5.7</span>, <span class="fl">11.4</span>, <span class="fl">17.3</span>, <span class="fl">19.3</span>, <span class="fl">22.8</span>, <span class="fl">26.1</span>, <span class="fl">22.6</span>, <span class="fl">16.5</span>, <span class="fl">11.0</span>, <span class="fl">5.5</span>])</span>
@@ -866,7 +869,7 @@ rkskmt
 <section id="ここまでで仕上げたグラフ" class="slide level2">
 <h2>ここまでで仕上げたグラフ</h2>
 <div class="slide-body">
-<div id="4022b74a" class="cell" data-execution_count="9">
+<div id="174e4673" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -894,10 +897,10 @@ rkskmt
 <li><code>alpha</code> で <strong>透明度</strong> を指定すると重なりが見やすい</li>
 </ul></li>
 </ul>
-<div id="cd468e47" class="cell" data-execution_count="10">
+<div id="988ca935" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb11-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb11-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb11-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb11-4"><a aria-label="4"></a></span>
 <span id="cb11-5"><a aria-label="5"></a>data <span class="op">=</span> np.loadtxt(<span class="st">"data/tokyo_temp_annual.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb11-6"><a aria-label="6"></a>year <span class="op">=</span> data[:, <span class="dv">0</span>]      <span class="co"># 1列目：年</span></span>
@@ -943,10 +946,10 @@ rkskmt
 </ul></li>
 </ul>
 <div class="fig">
-<div id="90a4562b" class="cell" data-execution_count="11">
+<div id="de6152b5" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb12-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb12-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb12-4"><a aria-label="4"></a></span>
 <span id="cb12-5"><a aria-label="5"></a>income <span class="op">=</span> np.array([</span>
 <span id="cb12-6"><a aria-label="6"></a>    <span class="dv">280</span>, <span class="dv">310</span>, <span class="dv">330</span>, <span class="dv">350</span>, <span class="dv">360</span>, <span class="dv">380</span>, <span class="dv">400</span>, <span class="dv">410</span>, <span class="dv">430</span>, <span class="dv">450</span>, <span class="dv">470</span>, <span class="dv">500</span>, <span class="dv">520</span>, <span class="dv">450</span>, <span class="dv">470</span>, <span class="dv">500</span>, <span class="dv">520</span>, <span class="dv">550</span>, <span class="dv">600</span>, <span class="dv">650</span>, <span class="dv">700</span>, <span class="dv">760</span>, <span class="dv">900</span>, <span class="dv">950</span>, <span class="dv">1100</span>, <span class="dv">1260</span>, <span class="dv">3100</span>, <span class="dv">3000</span>, <span class="dv">3200</span></span>
@@ -1118,12 +1121,12 @@ rkskmt
 <li><code>data[:, 0]</code> と <code>data[:, 1]</code> で <code>x</code>, <code>y</code> を取り出す</li>
 <li><code>plt.scatter</code> でプロットし、軸ラベル・タイトルをつける</li>
 </ol>
-<div id="fc6dba99" class="cell" data-execution_count="12">
+<div id="f3b0d664" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb13-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb13-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb13-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb13-4"><a aria-label="4"></a></span>
 <span id="cb13-5"><a aria-label="5"></a>data <span class="op">=</span> np.loadtxt(<span class="st">"data/datasaurus_star.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb13-6"><a aria-label="6"></a>x <span class="op">=</span> data[:, <span class="dv">0</span>]</span>
@@ -1181,12 +1184,12 @@ rkskmt
 </div>
 </div>
 </div>
-<div id="ee24273f" class="cell" data-execution_count="13">
+<div id="d1e7fc70" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>解答例を見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb15-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb15-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb15-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb15-4"><a aria-label="4"></a></span>
 <span id="cb15-5"><a aria-label="5"></a>x1 <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">5</span>])</span>
 <span id="cb15-6"><a aria-label="6"></a>y1 <span class="op">=</span> np.array([<span class="fl">8.04</span>, <span class="fl">6.95</span>, <span class="fl">7.58</span>, <span class="fl">8.81</span>, <span class="fl">8.33</span>, <span class="fl">9.96</span>, <span class="fl">7.24</span>, <span class="fl">4.26</span>, <span class="fl">10.84</span>, <span class="fl">4.82</span>, <span class="fl">5.68</span>])</span>
@@ -1223,7 +1226,7 @@ rkskmt
 <p>下のコードを参考に、手元の好きな画像を表示せよ。</p>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb16-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.image <span class="im">as</span> mpimg</span>
 <span id="cb16-4"><a aria-label="4"></a></span>
 <span id="cb16-5"><a aria-label="5"></a>img <span class="op">=</span> mpimg.imread(<span class="st">"something.jpg"</span>) <span class="co"># 画像名。フォルダの場合はpathを指定</span></span>

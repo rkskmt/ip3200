@@ -261,7 +261,7 @@
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
   <script src="attention-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="f0a8a0087945a02b8c2876d9a12386e3c22e2db1">
+  <meta name="qmd-web-source" content="55b75477d16a7105728c8689dd2c129d621ff3dd">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -326,7 +326,7 @@ rkskmt
 <ul>
 <li>あるWikipediaページの <strong>2025年・1年分の閲覧数</strong> を可視化</li>
 </ul>
-<div id="84f258f4" class="cell" data-execution_count="1">
+<div id="3da84d02" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -571,7 +571,7 @@ rkskmt
 <section id="peek-income" class="slide level2">
 <h2>平均以下の世帯は 62.2%</h2>
 <div class="slide-body">
-<div id="88605ba3" class="cell" data-execution_count="3">
+<div id="22cf607b" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -677,12 +677,12 @@ rkskmt
 <li>典型的な普通のデータ</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="f02205e9" class="cell" data-execution_count="4">
+<div id="eec9dfa4" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb1-4"><a aria-label="4"></a></span>
 <span id="cb1-5"><a aria-label="5"></a>x <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">5</span>])</span>
 <span id="cb1-6"><a aria-label="6"></a>y <span class="op">=</span> np.array([<span class="fl">8.04</span>, <span class="fl">6.95</span>, <span class="fl">7.58</span>, <span class="fl">8.81</span>, <span class="fl">8.33</span>, <span class="fl">9.96</span>, <span class="fl">7.24</span>, <span class="fl">4.26</span>, <span class="fl">10.84</span>, <span class="fl">4.82</span>, <span class="fl">5.68</span>])</span>
@@ -737,12 +737,12 @@ rkskmt
 <li>統計量だけ見ていると「直線で説明できた」と思い込みやすい</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="c3f8237d" class="cell" data-execution_count="5">
+<div id="8c865435" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb2-4"><a aria-label="4"></a></span>
 <span id="cb2-5"><a aria-label="5"></a>x <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">5</span>])</span>
 <span id="cb2-6"><a aria-label="6"></a>y <span class="op">=</span> np.array([<span class="fl">9.14</span>, <span class="fl">8.14</span>, <span class="fl">8.74</span>, <span class="fl">8.77</span>, <span class="fl">9.26</span>, <span class="fl">8.10</span>, <span class="fl">6.13</span>, <span class="fl">3.10</span>, <span class="fl">9.13</span>, <span class="fl">7.26</span>, <span class="fl">4.74</span>])</span>
@@ -798,12 +798,12 @@ rkskmt
 <li>その1点に <strong>回帰直線が引っ張られている</strong></li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="34954c8e" class="cell" data-execution_count="6">
+<div id="d5c0c670" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb3-4"><a aria-label="4"></a></span>
 <span id="cb3-5"><a aria-label="5"></a>x <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">8</span>, <span class="dv">13</span>, <span class="dv">9</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">5</span>])</span>
 <span id="cb3-6"><a aria-label="6"></a>y <span class="op">=</span> np.array([<span class="fl">7.46</span>, <span class="fl">6.77</span>, <span class="fl">12.74</span>, <span class="fl">7.11</span>, <span class="fl">7.81</span>, <span class="fl">8.84</span>, <span class="fl">6.08</span>, <span class="fl">5.39</span>, <span class="fl">8.15</span>, <span class="fl">6.42</span>, <span class="fl">5.73</span>])</span>
@@ -859,12 +859,12 @@ rkskmt
 <li>同じ条件で測定しすぎていて、<code>x</code> が振れていない</li>
 </ul>
 </div><div class="column" style="width:45%;">
-<div id="b432d6fb" class="cell" data-execution_count="7">
+<div id="345a8157" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>コードを見る</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="im">import</span> japanize_matplotlib</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="im">import</span> matplotlib_fontja</span>
 <span id="cb4-4"><a aria-label="4"></a></span>
 <span id="cb4-5"><a aria-label="5"></a>x <span class="op">=</span> np.array([<span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">19</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>])</span>
 <span id="cb4-6"><a aria-label="6"></a>y <span class="op">=</span> np.array([<span class="fl">6.58</span>, <span class="fl">5.76</span>, <span class="fl">7.71</span>, <span class="fl">8.84</span>, <span class="fl">8.47</span>, <span class="fl">7.04</span>, <span class="fl">5.25</span>, <span class="fl">12.50</span>, <span class="fl">5.56</span>, <span class="fl">7.91</span>, <span class="fl">6.89</span>])</span>
@@ -914,7 +914,7 @@ rkskmt
 <div class="slide-body">
 <div class="columns">
 <div class="column" style="width:45%;">
-<div id="77780a76" class="cell" data-execution_count="8">
+<div id="ee951b30" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1019,7 +1019,7 @@ rkskmt
 <p>そのうちの1つを散布図にすると…</p>
 </div><div class="column" style="width:50%;">
 <div class="fragment">
-<div id="ac76ef06" class="cell" data-execution_count="9">
+<div id="90c9a982" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1035,7 +1035,7 @@ rkskmt
 <section id="peek-datasaurus" class="slide level2">
 <h2>Datasaurus Dozen：全13個</h2>
 <div class="slide-body">
-<div id="0e60cfcc" class="cell" data-execution_count="10">
+<div id="4d0c731d" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1090,7 +1090,7 @@ rkskmt
 <section id="商品bはaより圧倒的に売れている" class="slide level2">
 <h2>商品BはAより圧倒的に売れている？</h2>
 <div class="slide-body">
-<div id="95839bcf" class="cell" data-execution_count="11">
+<div id="dc8c14e9" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1107,7 +1107,7 @@ rkskmt
 <section id="peek-ycut" class="slide level2">
 <h2>y軸の切断</h2>
 <div class="slide-body">
-<div id="385979a4" class="cell" data-execution_count="12">
+<div id="622f0462" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1140,7 +1140,7 @@ rkskmt
 <section id="東京は寒冷化している" class="slide level2">
 <h2>東京は寒冷化している？</h2>
 <div class="slide-body">
-<div id="ec2f84b9" class="cell" data-execution_count="13">
+<div id="b0089310" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1158,7 +1158,7 @@ rkskmt
 <section id="peek-cherry" class="slide level2">
 <h2>期間のチェリーピック</h2>
 <div class="slide-body">
-<div id="3c21f258" class="cell" data-execution_count="14">
+<div id="746b85e0" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
