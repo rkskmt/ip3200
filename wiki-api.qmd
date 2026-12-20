@@ -554,7 +554,7 @@ for item in r.json()["items"][0]["results"]:
 #| code-summary: "解答例を見る"
 import requests
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 import numpy as np
 
 headers = {

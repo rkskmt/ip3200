@@ -4,8 +4,8 @@ Which tool draws a figure (D2, a screenshot, a terminal picture): [slide-notatio
 
 ## Matplotlib
 
-- **Whenever using matplotlib, `import japanize_matplotlib`** — even if the current plot has no Japanese text, for consistency.
-- **Do not use `rcParams['font.family']`** for Japanese — it never works reliably. `japanize_matplotlib` is the only reliable approach.
+- **Whenever using matplotlib, `import matplotlib_fontja`** — even if the current plot has no Japanese text, for consistency.
+- **Do not use `rcParams['font.family']`** for Japanese — it never works reliably. `matplotlib_fontja` is the only reliable approach.
 - The size and color limit of displayed figures (`tools/fig_cap.py`): [tools/README.md](../tools/README.md)
 
 ## Sizing

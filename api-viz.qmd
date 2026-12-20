@@ -52,7 +52,7 @@ views = np.array([item["views"] for item in data["items"]])
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 views = np.loadtxt("data/tanabata_pageviews_2025.csv", delimiter=",", skiprows=1, usecols=1)
 
@@ -73,7 +73,7 @@ plt.show()
 #| code-summary: "コードを見る"
 import requests
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 import numpy as np
 
 url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
@@ -254,7 +254,7 @@ fig.write_html("iframes/plotly_tanabata.html", include_plotlyjs="directory")
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 headers = {
     "User-Agent": "IP3200-lecture/1.0 (https://rkskmt.github.io/ip3200/)"
@@ -300,7 +300,7 @@ plt.show()
 #| code-summary: "解答例を見る"
 import requests
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 import numpy as np
 
 url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
@@ -327,7 +327,7 @@ plt.show()
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 views = np.loadtxt("data/fuji_pageviews_2025.csv", delimiter=",", skiprows=1, usecols=1)
 

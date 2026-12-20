@@ -701,7 +701,7 @@ values が「平均点」
 #| echo: true
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 df = pd.read_csv("data/students.csv")
 subjects = ["現代文", "数学I", "英会話", "物理"]
@@ -732,7 +732,7 @@ Series → index / values → matplotlib
 #| echo: true
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 df = pd.read_csv("data/students.csv")
 subjects = ["現代文", "数学I", "英会話", "物理"]
@@ -766,7 +766,7 @@ plt.show()
 #| code-summary: "解答例を見る"
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 df = pd.read_csv("data/students.csv")
 subjects = ["現代文", "数学I", "英会話", "物理"]

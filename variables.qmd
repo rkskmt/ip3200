@@ -53,7 +53,7 @@ True
 #| echo: false
 #| fig-align: center
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 TAG_FC, TAG_EC = "#fef9e7", "#b7950b"
 OBJ_FC, OBJ_EC = "#d6eaf8", "#2471a3"

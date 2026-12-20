@@ -190,7 +190,7 @@ print(a * 2)   # [2 4]
 #| fig-align: center
 import matplotlib.pyplot as plt
 import numpy as np
-import japanize_matplotlib
+import matplotlib_fontja
 
 
 fig, ax = plt.subplots(figsize=(2.8, 2.8))
@@ -368,7 +368,7 @@ $$
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 # 非対称な「F」字（回転・反転が一目で分かる）
 F = np.array([
@@ -479,7 +479,7 @@ $$
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-import japanize_matplotlib
+import matplotlib_fontja
 
 fig, ax = plt.subplots(figsize=(5, 2.5))
 ax.set_xlim(-0.8, 7.5)

@@ -216,7 +216,7 @@ print(f"→ 約 {t_list / t_arr:.0f} 倍速い")
 #| eval: false
 # Saved once to frozen/numpy-list-vs-ndarray.png: a measured time changes on every run.
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 plt.figure(figsize=(7, 2.6))
 plt.barh(["ndarray", "list（内包表記）"], [t_arr, t_list], color=["#2980b9", "#aab7c4"])
@@ -291,7 +291,7 @@ print(B.T)
 #| echo: false
 #| fig-align: center
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 A_vals = [[1, 2], [3, 4]]
 

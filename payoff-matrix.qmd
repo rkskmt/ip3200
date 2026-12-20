@@ -74,7 +74,7 @@ subtitle: "どれからやるかを決める"
 #| fig-align: center
 #| classes: fig-medium
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 fig, ax = plt.subplots(figsize=(8, 5.2))
 ax.axhspan(0.5, 1, 0, 0.5, color="#c8f0c8", alpha=.8)
@@ -147,7 +147,7 @@ plt.show()
 ```{python}
 #| echo: false
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 ideas = [
     ("時間割表示", 0.20, 0.90),
@@ -360,7 +360,7 @@ I と E は、アプリ案の配置例での位置から読み取った値
 ```{python}
 #| echo: false
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 from matplotlib.lines import Line2D
 
 # (name, x, y, label placement): the coordinates of the placement example;

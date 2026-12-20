@@ -495,7 +495,7 @@ print(f"中央値: {population.median():,.0f}人")
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 pop = np.loadtxt("data/tokyo_population.csv", delimiter=",", skiprows=1)
 years, population = pop[:, 0], pop[:, 1]
@@ -525,7 +525,7 @@ plt.show()
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 api_id = "t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0"
 url = f"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json"
@@ -734,7 +734,7 @@ print(f"避難所の件数: {data['total']}件")
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 api_id = "t000003d2000000236-c054eb26d9e9721642bef78c7c717e76-0"
 url = f"https://service.api.metro.tokyo.lg.jp/api/{api_id}/json"
@@ -763,7 +763,7 @@ plt.show()
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 share = np.loadtxt("data/tokyo_population_share.csv", delimiter=",", skiprows=1)
 years, shares = share[:, 0], share[:, 1]
@@ -877,7 +877,7 @@ print(f"戦後（1946〜）: {len(postwar)}年分 平均 {postwar['東京都／�
 #| fig-align: center
 import numpy as np
 import matplotlib.pyplot as plt
-import japanize_matplotlib
+import matplotlib_fontja
 
 pop = np.loadtxt("data/tokyo_population.csv", delimiter=",", skiprows=1)
 years, population = pop[:, 0], pop[:, 1]
