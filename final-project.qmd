@@ -356,6 +356,96 @@ ui.run(host="127.0.0.1")
 ```
 
 
+## **例** 3画面のモック：学食アプリ {#menu-mock}
+
+[予算・一覧・詳細の3画面](nicegui.qmd#preview){.peek}を切り替えるモックの `main.py`（[関数の役割](nicegui.qmd#menu-app){.peek}）
+
+```{python}
+#| echo: true
+#| eval: false
+#| code-fold: true
+#| code-summary: "学食アプリの main.py を表示"
+from nicegui import ui
+
+items = [
+    {"id": 1, "name": "きつねうどん", "price": 350, "message": "甘いお揚げとねぎ入り"},
+    {"id": 2, "name": "チキンカレー", "price": 500, "message": "中辛。サラダ付き"},
+    {"id": 3, "name": "焼き魚定食", "price": 620, "message": "小鉢とみそ汁付き"},
+]
+
+
+def show_screen(screen_name):
+    top_screen.set_visibility(screen_name == "top")
+    main_screen.set_visibility(screen_name == "main")
+    result_screen.set_visibility(screen_name == "result")
+
+
+def show_top():
+    show_screen("top")
+
+
+def show_main():
+    show_screen("main")
+
+
+def add_card(item):
+    def show_result():
+        title.set_text(item["name"])
+        price.set_text(f"{item['price']}円")
+        message.set_text(item["message"])
+        show_screen("result")
+
+    with ui.card().classes("w-full gap-2"):
+        ui.label(item["name"]).classes("text-lg font-bold")
+        with ui.row().classes("w-full items-center justify-between"):
+            ui.label(f"{item['price']}円")
+            ui.button("詳細", on_click=show_result, color="teal")
+
+
+def search():
+    limit = budget.value
+    if limit is None or limit < 0:
+        ui.notify("予算を0円以上で入力してください")
+        return
+
+    content.clear()
+    count = 0
+    with content:
+        for item in items:
+            if item["price"] <= limit:
+                add_card(item)
+                count += 1
+        if count == 0:
+            ui.label("該当なし。予算を上げてみてください")
+    heading.set_text(f"{limit:g}円以内のメニュー（{count}件）")
+    show_main()
+
+
+with ui.column().classes("w-full max-w-sm") as top_screen:
+    ui.label("今日の学食").classes("text-2xl font-bold text-teal-700")
+    budget = ui.number("予算（円）", value=500).classes("w-full")
+    ui.button("メニューを探す", on_click=search, color="teal")
+
+with ui.column().classes("w-full max-w-sm") as main_screen:
+    heading = ui.label().classes("text-xl font-bold text-teal-700")
+    content = ui.column().classes("w-full")
+    ui.button("予算を変える", on_click=show_top)
+
+with ui.column().classes("w-full max-w-sm") as result_screen:
+    title = ui.label().classes("text-2xl font-bold text-teal-700")
+    price = ui.label().classes("text-lg font-bold")
+    message = ui.label()
+    ui.button("一覧に戻る", on_click=show_main)
+
+show_top()
+ui.run(host="127.0.0.1")
+```
+
+::: {.callout-warning title="提出するアプリでは、データをJSONに置く"}
+モックの `items` は、コードに直接書いた仮のデータ。最終課題では[`data.json` に移す](nicegui.qmd#api-handoff){.peek}
+:::
+
+
 ## 実装の進め方
 
 1. `main.py` と `data.json` を同じフォルダに置き、`main.py` を起動して3画面の遷移と「データ読み込み」を確認
