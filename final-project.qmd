@@ -91,7 +91,7 @@ A -> B -> C -> D
    - 画面は `main.py` に書き、表示する内容はJSONファイルに置く
 - 生成AIの出力の丸写しはNG
 - **遷移画面は3画面以上**
-- 使用できるライブラリは、NumPy や Requests など **授業で使ったもの** と、`math` など **pip install が不要なもの**
+- 使用できるライブラリは、NumPy や Pandas など **授業で使ったもの** と、`math` など **pip install が不要なもの**
 - ワイヤーフレームと実装は、==方向性が合っていれば同一でなくてよい==（見た目に過度にこだわらない）
 - 質問や助け合いは可。助けてもらったら、紹介スライドに協力者の名前と協力内容を書く
 
@@ -111,24 +111,6 @@ A -> B -> C -> D
 - **公序良俗** に反していない
 - 生成AIの丸写しではなく、**テンプレートに沿って** 実装されている
 - **エラーなく実行できる**
-
-::: {.callout-tip title="加点"}
-[公開APIからデータを取得して表示する作品](#peek-bonus){.peek}は加点する
-:::
-
-
-## **加点** 公開APIを使う {#peek-bonus}
-
-- `main.py` が公開APIからデータを取得して表示する作品は、加点する
-   - 公開APIの例：[Wikipedia API](wiki-api.qmd)、[東京都オープンデータAPI](tokyo-api.qmd)
-- APIから取得したデータは、JSONに書かなくてよい
-
-::: {.callout-warning title="公開APIを使う条件"}
-- APIキー（利用登録で発行される文字列）が要らないAPIに限る
-   - キーが要るAPIでは、提出したコードにキーが残る
-- そのAPIの利用条件（Wikipedia API の User-Agent など）を守る
-- 1回の操作で大量のリクエストを送らない（`for` 文で何十回も呼ぶなど）
-:::
 
 
 ## テンプレートの構造
@@ -366,7 +348,7 @@ ui.run(host="127.0.0.1")
 
 ::: {.callout-tip title="参照先"}
 - 画面のUIパーツ・スタイル：[NiceGUI](nicegui.qmd)
-- JSONの読み込みとAPIの呼び出し：[自作API+SPA](api-spa.qmd)
+- JSONの読み込み：[JSONファイルを読む](api-spa.qmd#peek-read-json){.peek}
 - 画面構成：[ワイヤーフレーム](wireframe.qmd)
 :::
 
