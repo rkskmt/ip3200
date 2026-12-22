@@ -75,8 +75,8 @@ A -> B -> C -> D
 | | 内容 | 形式 |
 |-|--------------|---|
 | 1 | 635法などのカードで考えた **企画案** の写真（グループで発想したもの） | PDF |
-| 2 | Miroで作った **ワイヤーフレーム** のスクショ | PDF |
-| 3 | テンプレートを元に実装した **ソースコード**（`main.py`、`.json`。自作APIを使う場合は `api.py` も） | zip |
+| 2 | Miroで作った **ワイヤーフレーム** のスクショ（チームの案と別のテーマにするなら描き直す） | PDF |
+| 3 | テンプレートを元に実装した **ソースコード**（`main.py`、`.json`） | zip |
 | 4 | アプリを紹介する **スライド1枚**（タイトル・特徴・スクショ程度でOK） | PDF |
 
 ::: {.callout-warning title="3のzipは「入れ子」構造"}
@@ -102,7 +102,7 @@ A -> B -> C -> D
    - ==JSONを編集するだけで表示内容を変更できる== ようにする
    - 質問文や結果文を `ui.label("...")` に直接書かない（**ハードコード**、[hard-coding]{.en}）
    - ボタンの「スタート」などコンテンツ以外のラベルはハードコードOK
-- JSONへの **書き込みも可**
+- JSONへの [**書き込みも可**](#peek-write-json){.peek}
 
 
 ## 評価基準
@@ -113,21 +113,15 @@ A -> B -> C -> D
 - **エラーなく実行できる**
 
 ::: {.callout-tip title="加点"}
-[外部APIからデータを取得して表示する作品](#peek-bonus){.peek}は加点する
+[公開APIからデータを取得して表示する作品](#peek-bonus){.peek}は加点する
 :::
 
 
-## **加点** 外部APIを使う {#peek-bonus}
+## **加点** 公開APIを使う {#peek-bonus}
 
-**外部API**：`main.py` の外で動くAPI。公開APIも、自分で立てたAPIも含む
-
-- `main.py` が外部APIからデータを取得して表示する作品は、加点する
+- `main.py` が公開APIからデータを取得して表示する作品は、加点する
+   - 公開APIの例：[Wikipedia API](wiki-api.qmd)、[東京都オープンデータAPI](tokyo-api.qmd)
 - APIから取得したデータは、JSONに書かなくてよい
-
-| 種類 | 例 |
-|---|---|
-| 公開API | [Wikipedia API](wiki-api.qmd)、[東京都オープンデータAPI](tokyo-api.qmd) |
-| 自作API | 自分で立てた `api.py`（[作り方](#peek-self-api)） |
 
 ::: {.callout-warning title="公開APIを使う条件"}
 - APIキー（利用登録で発行される文字列）が要らないAPIに限る
@@ -209,6 +203,69 @@ def get_item(id):
 |---|---|
 | `get_data()` | JSON全体 |
 | `get_item(1)` | `id` が1のデータ（なければ `"error"` の辞書） |
+
+
+## JSONにデータを書き込む {#peek-write-json}
+
+`get_item()` の下に、辞書を `data.json` に保存する関数を足す
+
+```python
+def save_data(data):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+```
+
+| コード | 機能 |
+|---|---|
+| `"w"` | 書き込みモードで開く（元の内容は消える） |
+| `json.dump(data, f)` | Pythonの辞書 → JSONファイル |
+| `ensure_ascii=False` | 日本語を `\u3042` などに変換しない |
+| `indent=2` | 改行と字下げを入れる |
+
+::: {.caption-note .center}
+元の内容が消えるので、`get_data()` で読んだ辞書に変更を加え、辞書全体を保存する
+:::
+
+
+## **例** 入力した内容を `data.json` に追加する
+
+`save_data()` の下に、ボタンから呼ぶ関数を足す
+
+```python
+def add_item():
+    data = get_data()
+    new_id = 1
+    for item in data["items"]:
+        new_id = max(new_id, item["id"] + 1)
+    data["items"].append({
+        "id": new_id,
+        "name": name_input.value,
+        "message": message_input.value,
+    })
+    save_data(data)
+    ui.notify(f"{new_id}番に追加しました")
+```
+
+::: {.caption-note .center}
+`new_id` は、いちばん大きい `id` の次の番号
+:::
+
+
+## **例** 追加の入力欄とボタンを置く
+
+メイン画面の `with` の中（`id_input` の下）に足す
+
+```python
+    name_input = ui.input("名前")
+    message_input = ui.input("メッセージ")
+    ui.button("追加", on_click=add_item)
+```
+
+#### 動作を確認する
+
+1. 名前とメッセージを入力し、「追加」を押す
+2. 通知に出た番号を入力し、「データ読み込み」を押す
+3. `main.py` を起動し直し、同じ番号のデータが残っているか確認
 
 
 ## テンプレート：`main.py`
@@ -309,7 +366,7 @@ ui.run(host="127.0.0.1")
 
 ::: {.callout-tip title="参照先"}
 - 画面のUIパーツ・スタイル：[NiceGUI](nicegui.qmd)
-- JSONの読み書きとAPI：[自作API+SPA](api-spa.qmd)
+- JSONの読み込みとAPIの呼び出し：[自作API+SPA](api-spa.qmd)
 - 画面構成：[ワイヤーフレーム](wireframe.qmd)
 :::
 
@@ -326,113 +383,4 @@ ui.run(host="127.0.0.1")
 
 ::: {.caption-note .center}
 `main.py` は保存すると[自動で再起動する](nicegui.qmd#peek-auto-reload){.peek}。`data.json` は保存したあと、もう一度「データ読み込み」を押す
-:::
-
-
-## {background-color="white" .center .break-slide}
-
-::: {.break-title}
-（参考）自作APIからデータを取得する
-:::
-
-
-## （参考）データを返す処理を `api.py` に分ける {#peek-self-api}
-
-`main.py` では、`get_item()` の中身だけを[自作APIの呼び出し](api-spa.qmd#peek-load-question){.peek}に替える
-
-```{.d2 sketch="true" width="86%"}
-direction: right
-M: main.py\n3画面 {style.fill: "#e8f5e9"}
-A: api.py\nAPI {style.fill: "#fff3e0"}
-J: data.json {style.fill: "#fce4ec"}
-M -> A: /api/item?id=1
-A -> M: JSON
-A -> J: 読み込み
-```
-
-::: {.caption-note .center}
-`main.py` の外で動くAPIなので、[加点](#peek-bonus){.peek}の対象になる
-:::
-
-
-## （参考）`api.py`
-
-| URL | 返すデータ |
-|---|---|
-| `/api/data` | JSON全体 |
-| `/api/item?id=1` | `id` が1のデータ |
-
-```{python}
-#| echo: true
-#| eval: false
-#| code-fold: true
-#| code-summary: "api.py を表示"
-"""
-API server for the final project. Start this file before main.py.
-"""
-
-from fastapi import FastAPI
-from pathlib import Path
-import json
-import uvicorn
-
-DATA_FILE = Path(__file__).parent / "data.json"
-
-api = FastAPI()
-
-# API endpoints
-def get_data():
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-def get_item(id: int):
-    for item in get_data()["items"]:
-        if item["id"] == id:
-            return item
-    return {"error": "Not found"}
-
-api.add_api_route("/api/data", get_data)
-api.add_api_route("/api/item", get_item)
-
-uvicorn.run(api, port=8000)
-```
-
-::: {.caption-note .center}
-`main.py` の `get_data()` と `get_item()` が、ほぼそのまま `api.py` に移る
-:::
-
-
-## （参考）`main.py` の `get_item()` を書き換える
-
-- `main.py` の `DATA_FILE`、`get_data()`、`get_item()` を消し、下のコードに置き換える
-   - `from pathlib import Path` と `import json` も不要になる
-- 画面のコードは変えなくてよい（`get_item()` が返すデータの形は同じ）
-
-```python
-import requests
-
-API_URL = "http://127.0.0.1:8000/api"
-
-def get_item(id):
-    params = {"id": id}
-    response = requests.get(f"{API_URL}/item", params=params, timeout=5)
-    response.raise_for_status()
-    return response.json()
-```
-
-
-## （参考）自作APIを動かす
-
-1. [ターミナルを2つ開く](api-spa.qmd#peek-two-servers){.peek}
-2. 1つ目のターミナルで `api.py` を起動し、ブラウザで `http://127.0.0.1:8000/api/item?id=1` を確認
-3. 2つ目のターミナルで `main.py` を起動し、「データ読み込み」を確認
-
-| 症状 | 原因と直し方 |
-|---|---|
-| 「データ読み込み」で何も表示されない | `api.py` が起動していない（エラーは `main.py` のターミナルに出る） |
-| `api.py` を変更しても応答が変わらない | `api.py` は自動では再起動しない。`Ctrl + C` で止めて起動し直す |
-| `api.py` のターミナルに `error while attempting to bind on address` と出て止まる | 前に起動した `api.py` が別のターミナルで動いている。そちらを `Ctrl + C` で止めてから起動し直す |
-
-::: {.callout-warning title="解凍したフォルダで確認するとき"}
-元のフォルダで起動した `api.py` を止めてから確認する。動いたままなら、`main.py` は元のフォルダにある `data.json` を表示する
 :::

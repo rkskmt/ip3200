@@ -52,7 +52,7 @@ execute:
 | 入力を受け取る | [パーツ早見表](#controls)・[空欄の確認](#update-label)・[選択と同時に計算](#change) |
 | 一覧を作る | [追加と削除](#peek-input-form)・[絞り込み](#filter-menu)・[行ごとのボタン](#card-button) |
 | 操作をつなぐ | [状態の管理](#state)・[学食アプリ全体](#menu-app)・[動作確認](#checks) |
-| 自分の企画に応用する | [診断](#diagnosis)・[課題管理](#tasks)・[最終課題のAPIと接続](#api-handoff) |
+| 自分の企画に応用する | [診断](#diagnosis)・[課題管理](#tasks)・[最終課題のテンプレートへ移す](#api-handoff) |
 
 
 ## {background-color="white" .center .break-slide}
