@@ -73,8 +73,8 @@
 ### 実装 {.sec .cat3}
 ::: {.grid .cat3}
 - [NiceGUIで作るSPAモック](nicegui.qmd)
-- [自作API+SPA](api-spa.qmd)
 - [最終課題](final-project.qmd)
+- [（参考）自作API+SPA](api-spa.qmd)
 :::
 
 ::::

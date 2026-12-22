@@ -163,9 +163,9 @@ ui.button("スタート", on_click=show_main)
 ```
 
 
-## JSONからデータを読む
+## JSONファイルを読む {#peek-read-json}
 
-`main.py` の先頭にある、[JSONファイルを読む](api-spa.qmd#peek-read-json){.peek}関数
+`main.py` の先頭にある、`data.json` の内容を辞書にして返す関数
 
 ```python
 DATA_FILE = Path(__file__).parent / "data.json"
@@ -173,7 +173,25 @@ DATA_FILE = Path(__file__).parent / "data.json"
 def get_data():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
+```
 
+| コード | 機能 |
+|-----------------------------------------------------|-----------------------------------------|
+| `Path(__file__).parent / "data.json"` | 同じフォルダにある `data.json` |
+| `"r"` | 読み込みモードで開く |
+| `encoding="utf-8"` | 文字コードを指定 |
+| `json.load(f)` | JSONファイル → Pythonの辞書 |
+
+::: {.caption-note .center}
+`with` の範囲を出ると、ファイルは自動で閉じられる
+:::
+
+
+## `id` を指定してデータを取り出す
+
+`get_data()` の下にある、`items` から `id` が一致するデータを探す関数
+
+```python
 def get_item(id):
     for item in get_data()["items"]:
         if item["id"] == id:
@@ -348,7 +366,6 @@ ui.run(host="127.0.0.1")
 
 ::: {.callout-tip title="参照先"}
 - 画面のUIパーツ・スタイル：[NiceGUI](nicegui.qmd)
-- JSONの読み込み：[JSONファイルを読む](api-spa.qmd#peek-read-json){.peek}
 - 画面構成：[ワイヤーフレーム](wireframe.qmd)
 :::
 

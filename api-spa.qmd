@@ -129,37 +129,6 @@ URLにも、[`on_click`](nicegui.qmd#peek-on-click){.peek} と同じ形で関数
 ```
 
 
-## JSONファイルを読む {#peek-read-json}
-
-次のコードを `read_json.py` として、`questions.json` と同じフォルダに保存して実行する
-
-```python
-from pathlib import Path
-import json
-
-DATA_FILE = Path(__file__).parent / "questions.json"
-
-with open(DATA_FILE, "r", encoding="utf-8") as f:
-    data = json.load(f)
-
-print(data["title"])
-```
-
-```
-あなたにぴったりの職業診断
-```
-
-| コード | 機能 |
-|-----------------------------------------------------------|-----------------------------------------|
-| `Path(__file__).parent / "questions.json"` | このPythonファイルと同じフォルダにある `questions.json` |
-| `open(DATA_FILE, "r", encoding="utf-8")` | 読み込みモードで開く（`encoding` で文字コードを指定） |
-| `json.load(f)` | JSONファイル → Pythonの辞書 |
-
-::: {.caption-note}
-`with` の範囲を出ると、ファイルは自動で閉じられる
-:::
-
-
 ## JSONファイルの内容をAPIで返す
 
 ```python
@@ -182,7 +151,7 @@ uvicorn.run(api, port=8000)
 ```
 
 ::: {.caption-note}
-`http://127.0.0.1:8000/api/questions` を開くと、JSONファイルの内容が返る
+`http://127.0.0.1:8000/api/questions` を開くと、[JSONの内容](final-project.qmd#peek-read-json){.peek}が返る
 :::
 
 

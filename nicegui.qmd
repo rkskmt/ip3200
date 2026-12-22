@@ -2081,4 +2081,4 @@ ui.run(host="127.0.0.1")
    - 反応させる（`on_click` / `on_change`）
    - 見た目を整える（`.classes("...")`）
    - 画面を切り替える（`set_visibility()`）
-- [機能別の索引](#guide)・[レシピ一覧](#recipes)・[学食アプリのコード](#menu-app)・[自作API+SPA](api-spa.qmd)
+- [機能別の索引](#guide)・[レシピ一覧](#recipes)・[学食アプリのコード](#menu-app)・[（参考）自作API+SPA](api-spa.qmd)
