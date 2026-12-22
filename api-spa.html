@@ -261,7 +261,7 @@
   <script src="toc-ui.js" defer=""></script>
   <script src="network-ui.js" defer=""></script>
   <script src="attention-ui.js" defer=""></script>
-  <meta name="qmd-web-source" content="9b0e7b3f25059425f376d76b63fa9a5549d6e6f3">
+  <meta name="qmd-web-source" content="ad8e258b93279224b21848a53efb007c7b07272b">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -445,72 +445,27 @@ rkskmt
 <span id="cb3-15"><a aria-label="15"></a><span class="fu">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="peek-read-json" class="slide level2">
-<h2>JSONファイルを読む</h2>
-<div class="slide-body">
-<p>次のコードを <code>read_json.py</code> として、<code>questions.json</code> と同じフォルダに保存して実行する</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> json</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a>DATA_FILE <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"questions.json"</span></span>
-<span id="cb4-5"><a aria-label="5"></a></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="cf">with</span> <span class="bu">open</span>(DATA_FILE, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
-<span id="cb4-7"><a aria-label="7"></a>    data <span class="op">=</span> json.load(f)</span>
-<span id="cb4-8"><a aria-label="8"></a></span>
-<span id="cb4-9"><a aria-label="9"></a><span class="bu">print</span>(data[<span class="st">"title"</span>])</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<pre><code>あなたにぴったりの職業診断</code></pre>
-<table class="caption-top">
-<colgroup>
-<col style="width: 59%">
-<col style="width: 41%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>コード</th>
-<th>機能</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>Path(__file__).parent / "questions.json"</code></td>
-<td>このPythonファイルと同じフォルダにある <code>questions.json</code></td>
-</tr>
-<tr class="even">
-<td><code>open(DATA_FILE, "r", encoding="utf-8")</code></td>
-<td>読み込みモードで開く（<code>encoding</code> で文字コードを指定）</td>
-</tr>
-<tr class="odd">
-<td><code>json.load(f)</code></td>
-<td>JSONファイル → Pythonの辞書</td>
-</tr>
-</tbody>
-</table>
-<div class="caption-note">
-<p><code>with</code> の範囲を出ると、ファイルは自動で閉じられる</p>
-</div>
-</div>
-</section>
 <section id="jsonファイルの内容をapiで返す" class="slide level2">
 <h2>JSONファイルの内容をAPIで返す</h2>
 <div class="slide-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
-<span id="cb6-2"><a aria-label="2"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="im">import</span> json</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="im">import</span> uvicorn</span>
-<span id="cb6-5"><a aria-label="5"></a></span>
-<span id="cb6-6"><a aria-label="6"></a>DATA_FILE <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"questions.json"</span></span>
-<span id="cb6-7"><a aria-label="7"></a></span>
-<span id="cb6-8"><a aria-label="8"></a>api <span class="op">=</span> FastAPI()</span>
-<span id="cb6-9"><a aria-label="9"></a></span>
-<span id="cb6-10"><a aria-label="10"></a><span class="kw">def</span> get_questions():</span>
-<span id="cb6-11"><a aria-label="11"></a>    <span class="cf">with</span> <span class="bu">open</span>(DATA_FILE, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
-<span id="cb6-12"><a aria-label="12"></a>        <span class="cf">return</span> json.load(f)</span>
-<span id="cb6-13"><a aria-label="13"></a></span>
-<span id="cb6-14"><a aria-label="14"></a>api.add_api_route(<span class="st">"/api/questions"</span>, get_questions)</span>
-<span id="cb6-15"><a aria-label="15"></a></span>
-<span id="cb6-16"><a aria-label="16"></a>uvicorn.run(api, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="im">import</span> json</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="im">import</span> uvicorn</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>DATA_FILE <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"questions.json"</span></span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>api <span class="op">=</span> FastAPI()</span>
+<span id="cb4-9"><a aria-label="9"></a></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="kw">def</span> get_questions():</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="cf">with</span> <span class="bu">open</span>(DATA_FILE, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb4-12"><a aria-label="12"></a>        <span class="cf">return</span> json.load(f)</span>
+<span id="cb4-13"><a aria-label="13"></a></span>
+<span id="cb4-14"><a aria-label="14"></a>api.add_api_route(<span class="st">"/api/questions"</span>, get_questions)</span>
+<span id="cb4-15"><a aria-label="15"></a></span>
+<span id="cb4-16"><a aria-label="16"></a>uvicorn.run(api, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="caption-note">
-<p><code>http://127.0.0.1:8000/api/questions</code> を開くと、JSONファイルの内容が返る</p>
+<p><code>http://127.0.0.1:8000/api/questions</code> を開くと、<a href="./final-project.html#peek-read-json" class="peek">JSONの内容</a>が返る</p>
 </div>
 </div>
 </section>
@@ -521,13 +476,13 @@ rkskmt
 <li><strong>URLパラメータ</strong>（<span class="en">query parameter</span>）：URLの <code>?</code> の後ろに書く <code>名前=値</code></li>
 <li><a href="./tokyo-api.html#peek-limit" class="peek"><code>requests</code> の <code>params=</code> で渡していたもの</a></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="kw">def</span> get_question(<span class="bu">id</span>: <span class="bu">int</span>):</span>
-<span id="cb7-2"><a aria-label="2"></a>    <span class="cf">for</span> question <span class="kw">in</span> get_questions()[<span class="st">"questions"</span>]:</span>
-<span id="cb7-3"><a aria-label="3"></a>        <span class="cf">if</span> question[<span class="st">"id"</span>] <span class="op">==</span> <span class="bu">id</span>:</span>
-<span id="cb7-4"><a aria-label="4"></a>            <span class="cf">return</span> question</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="cf">return</span> {<span class="st">"error"</span>: <span class="st">"Not found"</span>}</span>
-<span id="cb7-6"><a aria-label="6"></a></span>
-<span id="cb7-7"><a aria-label="7"></a>api.add_api_route(<span class="st">"/api/question"</span>, get_question)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="kw">def</span> get_question(<span class="bu">id</span>: <span class="bu">int</span>):</span>
+<span id="cb5-2"><a aria-label="2"></a>    <span class="cf">for</span> question <span class="kw">in</span> get_questions()[<span class="st">"questions"</span>]:</span>
+<span id="cb5-3"><a aria-label="3"></a>        <span class="cf">if</span> question[<span class="st">"id"</span>] <span class="op">==</span> <span class="bu">id</span>:</span>
+<span id="cb5-4"><a aria-label="4"></a>            <span class="cf">return</span> question</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="cf">return</span> {<span class="st">"error"</span>: <span class="st">"Not found"</span>}</span>
+<span id="cb5-6"><a aria-label="6"></a></span>
+<span id="cb5-7"><a aria-label="7"></a>api.add_api_route(<span class="st">"/api/question"</span>, get_question)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -562,57 +517,57 @@ rkskmt
 <section id="api.py-の完成形" class="slide level2">
 <h2><code>api.py</code> の完成形</h2>
 <div class="slide-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
-<span id="cb8-2"><a aria-label="2"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="im">import</span> json</span>
-<span id="cb8-4"><a aria-label="4"></a><span class="im">import</span> uvicorn</span>
-<span id="cb8-5"><a aria-label="5"></a></span>
-<span id="cb8-6"><a aria-label="6"></a>DATA_FILE <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"questions.json"</span></span>
-<span id="cb8-7"><a aria-label="7"></a></span>
-<span id="cb8-8"><a aria-label="8"></a>api <span class="op">=</span> FastAPI()</span>
-<span id="cb8-9"><a aria-label="9"></a></span>
-<span id="cb8-10"><a aria-label="10"></a><span class="kw">def</span> get_questions():</span>
-<span id="cb8-11"><a aria-label="11"></a>    <span class="cf">with</span> <span class="bu">open</span>(DATA_FILE, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
-<span id="cb8-12"><a aria-label="12"></a>        <span class="cf">return</span> json.load(f)</span>
-<span id="cb8-13"><a aria-label="13"></a></span>
-<span id="cb8-14"><a aria-label="14"></a><span class="kw">def</span> get_question(<span class="bu">id</span>: <span class="bu">int</span>):</span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="cf">for</span> question <span class="kw">in</span> get_questions()[<span class="st">"questions"</span>]:</span>
-<span id="cb8-16"><a aria-label="16"></a>        <span class="cf">if</span> question[<span class="st">"id"</span>] <span class="op">==</span> <span class="bu">id</span>:</span>
-<span id="cb8-17"><a aria-label="17"></a>            <span class="cf">return</span> question</span>
-<span id="cb8-18"><a aria-label="18"></a>    <span class="cf">return</span> {<span class="st">"error"</span>: <span class="st">"Not found"</span>}</span>
-<span id="cb8-19"><a aria-label="19"></a></span>
-<span id="cb8-20"><a aria-label="20"></a>api.add_api_route(<span class="st">"/api/questions"</span>, get_questions)</span>
-<span id="cb8-21"><a aria-label="21"></a>api.add_api_route(<span class="st">"/api/question"</span>, get_question)</span>
-<span id="cb8-22"><a aria-label="22"></a></span>
-<span id="cb8-23"><a aria-label="23"></a>uvicorn.run(api, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">from</span> fastapi <span class="im">import</span> FastAPI</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb6-3"><a aria-label="3"></a><span class="im">import</span> json</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="im">import</span> uvicorn</span>
+<span id="cb6-5"><a aria-label="5"></a></span>
+<span id="cb6-6"><a aria-label="6"></a>DATA_FILE <span class="op">=</span> Path(<span class="va">__file__</span>).parent <span class="op">/</span> <span class="st">"questions.json"</span></span>
+<span id="cb6-7"><a aria-label="7"></a></span>
+<span id="cb6-8"><a aria-label="8"></a>api <span class="op">=</span> FastAPI()</span>
+<span id="cb6-9"><a aria-label="9"></a></span>
+<span id="cb6-10"><a aria-label="10"></a><span class="kw">def</span> get_questions():</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="cf">with</span> <span class="bu">open</span>(DATA_FILE, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb6-12"><a aria-label="12"></a>        <span class="cf">return</span> json.load(f)</span>
+<span id="cb6-13"><a aria-label="13"></a></span>
+<span id="cb6-14"><a aria-label="14"></a><span class="kw">def</span> get_question(<span class="bu">id</span>: <span class="bu">int</span>):</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="cf">for</span> question <span class="kw">in</span> get_questions()[<span class="st">"questions"</span>]:</span>
+<span id="cb6-16"><a aria-label="16"></a>        <span class="cf">if</span> question[<span class="st">"id"</span>] <span class="op">==</span> <span class="bu">id</span>:</span>
+<span id="cb6-17"><a aria-label="17"></a>            <span class="cf">return</span> question</span>
+<span id="cb6-18"><a aria-label="18"></a>    <span class="cf">return</span> {<span class="st">"error"</span>: <span class="st">"Not found"</span>}</span>
+<span id="cb6-19"><a aria-label="19"></a></span>
+<span id="cb6-20"><a aria-label="20"></a>api.add_api_route(<span class="st">"/api/questions"</span>, get_questions)</span>
+<span id="cb6-21"><a aria-label="21"></a>api.add_api_route(<span class="st">"/api/question"</span>, get_question)</span>
+<span id="cb6-22"><a aria-label="22"></a></span>
+<span id="cb6-23"><a aria-label="23"></a>uvicorn.run(api, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="画面からapiを呼ぶ" class="slide level2">
 <h2>画面からAPIを呼ぶ</h2>
 <div class="slide-body">
 <p>次のコードを <code>main.py</code> として、<code>api.py</code> と同じフォルダに保存する</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> requests</span>
-<span id="cb9-3"><a aria-label="3"></a></span>
-<span id="cb9-4"><a aria-label="4"></a>API_URL <span class="op">=</span> <span class="st">"http://127.0.0.1:8000/api"</span></span>
-<span id="cb9-5"><a aria-label="5"></a></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="kw">def</span> load_questions():</span>
-<span id="cb9-7"><a aria-label="7"></a>    container.clear()</span>
-<span id="cb9-8"><a aria-label="8"></a>    response <span class="op">=</span> requests.get(<span class="ss">f"</span><span class="sc">{</span>API_URL<span class="sc">}</span><span class="ss">/questions"</span>, timeout<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb9-9"><a aria-label="9"></a>    response.raise_for_status()</span>
-<span id="cb9-10"><a aria-label="10"></a>    data <span class="op">=</span> response.json()</span>
-<span id="cb9-11"><a aria-label="11"></a>    <span class="cf">with</span> container:</span>
-<span id="cb9-12"><a aria-label="12"></a>        ui.label(data[<span class="st">"title"</span>]).classes(<span class="st">"text-3xl font-bold"</span>)</span>
-<span id="cb9-13"><a aria-label="13"></a>        <span class="cf">for</span> question <span class="kw">in</span> data[<span class="st">"questions"</span>]:</span>
-<span id="cb9-14"><a aria-label="14"></a>            <span class="cf">with</span> ui.card().classes(<span class="st">"w-full"</span>):</span>
-<span id="cb9-15"><a aria-label="15"></a>                ui.label(<span class="ss">f"Q</span><span class="sc">{</span>question[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>question[<span class="st">'text'</span>]<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"font-bold"</span>)</span>
-<span id="cb9-16"><a aria-label="16"></a>                <span class="cf">for</span> choice <span class="kw">in</span> question[<span class="st">"choices"</span>]:</span>
-<span id="cb9-17"><a aria-label="17"></a>                    ui.label(<span class="ss">f"・</span><span class="sc">{</span>choice<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"ml-4"</span>)</span>
-<span id="cb9-18"><a aria-label="18"></a></span>
-<span id="cb9-19"><a aria-label="19"></a>ui.button(<span class="st">"質問を読み込む"</span>, on_click<span class="op">=</span>load_questions)</span>
-<span id="cb9-20"><a aria-label="20"></a>container <span class="op">=</span> ui.column().classes(<span class="st">"w-full gap-4 p-4"</span>)</span>
-<span id="cb9-21"><a aria-label="21"></a></span>
-<span id="cb9-22"><a aria-label="22"></a>ui.run(host<span class="op">=</span><span class="st">"127.0.0.1"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> requests</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a>API_URL <span class="op">=</span> <span class="st">"http://127.0.0.1:8000/api"</span></span>
+<span id="cb7-5"><a aria-label="5"></a></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="kw">def</span> load_questions():</span>
+<span id="cb7-7"><a aria-label="7"></a>    container.clear()</span>
+<span id="cb7-8"><a aria-label="8"></a>    response <span class="op">=</span> requests.get(<span class="ss">f"</span><span class="sc">{</span>API_URL<span class="sc">}</span><span class="ss">/questions"</span>, timeout<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a>    response.raise_for_status()</span>
+<span id="cb7-10"><a aria-label="10"></a>    data <span class="op">=</span> response.json()</span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="cf">with</span> container:</span>
+<span id="cb7-12"><a aria-label="12"></a>        ui.label(data[<span class="st">"title"</span>]).classes(<span class="st">"text-3xl font-bold"</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>        <span class="cf">for</span> question <span class="kw">in</span> data[<span class="st">"questions"</span>]:</span>
+<span id="cb7-14"><a aria-label="14"></a>            <span class="cf">with</span> ui.card().classes(<span class="st">"w-full"</span>):</span>
+<span id="cb7-15"><a aria-label="15"></a>                ui.label(<span class="ss">f"Q</span><span class="sc">{</span>question[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>question[<span class="st">'text'</span>]<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"font-bold"</span>)</span>
+<span id="cb7-16"><a aria-label="16"></a>                <span class="cf">for</span> choice <span class="kw">in</span> question[<span class="st">"choices"</span>]:</span>
+<span id="cb7-17"><a aria-label="17"></a>                    ui.label(<span class="ss">f"・</span><span class="sc">{</span>choice<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"ml-4"</span>)</span>
+<span id="cb7-18"><a aria-label="18"></a></span>
+<span id="cb7-19"><a aria-label="19"></a>ui.button(<span class="st">"質問を読み込む"</span>, on_click<span class="op">=</span>load_questions)</span>
+<span id="cb7-20"><a aria-label="20"></a>container <span class="op">=</span> ui.column().classes(<span class="st">"w-full gap-4 p-4"</span>)</span>
+<span id="cb7-21"><a aria-label="21"></a></span>
+<span id="cb7-22"><a aria-label="22"></a>ui.run(host<span class="op">=</span><span class="st">"127.0.0.1"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="requests-でapiを呼ぶ" class="slide level2">
@@ -696,32 +651,32 @@ rkskmt
 <li>URLパラメータは <code>requests.get()</code> の <code>params=</code> に渡す</li>
 <li>入力欄の値は文字列のまま渡す（<a href="#/peek-type-hint" class="peek">FastAPI が整数に変換する</a>）</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="im">import</span> requests</span>
-<span id="cb11-3"><a aria-label="3"></a></span>
-<span id="cb11-4"><a aria-label="4"></a>API_URL <span class="op">=</span> <span class="st">"http://127.0.0.1:8000/api"</span></span>
-<span id="cb11-5"><a aria-label="5"></a></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="kw">def</span> load_question():</span>
-<span id="cb11-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="kw">not</span> id_input.value:</span>
-<span id="cb11-8"><a aria-label="8"></a>        <span class="cf">return</span></span>
-<span id="cb11-9"><a aria-label="9"></a>    container.clear()</span>
-<span id="cb11-10"><a aria-label="10"></a>    params <span class="op">=</span> {<span class="st">"id"</span>: id_input.value}</span>
-<span id="cb11-11"><a aria-label="11"></a>    response <span class="op">=</span> requests.get(<span class="ss">f"</span><span class="sc">{</span>API_URL<span class="sc">}</span><span class="ss">/question"</span>, params<span class="op">=</span>params, timeout<span class="op">=</span><span class="dv">5</span>)</span>
-<span id="cb11-12"><a aria-label="12"></a>    response.raise_for_status()</span>
-<span id="cb11-13"><a aria-label="13"></a>    question <span class="op">=</span> response.json()</span>
-<span id="cb11-14"><a aria-label="14"></a>    <span class="cf">with</span> container:</span>
-<span id="cb11-15"><a aria-label="15"></a>        <span class="cf">if</span> <span class="st">"error"</span> <span class="kw">in</span> question:</span>
-<span id="cb11-16"><a aria-label="16"></a>            ui.label(<span class="st">"その番号の質問はありません"</span>)</span>
-<span id="cb11-17"><a aria-label="17"></a>        <span class="cf">else</span>:</span>
-<span id="cb11-18"><a aria-label="18"></a>            ui.label(question[<span class="st">"text"</span>]).classes(<span class="st">"text-xl font-bold"</span>)</span>
-<span id="cb11-19"><a aria-label="19"></a>            <span class="cf">for</span> choice <span class="kw">in</span> question[<span class="st">"choices"</span>]:</span>
-<span id="cb11-20"><a aria-label="20"></a>                ui.label(<span class="ss">f"・</span><span class="sc">{</span>choice<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"ml-4"</span>)</span>
-<span id="cb11-21"><a aria-label="21"></a></span>
-<span id="cb11-22"><a aria-label="22"></a>id_input <span class="op">=</span> ui.<span class="bu">input</span>(<span class="st">"質問の番号"</span>, value<span class="op">=</span><span class="st">"1"</span>)</span>
-<span id="cb11-23"><a aria-label="23"></a>ui.button(<span class="st">"質問を読み込む"</span>, on_click<span class="op">=</span>load_question)</span>
-<span id="cb11-24"><a aria-label="24"></a>container <span class="op">=</span> ui.column().classes(<span class="st">"w-full gap-4 p-4"</span>)</span>
-<span id="cb11-25"><a aria-label="25"></a></span>
-<span id="cb11-26"><a aria-label="26"></a>ui.run(host<span class="op">=</span><span class="st">"127.0.0.1"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">from</span> nicegui <span class="im">import</span> ui</span>
+<span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> requests</span>
+<span id="cb9-3"><a aria-label="3"></a></span>
+<span id="cb9-4"><a aria-label="4"></a>API_URL <span class="op">=</span> <span class="st">"http://127.0.0.1:8000/api"</span></span>
+<span id="cb9-5"><a aria-label="5"></a></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="kw">def</span> load_question():</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="kw">not</span> id_input.value:</span>
+<span id="cb9-8"><a aria-label="8"></a>        <span class="cf">return</span></span>
+<span id="cb9-9"><a aria-label="9"></a>    container.clear()</span>
+<span id="cb9-10"><a aria-label="10"></a>    params <span class="op">=</span> {<span class="st">"id"</span>: id_input.value}</span>
+<span id="cb9-11"><a aria-label="11"></a>    response <span class="op">=</span> requests.get(<span class="ss">f"</span><span class="sc">{</span>API_URL<span class="sc">}</span><span class="ss">/question"</span>, params<span class="op">=</span>params, timeout<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb9-12"><a aria-label="12"></a>    response.raise_for_status()</span>
+<span id="cb9-13"><a aria-label="13"></a>    question <span class="op">=</span> response.json()</span>
+<span id="cb9-14"><a aria-label="14"></a>    <span class="cf">with</span> container:</span>
+<span id="cb9-15"><a aria-label="15"></a>        <span class="cf">if</span> <span class="st">"error"</span> <span class="kw">in</span> question:</span>
+<span id="cb9-16"><a aria-label="16"></a>            ui.label(<span class="st">"その番号の質問はありません"</span>)</span>
+<span id="cb9-17"><a aria-label="17"></a>        <span class="cf">else</span>:</span>
+<span id="cb9-18"><a aria-label="18"></a>            ui.label(question[<span class="st">"text"</span>]).classes(<span class="st">"text-xl font-bold"</span>)</span>
+<span id="cb9-19"><a aria-label="19"></a>            <span class="cf">for</span> choice <span class="kw">in</span> question[<span class="st">"choices"</span>]:</span>
+<span id="cb9-20"><a aria-label="20"></a>                ui.label(<span class="ss">f"・</span><span class="sc">{</span>choice<span class="sc">}</span><span class="ss">"</span>).classes(<span class="st">"ml-4"</span>)</span>
+<span id="cb9-21"><a aria-label="21"></a></span>
+<span id="cb9-22"><a aria-label="22"></a>id_input <span class="op">=</span> ui.<span class="bu">input</span>(<span class="st">"質問の番号"</span>, value<span class="op">=</span><span class="st">"1"</span>)</span>
+<span id="cb9-23"><a aria-label="23"></a>ui.button(<span class="st">"質問を読み込む"</span>, on_click<span class="op">=</span>load_question)</span>
+<span id="cb9-24"><a aria-label="24"></a>container <span class="op">=</span> ui.column().classes(<span class="st">"w-full gap-4 p-4"</span>)</span>
+<span id="cb9-25"><a aria-label="25"></a></span>
+<span id="cb9-26"><a aria-label="26"></a>ui.run(host<span class="op">=</span><span class="st">"127.0.0.1"</span>)</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="tweak-jsonを書き換える" class="slide level2 badge-practice">
@@ -775,9 +730,9 @@ rkskmt
 <li>FastAPI の公式ドキュメントや多くのサンプルは、次の書き方を使っている</li>
 <li><strong>デコレータ</strong>（<span class="en">decorator</span>）：<code>@</code> で始まる行。すぐ下の関数に機能を追加する記法</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="at">@api.get</span>(<span class="st">"/api/hello"</span>)</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="kw">def</span> hello():</span>
-<span id="cb12-3"><a aria-label="3"></a>    <span class="cf">return</span> {<span class="st">"message"</span>: <span class="st">"Hello, API!"</span>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="at">@api.get</span>(<span class="st">"/api/hello"</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="kw">def</span> hello():</span>
+<span id="cb10-3"><a aria-label="3"></a>    <span class="cf">return</span> {<span class="st">"message"</span>: <span class="st">"Hello, API!"</span>}</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="caption-note center">
 <p><code>api.add_api_route("/api/hello", hello)</code> と同じ登録をする</p>
 </div>
@@ -792,21 +747,6 @@ rkskmt
 <li><strong><code>requests.get()</code></strong>：画面のプログラムからAPIを呼ぶ</li>
 <li><strong>表示の更新</strong>：<code>container.clear()</code> で消して、取得し直して表示</li>
 </ul>
-<div title="3画面のアプリ">
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>3画面のアプリ</strong></p>
-</div>
-<div class="callout-content">
-<p><a href="./final-project.html#peek-self-api">最終課題</a> の（参考）に、3画面のテンプレートを自作APIにつなぐ方法を掲載</p>
-</div>
-</div>
-</div>
-</div>
 
 
 <div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
