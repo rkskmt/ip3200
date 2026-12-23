@@ -1,6 +1,6 @@
 # Figures
 
-Which tool draws a figure (D2, a screenshot, a terminal picture): [slide-notation.md](slide-notation.md) §11.
+Which tool draws a figure (no D2; a screenshot, a picture drawn in HTML/SVG): [slide-notation.md](slide-notation.md) §11.
 
 ## Matplotlib
 
