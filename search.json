@@ -3014,21 +3014,7 @@
     "href": "final-project.html#section",
     "title": "最終課題",
     "section": "",
-    "text": "最終課題"
-  },
-  {
-    "objectID": "final-project.html#最終課題オリジナルアプリ",
-    "href": "final-project.html#最終課題オリジナルアプリ",
-    "title": "最終課題",
-    "section": "最終課題：オリジナルアプリ",
-    "text": "最終課題：オリジナルアプリ\n\nNiceGUIで SPA のオリジナルアプリ を作って提出する\n\n\n3画面テンプレート を動かし、自分の企画に合わせて変更する"
-  },
-  {
-    "objectID": "final-project.html#テーマ例診断ゲーム系",
-    "href": "final-project.html#テーマ例診断ゲーム系",
-    "title": "最終課題",
-    "section": "テーマ例：診断・ゲーム系",
-    "text": "テーマ例：診断・ゲーム系\n\n\n\n\n\n\n\n\n系統\n例\n\n\n\n\n診断系\n推し診断「あなたに合う推しのタイプは？」 ／ 勉強法診断 ／ 進路適性診断「理系？文系？」 ／ 部活診断\n\n\nゲーム系\n三択クイズ（雑学・都道府県） ／ 心理テスト ／ 運試し（今日の運勢・おみくじ） ／ 2択選択ゲーム「あなたはどっち派？」\n\n\n\n\nトップ・質問・結果の3画面に対応させられる。質問と結果をJSONに用意し、回答の記録や結果を決める処理をPythonで追加する"
+    "text": "参考"
   },
   {
     "objectID": "final-project.html#テーマ例実用創作系",
@@ -3038,46 +3024,11 @@
     "text": "テーマ例：実用・創作系\n\n\n\n\n\n\n\n\n系統\n例\n\n\n\n\n実用ツール系\nテスト点数計算機（平均・合計） ／ 偏差値計算 ／ BMI計算+アドバイス ／ バイト時給計算機\n\n\n創作・エンタメ系\nランダム決め（今日の昼飯・掃除当番） ／ 二つ名ジェネレーター（名前 → 面白い二つ名）\n\n\n\n\n\n\n\n\n\n\nテーマは自由\n\n\nこの表にないテーマでもよい。候補を ペイオフマトリクス に置き、手間と効果を比べて選ぶ"
   },
   {
-    "objectID": "final-project.html#企画に合わせて3画面を変える",
-    "href": "final-project.html#企画に合わせて3画面を変える",
-    "title": "最終課題",
-    "section": "企画に合わせて3画面を変える",
-    "text": "企画に合わせて3画面を変える\n\n\nテンプレートは、3つの画面を切り替えるアプリ\nトップ・メイン・結果という名前や、画面の中身は変更してよい\n\n\n\n\n企画\n画面の例\n\n\n\n\n診断アプリ\nトップ → 質問 → 結果\n\n\n時間割アプリ\n曜日選択 → 授業一覧 → 授業詳細\n\n\n課題管理アプリ\nホーム → 課題一覧 → 追加フォーム"
-  },
-  {
-    "objectID": "final-project.html#提出物zipに4点",
-    "href": "final-project.html#提出物zipに4点",
-    "title": "最終課題",
-    "section": "提出物：zipに4点",
-    "text": "提出物：zipに4点\n\nファイル名は 「学籍番号_名前.zip」\n\n\n\n\n\n\n\n\n\n内容\n形式\n\n\n\n\n1\n635法などのカードで考えた 企画案 の写真（グループで発想したもの）\nPDF\n\n\n2\nMiroで作った ワイヤーフレーム のスクショ（チームの案と別のテーマにするなら描き直す）\nPDF\n\n\n3\nテンプレートを元に実装した ソースコード（main.py、.json）\nzip\n\n\n4\nアプリを紹介する スライド1枚（タイトル・特徴・スクショ程度でOK）\nPDF\n\n\n\n\n\n\n\n\n\n\n3のzipは「入れ子」構造\n\n\nmain.py と .json をまとめたzipを、提出zipの中に入れる"
-  },
-  {
-    "objectID": "final-project.html#ルール",
-    "href": "final-project.html#ルール",
-    "title": "最終課題",
-    "section": "ルール",
-    "text": "ルール\n\n\nテンプレートに付け足す形 で実装する\n\n文字・レイアウト変更、ボタン追加、遷移画面追加はOK\n画面は main.py に書き、表示する内容はJSONファイルに置く\n\n生成AIの出力の丸写しはNG\n遷移画面は3画面以上\n使用できるライブラリは、NumPy や Requests など 授業で使ったもの と、math など pip install が不要なもの\nワイヤーフレームと実装は、方向性が合っていれば同一でなくてよい（見た目に過度にこだわらない）\n質問や助け合いは可。助けてもらったら、紹介スライドに協力者の名前と協力内容を書く"
-  },
-  {
     "objectID": "final-project.html#表示する内容はjsonに書く",
     "href": "final-project.html#表示する内容はjsonに書く",
     "title": "最終課題",
     "section": "表示する内容はJSONに書く",
-    "text": "表示する内容はJSONに書く\n\n\n表示するコンテンツは JSONに書き、main.py で読み込む\n\nJSONを編集するだけで表示内容を変更できる ようにする\n質問文や結果文を ui.label(\"...\") に直接書かない（ハードコード、hard-coding）\nボタンの「スタート」などコンテンツ以外のラベルはハードコードOK\n\nJSONへの 書き込みも可"
-  },
-  {
-    "objectID": "final-project.html#評価基準",
-    "href": "final-project.html#評価基準",
-    "title": "最終課題",
-    "section": "評価基準",
-    "text": "評価基準\n\n\n提出物の内容とフォーマットが 指定通り\n公序良俗 に反していない\n生成AIの丸写しではなく、テンプレートに沿って 実装されている\nエラーなく実行できる"
-  },
-  {
-    "objectID": "final-project.html#テンプレートの構造",
-    "href": "final-project.html#テンプレートの構造",
-    "title": "最終課題",
-    "section": "テンプレートの構造",
-    "text": "テンプレートの構造\n\n\n\n\n\n\n\n\nファイル\n役割\n\n\n\n\nmain.py\n3画面を表示する。表示するデータは get_item() でJSONから読む\n\n\ndata.json\n画面に表示するデータ"
+    "text": "表示する内容はJSONに書く\n\n\n表示するコンテンツは JSONに書き、main.py で読み込む\n\nJSONを編集するだけで表示内容を変更できる ようにする（例：クイズの問題を増やすときに、コードを変更しない）\n質問文や結果文を ui.label(\"...\") に直接書かない（ハードコード、hard-coding）\nボタンの「スタート」などコンテンツ以外のラベルはハードコードOK\n\nJSONへの 書き込みも可"
   },
   {
     "objectID": "final-project.html#画面の表示非表示を切り替える",
@@ -3085,20 +3036,6 @@
     "title": "最終課題",
     "section": "画面の表示・非表示を切り替える",
     "text": "画面の表示・非表示を切り替える\n\n\n画面ごとに ui.column() が1つ\nshow_screen()：名前で指定した画面だけを表示する関数\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_main():\n    show_screen(\"main\")\n\nui.button(\"スタート\", on_click=show_main)\n\nscreen_name == \"top\" は True / False になる。指定した画面だけ表示し、他の画面は非表示にする\n\n\n\n\n\n\n\n\n移動先ごとに関数を作る\n\n\non_click=show_screen(\"main\") と書くとボタンを作る時点で実行されてしまう（on_click には関数そのものを渡す）。引数なしで呼べる show_main を移動先ごとに作り、on_click=show_main と渡す"
-  },
-  {
-    "objectID": "final-project.html#データファイルを用意する",
-    "href": "final-project.html#データファイルを用意する",
-    "title": "最終課題",
-    "section": "データファイルを用意する",
-    "text": "データファイルを用意する\n\n\ndata.json をダウンロードし、main.py と同じフォルダに置く\nitems の各要素が、画面に表示するデータ\n\n{\n  \"items\": [\n    {\"id\": 1, \"name\": \"サンプル1\", \"message\": \"1件目のメッセージ\"},\n    {\"id\": 2, \"name\": \"サンプル2\", \"message\": \"2件目のメッセージ\"},\n    {\"id\": 3, \"name\": \"サンプル3\", \"message\": \"3件目のメッセージ\"}\n  ]\n}"
-  },
-  {
-    "objectID": "final-project.html#テンプレートmain.py",
-    "href": "final-project.html#テンプレートmain.py",
-    "title": "最終課題",
-    "section": "テンプレート：main.py",
-    "text": "テンプレート：main.py\n\n\nテンプレートを動かしてから改造を始めよ。\n\n\n\nmain.py を表示\n\"\"\"\nNiceGUI SPA template with three screens. Put data.json in the same folder.\n\"\"\"\n\nfrom nicegui import ui\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\n# Data access\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n# Screen switching\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_top():\n    show_screen(\"top\")\n\ndef show_main():\n    show_screen(\"main\")\n\ndef show_result():\n    show_screen(\"result\")\n\n# Top screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as top_screen:\n    ui.label(\"アプリタイトル\").classes(\"text-4xl font-bold\")\n    ui.button(\"スタート\", on_click=show_main, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Main screen\nwith ui.column().classes(\"w-full min-h-screen items-center p-8 gap-4\") as main_screen:\n    ui.label(\"メイン画面\").classes(\"text-3xl font-bold\")\n    id_input = ui.number(\"番号\", value=1, min=1, precision=0)\n\n    # Container for JSON content.\n    content = ui.column().classes(\"gap-2\")\n\n    def load_data():\n        content.clear()\n        item = get_item(int(id_input.value))\n\n        # Display content from data here.\n        with content:\n            if \"error\" in item:\n                ui.label(\"見つかりません\")\n            else:\n                ui.label(f\"名前: {item['name']}\")\n                ui.label(item[\"message\"])\n\n    ui.button(\"データ読み込み\", on_click=load_data, color=\"green-500\").classes(\"text-white p-2 rounded\")\n    ui.button(\"結果へ\", on_click=show_result, color=\"purple-500\").classes(\"text-white p-4 rounded-lg mt-4\")\n\n# Result screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as result_screen:\n    ui.label(\"結果画面\").classes(\"text-3xl font-bold\")\n    ui.label(\"ここに結果を表示\")\n    ui.button(\"もう一度\", on_click=show_top, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Initial screen\nshow_top()\n\nui.run(host=\"127.0.0.1\")"
   },
   {
     "objectID": "final-project.html#実装の進め方",
@@ -4620,10 +4557,52 @@
     "text": "id を指定してデータを取り出す\n\nget_data() の下にある、items から id が一致するデータを探す関数\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n\n\n呼び出し\n返すデータ\n\n\n\n\nget_data()\nJSON全体\n\n\nget_item(1)\nid が1のデータ（なければ \"error\" の辞書）"
   },
   {
+    "objectID": "final-project.html#template",
+    "href": "final-project.html#template",
+    "title": "最終課題",
+    "section": "テンプレート",
+    "text": "テンプレート\n\n\ndata.json をダウンロードし、次の main.py と同じフォルダに置いて起動\n\n\"\"\"\nNiceGUI SPA template with three screens. Put data.json in the same folder.\n\"\"\"\n\nfrom nicegui import ui\nfrom pathlib import Path\nimport json\n\nDATA_FILE = Path(__file__).parent / \"data.json\"\n\n# Data access\ndef get_data():\n    with open(DATA_FILE, \"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef get_item(id):\n    for item in get_data()[\"items\"]:\n        if item[\"id\"] == id:\n            return item\n    return {\"error\": \"Not found\"}\n\n# Screen switching\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\ndef show_top():\n    show_screen(\"top\")\n\ndef show_main():\n    show_screen(\"main\")\n\ndef show_result():\n    show_screen(\"result\")\n\n# Top screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as top_screen:\n    ui.label(\"アプリタイトル\").classes(\"text-4xl font-bold\")\n    ui.button(\"スタート\", on_click=show_main, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Main screen\nwith ui.column().classes(\"w-full min-h-screen items-center p-8 gap-4\") as main_screen:\n    ui.label(\"メイン画面\").classes(\"text-3xl font-bold\")\n    id_input = ui.number(\"番号\", value=1, min=1, precision=0)\n\n    # Container for JSON content.\n    content = ui.column().classes(\"gap-2\")\n\n    def load_data():\n        content.clear()\n        item = get_item(int(id_input.value))\n\n        # Display content from data here.\n        with content:\n            if \"error\" in item:\n                ui.label(\"見つかりません\")\n            else:\n                ui.label(f\"名前: {item['name']}\")\n                ui.label(item[\"message\"])\n\n    ui.button(\"データ読み込み\", on_click=load_data, color=\"green-500\").classes(\"text-white p-2 rounded\")\n    ui.button(\"結果へ\", on_click=show_result, color=\"purple-500\").classes(\"text-white p-4 rounded-lg mt-4\")\n\n# Result screen\nwith ui.column().classes(\"w-full h-screen items-center justify-center gap-4\") as result_screen:\n    ui.label(\"結果画面\").classes(\"text-3xl font-bold\")\n    ui.label(\"ここに結果を表示\")\n    ui.button(\"もう一度\", on_click=show_top, color=\"blue-500\").classes(\"text-white p-4 rounded-lg\")\n\n# Initial screen\nshow_top()\n\nui.run(host=\"127.0.0.1\")"
+  },
+  {
+    "objectID": "final-project.html#peek-three-screens",
+    "href": "final-project.html#peek-three-screens",
+    "title": "最終課題",
+    "section": "企画に合わせて3画面を変える",
+    "text": "企画に合わせて3画面を変える\n\n\nテンプレートは、3つの画面を切り替えるアプリ\nトップ・メイン・結果という名前や、画面の中身は変更してよい\n\n\n\n\n企画\n画面の例\n\n\n\n\n診断アプリ\nトップ → 質問 → 結果\n\n\n時間割アプリ\n曜日選択 → 授業一覧 → 授業詳細\n\n\n課題管理アプリ\nホーム → 課題一覧 → 追加フォーム"
+  },
+  {
     "objectID": "final-project.html#menu-mock",
     "href": "final-project.html#menu-mock",
     "title": "最終課題",
     "section": "例 3画面のモック：学食アプリ",
     "text": "例 3画面のモック：学食アプリ\n\n予算・一覧・詳細の3画面を切り替えるモックの main.py（関数の役割）\n\n\n学食アプリの main.py を表示\nfrom nicegui import ui\n\nitems = [\n    {\"id\": 1, \"name\": \"きつねうどん\", \"price\": 350, \"message\": \"甘いお揚げとねぎ入り\"},\n    {\"id\": 2, \"name\": \"チキンカレー\", \"price\": 500, \"message\": \"中辛。サラダ付き\"},\n    {\"id\": 3, \"name\": \"焼き魚定食\", \"price\": 620, \"message\": \"小鉢とみそ汁付き\"},\n]\n\n\ndef show_screen(screen_name):\n    top_screen.set_visibility(screen_name == \"top\")\n    main_screen.set_visibility(screen_name == \"main\")\n    result_screen.set_visibility(screen_name == \"result\")\n\n\ndef show_top():\n    show_screen(\"top\")\n\n\ndef show_main():\n    show_screen(\"main\")\n\n\ndef add_card(item):\n    def show_result():\n        title.set_text(item[\"name\"])\n        price.set_text(f\"{item['price']}円\")\n        message.set_text(item[\"message\"])\n        show_screen(\"result\")\n\n    with ui.card().classes(\"w-full gap-2\"):\n        ui.label(item[\"name\"]).classes(\"text-lg font-bold\")\n        with ui.row().classes(\"w-full items-center justify-between\"):\n            ui.label(f\"{item['price']}円\")\n            ui.button(\"詳細\", on_click=show_result, color=\"teal\")\n\n\ndef search():\n    limit = budget.value\n    if limit is None or limit &lt; 0:\n        ui.notify(\"予算を0円以上で入力してください\")\n        return\n\n    content.clear()\n    count = 0\n    with content:\n        for item in items:\n            if item[\"price\"] &lt;= limit:\n                add_card(item)\n                count += 1\n        if count == 0:\n            ui.label(\"該当なし。予算を上げてみてください\")\n    heading.set_text(f\"{limit:g}円以内のメニュー（{count}件）\")\n    show_main()\n\n\nwith ui.column().classes(\"w-full max-w-sm\") as top_screen:\n    ui.label(\"今日の学食\").classes(\"text-2xl font-bold text-teal-700\")\n    budget = ui.number(\"予算（円）\", value=500).classes(\"w-full\")\n    ui.button(\"メニューを探す\", on_click=search, color=\"teal\")\n\nwith ui.column().classes(\"w-full max-w-sm\") as main_screen:\n    heading = ui.label().classes(\"text-xl font-bold text-teal-700\")\n    content = ui.column().classes(\"w-full\")\n    ui.button(\"予算を変える\", on_click=show_top)\n\nwith ui.column().classes(\"w-full max-w-sm\") as result_screen:\n    title = ui.label().classes(\"text-2xl font-bold text-teal-700\")\n    price = ui.label().classes(\"text-lg font-bold\")\n    message = ui.label()\n    ui.button(\"一覧に戻る\", on_click=show_main)\n\nshow_top()\nui.run(host=\"127.0.0.1\")\n\n\n\n\n\n\n\n\n\n提出するアプリでは、データをJSONに置く\n\n\nモックの items は、コードに直接書いた仮のデータ。最終課題ではdata.json に移す"
+  },
+  {
+    "objectID": "final-project.html#レギュレーション",
+    "href": "final-project.html#レギュレーション",
+    "title": "最終課題",
+    "section": "レギュレーション",
+    "text": "レギュレーション\n\n\nNiceGUIで 3画面以上 のオリジナルアプリを作る（テーマは自由）\nテンプレートに付け足す形 で実装する\n\n文字・レイアウト変更、ボタン追加、遷移画面追加はOK\n構造を大きく変えるのはNG\n\n表示する内容は JSONに書く（質問文や結果文をコードに直接書かない）\n使用できるライブラリは、NumPy や Requests など 授業で使ったもの と、math など pip install が不要なもの\n生成AIの出力の丸写しはNG\n質問や助け合いは可\n評価基準：提出物が指定通り、公序良俗に反していない、テンプレートに沿った実装、エラーなく実行できる"
+  },
+  {
+    "objectID": "final-project.html#peek-themes",
+    "href": "final-project.html#peek-themes",
+    "title": "最終課題",
+    "section": "テーマ例：診断・ゲーム系",
+    "text": "テーマ例：診断・ゲーム系\n\n\n\n\n\n\n\n\n系統\n例\n\n\n\n\n診断系\n推し診断「あなたに合う推しのタイプは？」 ／ 勉強法診断 ／ 進路適性診断「理系？文系？」 ／ 部活診断\n\n\nゲーム系\n三択クイズ（雑学・都道府県） ／ 心理テスト ／ 運試し（今日の運勢・おみくじ） ／ 2択選択ゲーム「あなたはどっち派？」\n\n\n\n\nトップ・質問・結果の3画面に対応させられる。質問と結果をJSONに用意し、回答の記録や結果を決める処理をPythonで追加する"
+  },
+  {
+    "objectID": "final-project.html#テンプレートの-data.json",
+    "href": "final-project.html#テンプレートの-data.json",
+    "title": "最終課題",
+    "section": "テンプレートの data.json",
+    "text": "テンプレートの data.json\n\n\ndata.json をダウンロードし、main.py と同じフォルダに置く\nitems の各要素が、画面に表示するデータ\n\n{\n  \"items\": [\n    {\"id\": 1, \"name\": \"サンプル1\", \"message\": \"1件目のメッセージ\"},\n    {\"id\": 2, \"name\": \"サンプル2\", \"message\": \"2件目のメッセージ\"},\n    {\"id\": 3, \"name\": \"サンプル3\", \"message\": \"3件目のメッセージ\"}\n  ]\n}"
+  },
+  {
+    "objectID": "final-project.html#提出物zipの中身",
+    "href": "final-project.html#提出物zipの中身",
+    "title": "最終課題",
+    "section": "提出物：zipの中身",
+    "text": "提出物：zipの中身\n\n\n\nソースコードのzipは、解凍して実行するだけで動く ことを提出前に必ず確認する"
   }
 ]
